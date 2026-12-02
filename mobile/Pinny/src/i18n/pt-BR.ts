@@ -34,6 +34,8 @@ export const ptBR = {
       newBoard: 'Novo quadro',
       pin: 'Fixar no topo',
       unpin: 'Desafixar',
+      archive: 'Arquivar',
+      unarchive: 'Desarquivar',
       delete: 'Apagar',
     },
     openBoardA11y: (title: string, isPinned: boolean) =>
@@ -59,6 +61,24 @@ export const ptBR = {
         ? 'O quadro dela, com as colunas e os cartões, também vai embora.'
         : `Os ${boardCount} quadros dela, com as colunas e os cartões, também vão embora.`,
     folderDeleted: 'Pasta apagada',
+    // "Arquivar" do "⋮" da pasta (Início) e do "…" da tela da pasta; "Desarquivar" na tela das
+    // pastas arquivadas e no quadro de uma pasta arquivada.
+    folderArchived: 'Pasta arquivada',
+    folderUnarchived: 'Pasta desarquivada',
+    // Botão das pastas arquivadas na Início (só com alguma pasta arquivada).
+    archivedCount: (count: number) => (count === 1 ? '1 arquivada' : `${count} arquivadas`),
+    archivedFoldersA11y: (count: number) =>
+      count === 1 ? 'Pastas arquivadas, 1 pasta' : `Pastas arquivadas, ${count} pastas`,
+    archivedScreen: {
+      title: 'Pastas arquivadas',
+      empty: 'Nenhuma pasta arquivada. Quando você arquivar uma, ela espera por você aqui.',
+    },
+    // Quadro de uma pasta arquivada: só para ver.
+    readOnlyBoard: {
+      subtitle: (folderTitle: string) => `${folderTitle} · pasta arquivada`,
+      notice: 'Esta pasta está arquivada. Para mexer no quadro, desarquive a pasta.',
+      unarchive: 'Desarquivar pasta',
+    },
     createBoardA11y: (folderTitle: string) => `Criar um quadro na pasta ${folderTitle}`,
     createFirstBoard: 'Criar o primeiro quadro',
     // Última vaga da pasta na Início quando há quadros de fora (abre a tela da pasta).
@@ -89,6 +109,7 @@ export const ptBR = {
       deleteSelectedA11y: 'Apagar os quadros selecionados',
       cancel: 'Cancelar',
       customizeHint: 'Toque duas vezes para personalizar.',
+      archive: 'Arquivar',
       delete: 'Apagar',
       loading: 'Carregando a pasta',
     },
@@ -133,6 +154,8 @@ export const ptBR = {
       deleteBoard: 'Apagar Quadro',
       deleteBoards: 'Apagar Quadros',
       deleteFolder: 'Apagar Pasta',
+      archiveFolder: 'Arquivar Pasta',
+      unarchiveFolder: 'Desarquivar Pasta',
       archiveCards: 'Arquivar Cartões',
       archiveCard: 'Arquivar Cartão',
       deleteCard: 'Apagar Cartão',

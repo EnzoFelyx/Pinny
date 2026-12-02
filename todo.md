@@ -331,11 +331,13 @@
 - [ ] Criar, renomear e excluir pastas
   - [x] Tela da pasta (`/folder/[folderId]`, aberta pelo "+N quadros" da Início): todos os quadros em grade, busca pelo nome, "Novo quadro" no fim, renomear no título e no "…", estado vazio e skeleton (adiantado em 2026-11-03)
   - [x] "Apagar" pasta no "⋮" da Início e no "…" da tela da pasta, com confirmação e desfazer (adiantado em 2026-11-11: o item existia mas não fazia nada)
-  - [ ] Segurar e arrastar para reordenar os quadros na tela da pasta
-- [ ] Pastas arquivadas (pedido do autor, 2026-11-03)
-  - [ ] Opção "Arquivar" no "⋮" da pasta (Início) e no "…" da tela da pasta; a pasta arquivada sai da Início (e das fixadas)
-  - [ ] Botão de arquivados na Início: ícone ao lado da contagem de pastas ("Minhas pastas · N pastas"), que abre a tela das pastas arquivadas
-  - [ ] Tela das pastas arquivadas: ver os quadros, desarquivar e excluir (perguntar sobre skeleton antes de implementar)
+- [x] Pastas arquivadas (pedido do autor, 2026-11-03; feito em 2026-12-01)
+  - [x] Opção "Arquivar" no "⋮" da pasta (Início) e no "…" da tela da pasta; a pasta arquivada sai da Início (e das fixadas)
+  - [x] Botão de arquivados na Início: ícone ao lado da contagem de pastas ("Minhas pastas · N pastas"), que abre a tela das pastas arquivadas
+  - [x] Tela das pastas arquivadas: ver os quadros, desarquivar e excluir (sem skeleton, decisão do autor)
+  - [x] Quadro de uma pasta arquivada só para ver, com "Desarquivar pasta"
+  - [x] Testes (modelo, histórico e ViewModels)
+  - [x] Conferir no iPhone
 - [ ] Criar, renomear, mover e excluir quadros
   - [x] Criar quadro pelo "+" da pasta (folha "Novo quadro", já com "Pendentes" e "Concluídas")
   - [x] Excluir quadro segurando o quadro na tela da pasta (alerta de confirmação e desfazer)

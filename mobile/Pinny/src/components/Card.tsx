@@ -105,13 +105,22 @@ export const Card = memo(function Card({
   const isSelecting = isSelected !== undefined;
   const checked = isSelected ?? accessibilitySelected;
   const isCheckable = checked !== undefined;
-  const surface: CardSurface = isSelecting ? (isSelected ? 'selected' : 'unselected') : 'default';
+  // Sem toque (ex.: quadro de uma pasta arquivada): não é botão nem acende a borda ao pressionar.
+  const isInteractive =
+    onPress !== undefined || onLongPress !== undefined || accessibilityActions !== undefined;
+  const surface: CardSurface = isSelecting
+    ? isSelected
+      ? 'selected'
+      : 'unselected'
+    : isInteractive
+      ? 'default'
+      : 'unselected';
   const hasTags = labels.length > 0 || priority !== undefined;
   const hasMeta = deadline !== undefined || checklistText !== undefined || footnote !== undefined;
 
   return (
     <Pressable
-      accessibilityRole={isCheckable ? 'checkbox' : 'button'}
+      accessibilityRole={isCheckable ? 'checkbox' : isInteractive ? 'button' : 'text'}
       accessibilityState={isCheckable ? { checked } : undefined}
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={isCheckable ? undefined : accessibilityHint}

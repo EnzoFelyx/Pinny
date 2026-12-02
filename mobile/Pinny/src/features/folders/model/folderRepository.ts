@@ -1,4 +1,4 @@
-import { asc, count, desc, eq, isNotNull, ne, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm';
 
 import { type Database, db } from '@/db/client';
 import { folders } from '@/db/schema';
@@ -17,9 +17,20 @@ export interface NewFolderInput {
   color?: LabelColor;
 }
 
+// Onde a pasta está: posição, fixação e arquivamento (o que o "Desfazer" do arquivar precisa).
+export interface FolderPlacement {
+  position: number;
+  pinnedAt: string | null;
+  archivedAt: string | null;
+}
+
 export interface FolderRepository {
-  // Fixadas primeiro (da fixada mais recente para a mais antiga), depois as outras pela posição.
+  // Só as ativas: fixadas primeiro (da fixada mais recente para a mais antiga), depois as outras
+  // pela posição.
   list(): Promise<Folder[]>;
+  // Só as arquivadas, da arquivada mais recente para a mais antiga.
+  listArchived(): Promise<Folder[]>;
+  countArchived(): Promise<number>;
   getById(id: string): Promise<Folder | null>;
   create(input: NewFolderInput): Promise<Folder>;
   rename(id: string, title: string): Promise<void>;
@@ -27,6 +38,8 @@ export interface FolderRepository {
   // Fixa no topo da Início (pinnedAt = agora) ou desafixa (null).
   setPinnedAt(id: string, pinnedAt: string | null): Promise<void>;
   countPinned(): Promise<number>;
+  // Grava a posição, a fixação e o arquivamento de uma vez (arquivar, desarquivar e desfazer).
+  setPlacement(id: string, placement: FolderPlacement): Promise<void>;
   // Apaga a pasta e, em cascata, tudo o que está dentro dela.
   remove(id: string): Promise<void>;
   // Recria a pasta com os mesmos dados (usado pelo "Desfazer").
@@ -39,9 +52,29 @@ export function createFolderRepository(database: Database = db): FolderRepositor
       const rows = database
         .select()
         .from(folders)
+        .where(isNull(folders.archivedAt))
         .orderBy(sql`${folders.pinnedAt} IS NULL`, desc(folders.pinnedAt), asc(folders.position))
         .all();
       return parseRows(folderSchema, rows, 'folders');
+    },
+
+    async listArchived() {
+      const rows = database
+        .select()
+        .from(folders)
+        .where(isNotNull(folders.archivedAt))
+        .orderBy(desc(folders.archivedAt))
+        .all();
+      return parseRows(folderSchema, rows, 'folders');
+    },
+
+    async countArchived() {
+      const row = database
+        .select({ total: count() })
+        .from(folders)
+        .where(isNotNull(folders.archivedAt))
+        .get();
+      return row?.total ?? 0;
     },
 
     async getById(id) {
@@ -103,9 +136,17 @@ export function createFolderRepository(database: Database = db): FolderRepositor
       const row = database
         .select({ total: count() })
         .from(folders)
-        .where(isNotNull(folders.pinnedAt))
+        .where(and(isNotNull(folders.pinnedAt), isNull(folders.archivedAt)))
         .get();
       return row?.total ?? 0;
+    },
+
+    async setPlacement(id, { position, pinnedAt, archivedAt }) {
+      database
+        .update(folders)
+        .set({ position, pinnedAt, archivedAt, updatedAt: nowIso() })
+        .where(eq(folders.id, id))
+        .run();
     },
 
     async remove(id) {

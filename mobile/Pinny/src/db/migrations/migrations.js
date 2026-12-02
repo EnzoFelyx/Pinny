@@ -7,6 +7,7 @@ import m0002 from './0002_preferences.sql';
 import m0003 from './0003_folder_pinned_at.sql';
 import m0004 from './0004_board_pinned_at.sql';
 import m0005 from './0005_attachment_cover.sql';
+import m0006 from './0006_folder_archived_at.sql';
 
   export default {
     journal,
@@ -16,7 +17,8 @@ m0001,
 m0002,
 m0003,
 m0004,
-m0005
+m0005,
+m0006
     }
   }
   

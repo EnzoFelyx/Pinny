@@ -4,6 +4,7 @@ import type { CardPatch } from '@/features/card/model/cardRepository';
 import type { ColumnSnapshot } from '@/features/board/model/columnRemoval';
 import type { BoardSnapshot } from '@/features/board/model/boardRemoval';
 import type { BoardPlace } from '@/features/board/model/boardMove';
+import type { FolderPlace } from '@/features/folders/model/folderArchive';
 import type { FolderSnapshot } from '@/features/folders/model/folderRemoval';
 
 // Histórico de ações (base do "Desfazer"). Cada entrada guarda como voltar ao estado anterior.
@@ -44,6 +45,8 @@ export type UndoOperation =
   | { kind: 'deleteFolder'; folderId: string }
   // Desfaz uma exclusão de pasta: recria a pasta e todos os quadros dela.
   | { kind: 'restoreFolder'; snapshot: FolderSnapshot }
+  // Desfaz arquivar ou desarquivar uma pasta: volta à posição, à fixação e ao arquivamento de antes.
+  | { kind: 'setFolderPlace'; place: FolderPlace }
   // Desfaz a criação de um item do checklist (apaga) e a exclusão (recria igual).
   | { kind: 'deleteChecklistItem'; itemId: string }
   | { kind: 'restoreChecklistItem'; item: ChecklistItem }

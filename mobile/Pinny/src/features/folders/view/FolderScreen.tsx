@@ -62,6 +62,7 @@ export function FolderScreen({ folderId }: FolderScreenProps) {
               onCustomize={vm.customizeFolder}
               onCreateBoard={vm.createBoard}
               onSelect={vm.selection.start}
+              onArchive={vm.archiveFolder}
               onDelete={vm.requestDeleteFolder}
             />
           )}

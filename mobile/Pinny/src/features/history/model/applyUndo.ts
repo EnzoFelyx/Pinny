@@ -14,6 +14,7 @@ import { restoreBoardPlace } from '@/features/board/model/boardMove';
 import type { BoardRepository } from '@/features/board/model/boardRepository';
 import type { ColumnRepository } from '@/features/board/model/columnRepository';
 import type { LabelRepository } from '@/features/board/model/labelRepository';
+import { restoreFolderPlace } from '@/features/folders/model/folderArchive';
 import {
   removeFolderWithContent,
   restoreFolderWithContent,
@@ -185,5 +186,9 @@ export async function applyUndo(
     case 'restoreFolder':
       await restoreFolderWithContent(operation.snapshot, repositories);
       return { kind: 'deleteFolder', folderId: operation.snapshot.folder.id };
+    case 'setFolderPlace': {
+      const place = await restoreFolderPlace(operation.place, repositories.folders);
+      return place ? { kind: 'setFolderPlace', place } : null;
+    }
   }
 }

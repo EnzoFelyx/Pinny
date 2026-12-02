@@ -33,6 +33,9 @@ export const folders = sqliteTable('folders', {
   // Quando a pasta foi fixada no topo da Início (null = não fixada). As fixadas vêm primeiro, da
   // fixada mais recente para a mais antiga.
   pinnedAt: text('pinned_at'),
+  // Quando a pasta foi arquivada (null = ativa). Arquivada, some da Início, da busca e das
+  // folhas de mover, e perde a fixação.
+  archivedAt: text('archived_at'),
   ...timestamps,
 });
 

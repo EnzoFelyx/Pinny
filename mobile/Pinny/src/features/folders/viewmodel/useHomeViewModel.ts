@@ -5,8 +5,10 @@ import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 import { formatWeekdayAndDate } from '@/utils/date';
 
+import { useArchivedFolderCount } from './useArchivedFolderCount';
 import { toFolderItem, useFolderItems } from './useFolderItems';
 import { useDeleteFolder } from './useDeleteFolder';
+import { useFolderArchive } from './useFolderArchive';
 import { useTogglePin } from './useTogglePin';
 
 const text = ptBR.folders;
@@ -21,6 +23,8 @@ export function useHomeViewModel() {
   }, []);
   const togglePin = useTogglePin();
   const deleteFolder = useDeleteFolder();
+  const { archive } = useFolderArchive();
+  const archivedCount = useArchivedFolderCount();
   const folderActions = useMemo(
     () => ({
       customize: (folderId: string) => {
@@ -28,9 +32,12 @@ export function useHomeViewModel() {
       },
       createBoard,
       pin: togglePin,
+      archive: (folderId: string) => {
+        void archive(folderId);
+      },
       delete: deleteFolder.request,
     }),
-    [createBoard, togglePin, deleteFolder.request],
+    [createBoard, togglePin, archive, deleteFolder.request],
   );
   const { items, loadErrorText, openBoard } = useFolderItems();
   const folders = useMemo(() => {
@@ -43,6 +50,16 @@ export function useHomeViewModel() {
     dateText: formatWeekdayAndDate(new Date()),
     greeting: text.greeting(USER_NAME),
     folderCountText: text.folderCount(items.length),
+    // Botão das pastas arquivadas (ícone + "N arquivadas"), no lugar da contagem de pastas: só
+    // aparece com alguma arquivada.
+    archivedFolders:
+      archivedCount > 0
+        ? {
+            text: text.archivedCount(archivedCount),
+            accessibilityLabel: text.archivedFoldersA11y(archivedCount),
+          }
+        : null,
+    openArchivedFolders: useCallback(() => openRoute('/folders/archived'), []),
     folders,
     errorText: loadErrorText,
     emptyText: items.length === 0 ? text.empty : null,
@@ -50,7 +67,7 @@ export function useHomeViewModel() {
     // As folhas são rotas com apresentação nativa ("formSheet", ver app/_layout.tsx).
     createFolder: useCallback(() => openRoute('/folder/new'), []),
     // "⋮" da pasta. Personalizar abre, por enquanto, a folha de renomear (cor e ícone chegam na
-    // etapa 8); Fixar no topo / Desafixar e Apagar (alerta e desfazer).
+    // etapa 8); Fixar no topo / Desafixar, Arquivar (com desfazer) e Apagar (alerta e desfazer).
     folderActions,
     deleteFolderRequest: deleteFolder.confirmRequest,
     confirmDeleteFolder: deleteFolder.confirm,
