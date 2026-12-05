@@ -20,8 +20,8 @@
 | 6 | Quadro kanban (o diferencial) | ✅ |
 | 6R | Refac / Perform (branch própria) | ✅ |
 | 7 | Card completo | ✅ |
-| 8 | Pastas e templates | ⬜ |
-| 9 | Notificações e calendário | ⬜ |
+| 8 | Pastas e templates | 🟨 |
+| 9 | Notificações e calendário | 🟨 |
 | 10 | Criar cartão e agendamento por voz com IA | ⬜ |
 | 11 | Automações e desfazer | ⬜ |
 | 12 | Configurações e privacidade | ⬜ |
@@ -341,9 +341,13 @@
 - [ ] Criar, renomear, mover e excluir quadros
   - [x] Criar quadro pelo "+" da pasta (folha "Novo quadro", já com "Pendentes" e "Concluídas")
   - [x] Excluir quadro segurando o quadro na tela da pasta (alerta de confirmação e desfazer)
-- [ ] Templates prontos (Estudos, Tarefas da semana, Projeto pessoal, Viagem)
-- [ ] Criar template personalizado a partir de um quadro
-- [ ] Testes
+- [x] Templates prontos (Estudos, Tarefas da semana, Projeto pessoal, Viagem): aba Modelos, prévia e folha "Novo quadro a partir de X" (2026-12-03)
+- [x] Criar template personalizado a partir de um quadro: "Salvar como modelo" no "…" do quadro, com renomear e apagar em "Meus modelos" (2026-12-03)
+- [x] Testes (modelos prontos e salvos, criar quadro, salvar, desfazer e ViewModels)
+- [ ] Testes que ficaram para depois (levantados em 2026-12-04, a pedido do autor): `useTemplatePreviewViewModel` (19%) e `useRenameTemplateViewModel` (0%), e os componentes compartilhados `SegmentedControl` e `MenuPickerField` (0%)
+- [x] Salvar como modelo com os cartões: interruptor "Incluir os cartões", ligado por padrão (2026-12-04)
+- [x] Nome único ao salvar e renomear modelos (2026-12-04)
+- [x] Conferir os modelos no iPhone (2026-12-04)
 
 **Pronto quando:** for possível criar um quadro novo a partir de um template e salvar um quadro próprio como template.
 
@@ -353,9 +357,13 @@
 
 **Objetivo:** lembretes no horário certo e cards no calendário.
 
-- [ ] Tela de explicação antes de pedir permissão de notificações
-- [ ] Agendar, atualizar e cancelar notificações locais conforme o card
-- [ ] Tela Calendário: visões mensal e semanal com mini post-its
+- [x] Instalar `expo-notifications` e `expo-calendar` (aprovado em 2026-12-04)
+- [x] Tela de explicação antes de pedir permissão de notificações
+- [x] Agendar, atualizar e cancelar notificações locais conforme o card (lembrete na folha "Data e horário", linha no detalhe, tocar abre o cartão)
+- [x] Conferir os lembretes no iPhone (2026-12-04)
+- [ ] Testes que ficaram para depois (levantados em 2026-12-04, a pedido do autor): `useReminderSync` e `useNotificationPermissionViewModel` (0%) e o componente compartilhado `PermissionSheet` (0%)
+- [x] Tela Calendário: visões mensal e semanal com mini post-its (aba Agenda, lista do dia e estados vazios; 2026-12-04)
+- [x] Conferir a Agenda no iPhone (2026-12-04)
 - [ ] Tela de explicação antes de pedir permissão de calendário
 - [ ] Sincronização com o calendário do celular (começa desligada)
 - [ ] Ao desativar a sincronização, oferecer remover os eventos criados pelo app
