@@ -5,6 +5,7 @@ import { cardRepository } from '@/features/card/model/cardRepository';
 import { attachmentRepository } from '@/features/card/model/attachmentRepository';
 import { checklistRepository } from '@/features/card/model/checklistRepository';
 import { folderRepository } from '@/features/folders/model/folderRepository';
+import { templateRepository } from '@/features/templates/model/templateRepository';
 import { createId } from '@/utils/id';
 import { nowIso } from '@/utils/time';
 
@@ -30,6 +31,7 @@ const defaultRepositories: UndoRepositories = {
   boards: boardRepository,
   labels: labelRepository,
   folders: folderRepository,
+  templates: templateRepository,
   checklist: checklistRepository,
   attachments: attachmentRepository,
 };

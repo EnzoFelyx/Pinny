@@ -1,9 +1,11 @@
-import { DatePicker, Host } from '@expo/ui/swift-ui';
+import { DatePicker, Host, Picker, Text as SwiftText } from '@expo/ui/swift-ui';
 import {
   accessibilityLabel,
   datePickerStyle,
   dynamicTypeSize,
   environment,
+  pickerStyle,
+  tag,
   tint,
 } from '@expo/ui/swift-ui/modifiers';
 import { CalendarClock } from 'lucide-react-native';
@@ -37,8 +39,9 @@ interface CardDueDateScreenProps {
 
 // Folha "Data e horário" do cartão: o calendário nativo do iOS, uma linha e o horário (campo
 // compacto do iOS) embaixo, "Salvar" e, se o cartão já tem prazo, "Remover prazo" (texto
-// vermelho, como as remoções nos apps da Apple). Puxar para fechar com uma data nova não salva
-// pede "Descartar alterações?". O lembrete do Figma entra na etapa 9.
+// vermelho, como as remoções nos apps da Apple). Embaixo do horário, a linha "Lembrete" com o
+// menu nativo das opções (decisão do autor, 2026-12-04: a lista do Figma deixava a folha mais
+// alta que a tela). Puxar para fechar com uma mudança não salva pede "Descartar alterações?".
 export function CardDueDateScreen({ cardId }: CardDueDateScreenProps) {
   const vm = useCardDueDateViewModel(cardId);
   // Números do calendário um tamanho abaixo da fonte do sistema (pedido do autor, 2026-11-16).
@@ -87,6 +90,33 @@ export function CardDueDateScreen({ cardId }: CardDueDateScreenProps) {
               />
             </Host>
           </View>
+          <View className="flex-row items-center justify-between px-2 pb-2">
+            <Text accessibilityElementsHidden className="text-subtitle text-text-primary">
+              {text.reminderLabel}
+            </Text>
+            <Host matchContents>
+              <Picker
+                label={text.reminderLabel}
+                selection={vm.reminderValue}
+                onSelectionChange={vm.changeReminder}
+                modifiers={[pickerStyle('menu'), ...sharedModifiers]}
+              >
+                {vm.reminderOptions.map((option) => (
+                  <SwiftText key={option.value} modifiers={[tag(option.value)]}>
+                    {option.label}
+                  </SwiftText>
+                ))}
+              </Picker>
+            </Host>
+          </View>
+          {vm.isNotificationsOff ? (
+            <View className="flex-row items-center justify-between gap-3 px-2 pb-2">
+              <Text className="flex-1 text-caption text-text-secondary">
+                {text.notificationsOff}
+              </Text>
+              <Button label={text.openSettings} variant="ghost" onPress={vm.openSettings} />
+            </View>
+          ) : null}
         </View>
       ) : null}
       {vm.errorText ? (

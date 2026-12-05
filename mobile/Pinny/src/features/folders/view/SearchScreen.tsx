@@ -31,9 +31,6 @@ export function SearchScreen() {
             {vm.errorText}
           </Text>
         ) : null}
-        {vm.hintText ? (
-          <Text className="text-center text-body text-text-secondary">{vm.hintText}</Text>
-        ) : null}
         {vm.noResultsText ? (
           <Text
             accessibilityLiveRegion="polite"
@@ -47,6 +44,16 @@ export function SearchScreen() {
           <FolderCard key={folder.id} folder={folder} onOpenBoard={vm.openBoard} />
         ))}
       </ScrollView>
+      {/* Sem busca, a dica fica no meio da metade de cima da tela (a 1/4 do topo), por cima da
+          lista vazia e sem pegar toques. */}
+      {vm.hintText ? (
+        <View
+          pointerEvents="none"
+          className="absolute inset-x-0 top-0 h-1/2 items-center justify-center px-10"
+        >
+          <Text className="text-center text-body text-text-secondary">{vm.hintText}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }

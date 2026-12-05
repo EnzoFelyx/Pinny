@@ -21,6 +21,8 @@ interface BoardMenuProps {
   onOpenArchived: () => void;
   // "Duplicar quadro": cópia logo depois, na mesma pasta (com desfazer).
   onDuplicate: () => void;
+  // "Salvar como modelo": folha com o nome; o modelo vai para "Meus modelos".
+  onSaveAsTemplate: () => void;
   // "Mover quadro": folha nativa com as pastas.
   onMoveToFolder: () => void;
   // "Excluir quadro": alerta de confirmação; ao confirmar, volta e apaga (com desfazer).
@@ -34,6 +36,7 @@ export function BoardMenu({
   onCreateColumn,
   onOpenArchived,
   onDuplicate,
+  onSaveAsTemplate,
   onMoveToFolder,
   onDelete,
 }: BoardMenuProps) {
@@ -47,6 +50,11 @@ export function BoardMenu({
       <Button label={text.rename} systemImage="pencil" onPress={onRename} />
       <Button label={text.duplicate} systemImage="plus.square.on.square" onPress={onDuplicate} />
       <Button label={text.moveToFolder} systemImage="folder" onPress={onMoveToFolder} />
+      <Button
+        label={text.saveAsTemplate}
+        systemImage="square.on.square.dashed"
+        onPress={onSaveAsTemplate}
+      />
       <Divider />
       <Button label={text.delete} systemImage="trash" role="destructive" onPress={onDelete} />
     </GlassMenu>

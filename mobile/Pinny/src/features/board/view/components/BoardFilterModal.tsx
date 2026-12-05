@@ -4,11 +4,12 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { Button } from '@/components/Button';
 import { Label } from '@/components/Label';
 import { PriorityChip } from '@/components/PriorityChip';
+import { ToggleRow } from '@/components/ToggleRow';
 import { ptBR } from '@/i18n/pt-BR';
 import { colors } from '@/theme';
 
 import type { BoardFilterViewModel } from '../../viewmodel/useBoardFilter';
-import { CheckChoice, FilterSection, RadioChoice, ToggleOption } from './FilterControls';
+import { CheckChoice, FilterSection, RadioChoice } from './FilterControls';
 
 const text = ptBR.board.filter;
 const CLOSE_ICON_SIZE = 20;
@@ -108,12 +109,12 @@ export function BoardFilterModal({ filter }: BoardFilterModalProps) {
             </View>
 
             <View>
-              <ToggleOption
+              <ToggleRow
                 label={text.showCompleted}
                 value={filter.showCompleted}
                 onValueChange={filter.setShowCompleted}
               />
-              <ToggleOption
+              <ToggleRow
                 label={text.onlyPendingChecklist}
                 value={filter.onlyPendingChecklist}
                 onValueChange={filter.setOnlyPendingChecklist}

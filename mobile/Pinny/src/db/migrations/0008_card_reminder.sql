@@ -1,0 +1,1 @@
+ALTER TABLE `cards` ADD `reminder_minutes` integer;

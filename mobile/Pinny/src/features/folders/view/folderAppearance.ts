@@ -10,8 +10,7 @@ import {
   Star,
 } from 'lucide-react-native';
 
-import { labelInkColor } from '@/components/Chip';
-import type { LabelColor } from '@/features/card/model/card.types';
+import { labelInkColor, labelToneClass } from '@/components/Chip';
 
 import type { FolderIcon } from '../model/folder.schema';
 
@@ -27,13 +26,7 @@ export const folderIcons: Record<FolderIcon, LucideIcon> = {
 };
 
 // Fundo pastel da pasta (ex.: selo do ícone no topo da tela da pasta).
-export const folderBackgroundClass: Record<LabelColor, string> = {
-  lavender: 'bg-lavender',
-  mint: 'bg-mint',
-  peach: 'bg-peach',
-  babyBlue: 'bg-baby-blue',
-  butter: 'bg-butter',
-};
+export const folderBackgroundClass = labelToneClass;
 
 // Cor escura do acento: ícone da pasta e notas da miniatura dos quadros.
 export const folderInkColors = labelInkColor;

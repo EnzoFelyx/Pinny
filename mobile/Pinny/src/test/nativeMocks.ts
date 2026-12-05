@@ -75,6 +75,23 @@ jest.mock('expo-image-manipulator', () => ({
   SaveFormat: { JPEG: 'jpeg' },
 }));
 
+// Notificações locais: sem pedido do sistema nos testes (a permissão começa "undetermined"). Os
+// testes do agendador usam um NotificationService de mentira; este mock só deixa o módulo ser
+// importado e o handler ser registrado.
+jest.mock('expo-notifications', () => ({
+  PermissionStatus: { GRANTED: 'granted', DENIED: 'denied', UNDETERMINED: 'undetermined' },
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+  setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'undetermined', granted: false })),
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ status: 'granted', granted: true })),
+  getAllScheduledNotificationsAsync: jest.fn(() => Promise.resolve([])),
+  scheduleNotificationAsync: jest.fn(() => Promise.resolve('')),
+  cancelScheduledNotificationAsync: jest.fn(() => Promise.resolve()),
+  getLastNotificationResponse: jest.fn(() => null),
+  clearLastNotificationResponse: jest.fn(),
+  addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+}));
+
 // Área segura (entalhe e indicador de início): o mock publicado pela própria biblioteca, com
 // margens zeradas.
 jest.mock('react-native-safe-area-context', () => {

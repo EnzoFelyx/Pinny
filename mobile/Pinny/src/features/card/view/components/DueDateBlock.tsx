@@ -1,5 +1,5 @@
 import { CalendarClock, CalendarPlus, Pencil } from 'lucide-react-native';
-import { Pressable, Text } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { labelInkColor, labelToneClass } from '@/components/Chip';
 import { deadlineStyle } from '@/components/DeadlineChip';
@@ -15,6 +15,8 @@ export interface DueDateBlockValue {
   accessibilityLabel: string;
   // Fundo pelo estado do prazo (o mesmo tom do chip): o texto escrito do estado fica no chip.
   status: DeadlineStatus;
+  // "Lembrete às 9:45" embaixo da data (null = sem lembrete).
+  reminderText: string | null;
 }
 
 interface DueDateBlockProps {
@@ -52,7 +54,13 @@ export function DueDateBlock({ value, addLabel, editHint, onPress }: DueDateBloc
       className={`flex-row items-center gap-3 rounded-[18px] px-4 py-4 active:opacity-60 ${labelToneClass[tone]}`}
     >
       <CalendarClock size={ICON_SIZE} color={ink} />
-      <Text className="flex-1 text-card-title text-text-primary">{value.text}</Text>
+      <View className="flex-1 gap-0.5">
+        <Text className="text-card-title text-text-primary">{value.text}</Text>
+        {value.reminderText ? (
+          // Texto sobre o acento pastel: sempre textPrimary (CLAUDE.md, seção 4).
+          <Text className="text-caption text-text-primary">{value.reminderText}</Text>
+        ) : null}
+      </View>
       <Pencil size={EDIT_ICON_SIZE} color={ink} />
     </Pressable>
   );

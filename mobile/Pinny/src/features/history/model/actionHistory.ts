@@ -6,6 +6,7 @@ import type { BoardSnapshot } from '@/features/board/model/boardRemoval';
 import type { BoardPlace } from '@/features/board/model/boardMove';
 import type { FolderPlace } from '@/features/folders/model/folderArchive';
 import type { FolderSnapshot } from '@/features/folders/model/folderRemoval';
+import type { SavedTemplate } from '@/features/templates/model/template.types';
 
 // Histórico de ações (base do "Desfazer"). Cada entrada guarda como voltar ao estado anterior.
 // Novos tipos entram conforme as ações chegam (ex.: excluir coluna na etapa 6).
@@ -47,6 +48,9 @@ export type UndoOperation =
   | { kind: 'restoreFolder'; snapshot: FolderSnapshot }
   // Desfaz arquivar ou desarquivar uma pasta: volta à posição, à fixação e ao arquivamento de antes.
   | { kind: 'setFolderPlace'; place: FolderPlace }
+  // Refaz a exclusão de um modelo salvo (apaga de novo) e desfaz (recria igual).
+  | { kind: 'deleteTemplate'; templateId: string }
+  | { kind: 'restoreTemplate'; template: SavedTemplate }
   // Desfaz a criação de um item do checklist (apaga) e a exclusão (recria igual).
   | { kind: 'deleteChecklistItem'; itemId: string }
   | { kind: 'restoreChecklistItem'; item: ChecklistItem }

@@ -20,6 +20,7 @@ import {
   restoreFolderWithContent,
 } from '@/features/folders/model/folderRemoval';
 import type { FolderRepository } from '@/features/folders/model/folderRepository';
+import type { TemplateRepository } from '@/features/templates/model/templateRepository';
 
 import type { UndoOperation } from './actionHistory';
 
@@ -33,6 +34,7 @@ export interface UndoRepositories {
   boards: BoardRepository;
   labels: LabelRepository;
   folders: FolderRepository;
+  templates: TemplateRepository;
   checklist: ChecklistRepository;
   attachments: AttachmentRepository;
 }
@@ -186,6 +188,15 @@ export async function applyUndo(
     case 'restoreFolder':
       await restoreFolderWithContent(operation.snapshot, repositories);
       return { kind: 'deleteFolder', folderId: operation.snapshot.folder.id };
+    case 'deleteTemplate': {
+      const template = await repositories.templates.getById(operation.templateId);
+      if (!template) return null;
+      await repositories.templates.remove(template.id);
+      return { kind: 'restoreTemplate', template };
+    }
+    case 'restoreTemplate':
+      await repositories.templates.restore(operation.template);
+      return { kind: 'deleteTemplate', templateId: operation.template.id };
     case 'setFolderPlace': {
       const place = await restoreFolderPlace(operation.place, repositories.folders);
       return place ? { kind: 'setFolderPlace', place } : null;

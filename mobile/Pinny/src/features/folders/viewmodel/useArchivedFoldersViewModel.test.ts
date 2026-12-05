@@ -79,7 +79,7 @@ describe('useArchivedFoldersViewModel', () => {
     const { boardId } = await seedArchivedFolder('Antigos');
     const { result } = await renderScreen();
 
-    act(() => result.current.openBoard(boardId));
+    await act(async () => result.current.openBoard(boardId));
 
     expect(openRoute).toHaveBeenCalledWith({
       pathname: '/board/[boardId]/preview',

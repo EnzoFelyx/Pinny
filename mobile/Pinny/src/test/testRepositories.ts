@@ -6,6 +6,7 @@ import { createAttachmentRepository } from '@/features/card/model/attachmentRepo
 import { createChecklistRepository } from '@/features/card/model/checklistRepository';
 import { createFolderRepository } from '@/features/folders/model/folderRepository';
 import { createPreferencesRepository } from '@/features/settings/model/preferencesRepository';
+import { createTemplateRepository } from '@/features/templates/model/templateRepository';
 
 import type { Database } from '@/db/client';
 
@@ -25,6 +26,7 @@ export function createTestRepositories(database: Database = createTestDatabase()
     checklist: createChecklistRepository(database),
     attachments: createAttachmentRepository(database),
     preferences: createPreferencesRepository(database),
+    templates: createTemplateRepository(database),
   };
 }
 

@@ -138,6 +138,135 @@ export const ptBR = {
   },
   templates: {
     title: 'Modelos',
+    subtitle: 'Um bom começo para suas ideias.',
+    tabs: { ready: 'Prontos', saved: 'Meus modelos' },
+    tabsA11y: 'Tipo de modelo',
+    readySection: 'Modelos prontos',
+    savedSection: 'Seus modelos',
+    savedEmptyTitle: 'Seus modelos ficam aqui',
+    savedEmptyMessage: 'Abra um quadro, toque no "…" e escolha "Salvar como modelo".',
+    // Resumo de um modelo salvo ("3 colunas · 12 cartões · 2 etiquetas").
+    savedSummary: (columns: number, cards: number, labels: number) =>
+      [
+        columns === 1 ? '1 coluna' : `${columns} colunas`,
+        cards === 0 ? null : cards === 1 ? '1 cartão' : `${cards} cartões`,
+        labels === 0 ? null : labels === 1 ? '1 etiqueta' : `${labels} etiquetas`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    savedHeadline: 'Seu modelo',
+    openTemplateA11y: (title: string) => `Ver o modelo ${title}`,
+    templateOptionsA11y: (title: string) => `Opções do modelo ${title}`,
+    // Prévia do modelo.
+    preview: {
+      subtitle: 'Prévia do modelo',
+      howItComes: 'Como o quadro vem',
+      labels: 'Etiquetas',
+      use: 'Usar este modelo',
+      columnA11y: (title: string, cards: readonly string[], hidden: number) =>
+        cards.length === 0
+          ? `Coluna ${title}, vazia`
+          : `Coluna ${title}: ${cards.join(', ')}${hidden > 0 ? ` e mais ${hidden}` : ''}`,
+      // Coluna da prévia com mais cartões do que cabem nela.
+      moreCards: (count: number) => `+${count} ${count === 1 ? 'cartão' : 'cartões'}`,
+      notFound: 'Este modelo não existe mais.',
+    },
+    // Folha "Novo quadro a partir de X".
+    newBoard: {
+      title: (templateTitle: string) => `Novo quadro a partir de ${templateTitle}`,
+      label: 'Nome do quadro',
+      folder: 'Pasta',
+      noFolder: 'Crie uma pasta na Início para guardar o quadro.',
+      submit: 'Criar quadro',
+    },
+    // Folha "Salvar como modelo" (no "…" do quadro).
+    saveFromBoard: {
+      title: 'Salvar como modelo',
+      label: 'Nome do modelo',
+      description: 'Salve este quadro (colunas, etiquetas e cartões) para usar de novo.',
+      includeCards: 'Incluir os cartões',
+      // Sem os prazos (ficariam vencidos), as fotos e os arquivados; os passos vêm desmarcados.
+      includeCardsHint: (count: number) =>
+        `${count === 1 ? '1 cartão' : `${count} cartões`}, sem prazos nem fotos`,
+      submit: 'Salvar modelo',
+      saved: 'Modelo salvo em Meus modelos',
+      nameTaken: 'Já existe um modelo com esse nome. Que tal outro?',
+    },
+    rename: {
+      title: 'Renomear modelo',
+      submit: 'Salvar',
+    },
+    menu: { rename: 'Renomear', delete: 'Apagar' },
+    deleteTitle: (title: string) => `Apagar o modelo "${title}"?`,
+    deleteMessage: 'Os quadros criados com ele continuam como estão.',
+    deleteConfirm: 'Apagar',
+    deleteCancel: 'Cancelar',
+    deleted: 'Modelo apagado',
+    // Modelos prontos: textos e o quadro que cada um cria (colunas e cartões de exemplo).
+    ready: {
+      estudos: {
+        title: 'Estudos',
+        description: 'Aulas, revisão e provas',
+        headline: 'Tudo pronto para estudar',
+        details: 'Acompanhe as matérias, as revisões e as provas sem perder nada.',
+        columns: [
+          { title: 'Para estudar', cards: ['Ler o capítulo 3', 'Fazer os exercícios'] },
+          { title: 'Revisando', cards: ['Resumo da última aula'] },
+          { title: 'Pronto para a prova', cards: [] },
+        ],
+      },
+      semana: {
+        title: 'Tarefas da semana',
+        description: 'Organize os próximos dias',
+        headline: 'Uma semana mais leve',
+        details: 'Separe o que é para hoje, o que fica para a semana e o que já foi feito.',
+        columns: [
+          { title: 'Hoje', cards: ['Responder os e-mails'] },
+          { title: 'Esta semana', cards: ['Ir ao mercado', 'Marcar a consulta'] },
+          { title: 'Feito', cards: [] },
+        ],
+      },
+      projeto: {
+        title: 'Projeto pessoal',
+        description: 'Da ideia à primeira entrega',
+        headline: 'Sua ideia ganhando forma',
+        details: 'Anote as ideias, acompanhe o que está andando e comemore cada entrega.',
+        columns: [
+          { title: 'Ideias', cards: ['Juntar referências'] },
+          { title: 'Em andamento', cards: ['Rascunhar a primeira versão'] },
+          { title: 'Entregue', cards: [] },
+        ],
+      },
+      viagem: {
+        title: 'Viagem',
+        description: 'Do roteiro às malas',
+        headline: 'Tudo pronto para partir',
+        details: 'Planeje o que fazer antes, durante e depois da viagem.',
+        columns: [
+          { title: 'Antes', cards: ['Reservar hotel', 'Fazer as malas'] },
+          { title: 'Durante', cards: ['Ver roteiro', 'Guardar fotos'] },
+          { title: 'Depois', cards: ['Rever gastos'] },
+        ],
+      },
+    },
+  },
+  // Lembretes (notificações locais) e o pedido de permissão.
+  reminders: {
+    // Linha embaixo do prazo no detalhe do cartão.
+    atTime: (time: string) => `Lembrete às ${time}`,
+    onTime: 'Lembrete na hora',
+    dayBefore: (time: string) => `Lembrete 1 dia antes, às ${time}`,
+    // Texto da notificação: "Hoje às 10:00 · Estúdio criativo".
+    body: (when: string, boardTitle: string) => `${when} · ${boardTitle}`,
+    today: (time: string) => `Hoje às ${time}`,
+    tomorrow: (time: string) => `Amanhã às ${time}`,
+    on: (date: string, time: string) => `${date} às ${time}`,
+    permission: {
+      title: 'Ative as notificações',
+      message: 'Permita notificações para receber os lembretes dos seus cartões.',
+      continue: 'Continuar',
+      notNow: 'Agora não',
+    },
   },
   history: {
     shakeHint: 'Experimente chacoalhar para desfazer a ação',
@@ -154,6 +283,7 @@ export const ptBR = {
       deleteBoard: 'Apagar Quadro',
       deleteBoards: 'Apagar Quadros',
       deleteFolder: 'Apagar Pasta',
+      deleteTemplate: 'Apagar Modelo',
       archiveFolder: 'Arquivar Pasta',
       unarchiveFolder: 'Desarquivar Pasta',
       archiveCards: 'Arquivar Cartões',
@@ -379,6 +509,7 @@ export const ptBR = {
       newColumn: 'Nova coluna',
       archived: 'Arquivados',
       rename: 'Renomear',
+      saveAsTemplate: 'Salvar como modelo',
       duplicate: 'Duplicar',
       moveToFolder: 'Mover',
       delete: 'Apagar',
@@ -566,6 +697,17 @@ export const ptBR = {
       discardMessage: 'A data escolhida ainda não foi salva.',
       discardConfirm: 'Descartar',
       discardCancel: 'Continuar editando',
+      // Linha "Lembrete" embaixo do horário (menu nativo com as opções).
+      reminderLabel: 'Lembrete',
+      reminderOptions: {
+        none: 'Nenhum',
+        '0': 'Na hora',
+        '15': '15 min antes',
+        '60': '1 hora antes',
+        '1440': '1 dia antes',
+      },
+      notificationsOff: 'As notificações do Pinny estão desligadas no iPhone.',
+      openSettings: 'Abrir Ajustes',
     },
     // Folha "Etiquetas" do cartão.
     labels: {
@@ -592,6 +734,41 @@ export const ptBR = {
   },
   calendar: {
     title: 'Agenda',
+    subtitle: 'Prazos dos seus cartões.',
+    today: 'Hoje',
+    todayA11y: 'Voltar para hoje',
+    modes: { month: 'Mês', week: 'Semana' },
+    modesA11y: 'Visão da agenda',
+    previous: { month: 'Mês anterior', week: 'Semana anterior' },
+    next: { month: 'Próximo mês', week: 'Próxima semana' },
+    // Cabeçalho da grade (a semana começa no domingo).
+    weekdayInitials: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+    // "18 – 24 de maio" ou, entre dois meses, "29 de jun – 5 de jul".
+    weekRange: (start: string, end: string) => `${start} – ${end}`,
+    cardCount: (count: number) => (count === 1 ? '1 cartão' : `${count} cartões`),
+    // Mais cartões no mesmo dia da grade do mês.
+    more: (count: number) => `+${count}`,
+    // Leitura de um dia: "Segunda, 18 de maio, hoje, 2 cartões".
+    dayA11y: (day: string, isToday: boolean, count: number) =>
+      [
+        day,
+        isToday ? 'hoje' : null,
+        count === 0 ? 'sem cartões' : count === 1 ? '1 cartão' : `${count} cartões`,
+      ]
+        .filter(Boolean)
+        .join(', '),
+    // Título da lista do dia: "Hoje, segunda · 18 de maio" ou "Quarta · 20 de maio".
+    dayTitle: (relative: string | null, weekday: string, date: string) =>
+      relative ? `${relative}, ${weekday} · ${date}` : `${weekday} · ${date}`,
+    relativeDays: { yesterday: 'Ontem', today: 'Hoje', tomorrow: 'Amanhã' },
+    // Linha de um cartão na lista do dia e a leitura completa dele.
+    cardA11y: (parts: readonly string[]) => parts.filter(Boolean).join(', '),
+    cardTime: (time: string) => `às ${time}`,
+    openCardHint: 'Abre o cartão',
+    emptyDayTitle: 'Um dia livre por aqui',
+    emptyDayMessage: 'Nenhum cartão com prazo para este dia.',
+    emptyMonthTitle: 'Nada marcado neste mês',
+    emptyMonthMessage: 'Quando um cartão tiver prazo, ele aparece aqui.',
   },
   voice: {},
   automations: {},

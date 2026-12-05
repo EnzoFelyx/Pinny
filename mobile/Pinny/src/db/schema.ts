@@ -81,6 +81,8 @@ export const cards = sqliteTable(
     description: text('description').notNull().default(''),
     priority: text('priority', { enum: PRIORITIES }),
     dueAt: text('due_at'),
+    // Quantos minutos antes do prazo o lembrete toca (0 = na hora; null = sem lembrete).
+    reminderMinutes: integer('reminder_minutes'),
     completedAt: text('completed_at'),
     archivedAt: text('archived_at'),
     position: real('position').notNull(),
@@ -154,6 +156,15 @@ export const attachments = sqliteTable(
 
 // Preferências do app (chave e valor em texto), só no aparelho. Ex.: se a dica do chacoalhar
 // já foi mostrada. Entra em "Apagar todos os meus dados".
+// Modelos salvos pelo usuário ("Salvar como modelo" no "…" do quadro). Os modelos prontos ficam
+// no código. "content" é JSON (colunas e etiquetas), validado pelo Zod em templateRepository.
+export const templates = sqliteTable('templates', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull(),
+  content: text('content').notNull(),
+  ...timestamps,
+});
+
 export const preferences = sqliteTable('preferences', {
   key: text('key').primaryKey(),
   value: text('value').notNull(),
