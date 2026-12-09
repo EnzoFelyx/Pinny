@@ -87,3 +87,18 @@ export const skeleton = {
   // rápidas não piscam).
   filterDelayMs: 150,
 } as const;
+
+// Onda sonora da tela de voz (Figma "Voz · Agendamento com IA"): 15 barras com as alturas do
+// Figma, que crescem com o volume da voz. Parada (e sem animar com "Reduzir movimento"), cada
+// barra fica no mínimo.
+export const voiceWave = {
+  barHeights: [8, 14, 23, 16, 29, 20, 12, 25, 30, 18, 10, 23, 15, 7, 16],
+  minScale: 0.25,
+  // Volume que o iPhone manda (de -2 a 10) em que a onda fica no tamanho cheio.
+  fullVolume: 8,
+  // Cada mudança de volume chega a cada 100 ms: a barra anda no mesmo ritmo.
+  stepMs: 100,
+  // Halo do microfone respirando enquanto ouve.
+  haloScale: 1.08,
+  haloMs: 900,
+} as const;

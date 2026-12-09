@@ -1,26 +1,33 @@
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 
-import { DEFAULT_REMINDER_MINUTES } from '@/constants/limits';
-import { cardCreatedSignal } from '@/features/board/viewmodel/cardCreatedSignal';
-import { historyStore } from '@/features/history/model/historyStore';
-import { useNotificationAccess } from '@/features/reminders/viewmodel/useNotificationAccess';
 import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 
-import { cardRepository } from '../model/cardRepository';
+import type { Priority } from '../model/card.types';
 import { initialDueDate } from '../model/deadline';
+import { useCreateCard } from './useCreateCard';
 
-// Folha "Novo cartão" (etapa 10): o título e, se ligado, o prazo (começa amanhã às 9h, com o
-// lembrete padrão de 15 minutos, como na folha "Data e horário"). O cartão entra no fim da coluna
-// e no histórico ("Criação"); o quadro é avisado para conferir se o filtro o esconde. Na primeira
-// vez que um lembrete é salvo, a folha que explica as notificações abre em seguida.
-export function useNewCardViewModel(columnId: string) {
-  const [title, setTitle] = useState('');
+// O que o "Editar" da tela de voz traz já preenchido.
+export interface NewCardPrefill {
+  title?: string;
+  description?: string;
+  dueAt?: string;
+  priority?: Priority;
+}
+
+// Folha "Novo cartão" (etapa 10): o título e, se ligado, o prazo (começa amanhã às 9h, como na
+// folha "Data e horário"). Vinda do "Editar" da voz, já abre preenchida; a descrição e a
+// prioridade ditas vão junto no cartão. O microfone fecha a folha e abre a tela de voz.
+export function useNewCardViewModel(columnId: string, prefill: NewCardPrefill = {}) {
+  const [title, setTitle] = useState(prefill.title ?? '');
+  const [description, setDescription] = useState(prefill.description ?? '');
   // null = sem prazo.
-  const [dueDate, setDueDate] = useState<Date | null>(null);
+  const [dueDate, setDueDate] = useState<Date | null>(() =>
+    prefill.dueAt ? new Date(prefill.dueAt) : null,
+  );
   const [errorText, setErrorText] = useState<string | null>(null);
-  const access = useNotificationAccess();
+  const createCard = useCreateCard();
 
   const toggleDueDate = useCallback((isOn: boolean) => {
     setDueDate(isOn ? initialDueDate(null, new Date()) : null);
@@ -30,25 +37,32 @@ export function useNewCardViewModel(columnId: string) {
     const trimmed = title.trim();
     if (!trimmed) return;
     try {
-      const card = await cardRepository.create({
+      await createCard({
         columnId,
         title: trimmed,
+        description: description.trim(),
+        priority: prefill.priority ?? null,
         dueAt: dueDate?.toISOString() ?? null,
-        reminderMinutes: dueDate ? DEFAULT_REMINDER_MINUTES : null,
       });
-      historyStore.record(ptBR.history.actions.createCard, { kind: 'deleteCard', cardId: card.id });
-      cardCreatedSignal.emit(card);
-      router.back();
-      if (dueDate && access === 'undetermined') openRoute('/permissions/notifications');
     } catch (error: unknown) {
       console.warn('Falha ao criar o cartão.', error);
       setErrorText(ptBR.common.saveError);
     }
   };
 
+  const openVoice = useCallback(() => {
+    router.back();
+    openRoute({ pathname: '/card/voice', params: { columnId } });
+  }, [columnId]);
+
   return {
     title,
     changeTitle: setTitle,
+    // A descrição só aparece quando a voz trouxe uma.
+    hasDescription: (prefill.description ?? '').length > 0,
+    description,
+    changeDescription: setDescription,
+    priority: prefill.priority ?? null,
     hasDueDate: dueDate !== null,
     toggleDueDate,
     dueDate,
@@ -56,5 +70,6 @@ export function useNewCardViewModel(columnId: string) {
     errorText,
     canCreate: title.trim().length > 0,
     create,
+    openVoice,
   };
 }

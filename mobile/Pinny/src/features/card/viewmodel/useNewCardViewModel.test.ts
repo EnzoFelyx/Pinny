@@ -97,4 +97,38 @@ describe('useNewCardViewModel', () => {
     expect(card?.dueAt).toBeNull();
     expect(result.current.dueDate).toBeNull();
   });
+
+  test('filled by the voice "Editar", keeps the description and priority said', async () => {
+    const { todo } = await seedBoard(repositories);
+    const dueAt = new Date(2030, 0, 10, 14).toISOString();
+    const { result } = await renderHook(() =>
+      useNewCardViewModel(todo.id, {
+        title: 'Pagar o aluguel',
+        description: 'Pelo app do banco',
+        dueAt,
+        priority: 'high',
+      }),
+    );
+
+    await act(() => result.current.create());
+
+    const [card] = await repositories.cards.listByColumn(todo.id);
+    expect(result.current.hasDescription).toBe(true);
+    expect(card).toMatchObject({
+      title: 'Pagar o aluguel',
+      description: 'Pelo app do banco',
+      dueAt,
+      priority: 'high',
+      reminderMinutes: 15,
+    });
+  });
+
+  test('the microphone closes the sheet and opens the voice screen', async () => {
+    const { result, columnId } = await renderNewCard();
+
+    await act(() => result.current.openVoice());
+
+    expect(router.back).toHaveBeenCalledTimes(1);
+    expect(openRoute).toHaveBeenCalledWith({ pathname: '/card/voice', params: { columnId } });
+  });
 });

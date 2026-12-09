@@ -21,6 +21,8 @@ interface NameSheetProps {
   errorText: string | null;
   onChangeName: (name: string) => void;
   onSubmit: () => void;
+  // Bloco acima do nome (ex.: o microfone da folha "Novo cartão").
+  leading?: ReactNode;
   // Campos extras logo abaixo do nome (ex.: a cor da etiqueta nova).
   children?: ReactNode;
 }
@@ -40,12 +42,14 @@ export function NameSheet({
   errorText,
   onChangeName,
   onSubmit,
+  leading,
   children,
 }: NameSheetProps) {
   return (
     // ~100px (32pt) entre o último item (botão ou nota) e a borda de baixo (decisão do autor).
     <SheetLayout title={title} bottomSpace="roomy">
       {description ? <Text className="text-body text-text-secondary">{description}</Text> : null}
+      {leading}
       <Input
         label={label}
         icon={icon}

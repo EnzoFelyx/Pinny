@@ -77,6 +77,7 @@ export default function RootLayout() {
             <Stack.Screen name="folder/[folderId]/rename" options={sheetScreenOptions} />
             <Stack.Screen name="folder/[folderId]/new-board" options={sheetScreenOptions} />
             <Stack.Screen name="card/new" options={sheetScreenOptions} />
+            <Stack.Screen name="card/voice" />
             {/* Tela do cartão: topo próprio (ScreenHeader), como o quadro e a pasta. */}
             <Stack.Screen name="card/[cardId]/index" />
             <Stack.Screen name="card/[cardId]/move" options={sheetScreenOptions} />
@@ -95,6 +96,7 @@ export default function RootLayout() {
             <Stack.Screen name="board/[boardId]/save-template" options={sheetScreenOptions} />
             {/* Explicação antes do pedido de notificações do iOS. */}
             <Stack.Screen name="permissions/notifications" options={sheetScreenOptions} />
+            <Stack.Screen name="permissions/microphone" options={sheetScreenOptions} />
             {/* Explicação antes do pedido de calendário do iOS (sincronização da Agenda). */}
             <Stack.Screen name="permissions/calendar" options={sheetScreenOptions} />
             {/* Escolha dos calendários do iPhone que aparecem na Agenda. */}

@@ -5,15 +5,18 @@ import {
   environment,
   tint,
 } from '@expo/ui/swift-ui/modifiers';
-import { StickyNote } from 'lucide-react-native';
+import { AlignLeft, StickyNote } from 'lucide-react-native';
 import { View } from 'react-native';
 
+import { Input } from '@/components/Input';
 import { NameSheet } from '@/components/NameSheet';
+import { PriorityChip } from '@/components/PriorityChip';
 import { ToggleRow } from '@/components/ToggleRow';
+import { VoiceInvite } from '@/features/voice/view/components/VoiceInvite';
 import { ptBR } from '@/i18n/pt-BR';
 import { colors } from '@/theme';
 
-import { useNewCardViewModel } from '../viewmodel/useNewCardViewModel';
+import { type NewCardPrefill, useNewCardViewModel } from '../viewmodel/useNewCardViewModel';
 
 const text = ptBR.card.newCard;
 // O campo compacto do iOS (dia e horário), em português e no roxo do app, como na folha
@@ -27,13 +30,15 @@ const dueDateModifiers = [
 
 interface NewCardScreenProps {
   columnId: string;
+  prefill?: NewCardPrefill;
 }
 
-// Folha "Novo cartão" (decisão do autor, 2026-12-08): o título e a linha opcional "Data e
-// horário"; ligada, mostra o dia e o horário no campo compacto do iOS. O resto do cartão é
-// editado no detalhe.
-export function NewCardScreen({ columnId }: NewCardScreenProps) {
-  const vm = useNewCardViewModel(columnId);
+// Folha "Novo cartão" (decisão do autor, 2026-12-08; Figma "Criar cartão · Texto ou voz"): o
+// microfone em destaque em cima, o título e a linha opcional "Data e horário"; ligada, mostra o
+// dia e o horário no campo compacto do iOS. Vinda do "Editar" da voz, mostra também a descrição
+// e a prioridade ditas. O resto do cartão é editado no detalhe.
+export function NewCardScreen({ columnId, prefill }: NewCardScreenProps) {
+  const vm = useNewCardViewModel(columnId, prefill);
 
   return (
     <NameSheet
@@ -47,7 +52,22 @@ export function NewCardScreen({ columnId }: NewCardScreenProps) {
       errorText={vm.errorText}
       onChangeName={vm.changeTitle}
       onSubmit={vm.create}
+      leading={<VoiceInvite onPress={vm.openVoice} />}
     >
+      {vm.hasDescription ? (
+        <Input
+          label={text.descriptionLabel}
+          icon={AlignLeft}
+          value={vm.description}
+          onChangeText={vm.changeDescription}
+          multiline
+        />
+      ) : null}
+      {vm.priority ? (
+        <View className="flex-row">
+          <PriorityChip priority={vm.priority} />
+        </View>
+      ) : null}
       <View className="gap-2">
         <ToggleRow
           label={text.dueDateLabel}

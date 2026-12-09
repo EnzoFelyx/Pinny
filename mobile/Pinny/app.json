@@ -58,8 +58,7 @@
         "expo-image-picker",
         {
           "cameraPermission": "O Pinny usa a câmera só quando você quer tirar uma foto para anexar a um cartão. A foto fica no seu celular.",
-          "photosPermission": false,
-          "microphonePermission": false
+          "photosPermission": false
         }
       ],
       [
@@ -75,7 +74,14 @@
           "remindersPermission": false
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "O Pinny usa o microfone só enquanto você fala um cartão. A fala vira texto no próprio iPhone e o áudio não é gravado.",
+          "speechRecognitionPermission": "O Pinny transforma a sua fala em texto no próprio iPhone para preencher o cartão. Nada sai do aparelho."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

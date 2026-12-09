@@ -280,6 +280,43 @@ export const ptBR = {
       notNow: 'Agora não',
     },
   },
+  // Criar o cartão falando (etapa 10, Figma "Voz · Agendamento com IA").
+  voice: {
+    title: 'Você fala. Acontece.',
+    // Bloco do microfone na folha "Novo cartão".
+    inviteTitle: 'Pode falar, eu anoto',
+    inviteMessage: 'Toque no microfone para criar o cartão falando.',
+    inviteA11y: 'Criar o cartão falando',
+    tapToSpeak: 'Toque no microfone e fale o seu cartão',
+    listening: 'Ouvindo…',
+    thinking: 'Montando o seu cartão…',
+    done: (elapsed: string) => `Tudo anotado · ${elapsed}`,
+    micStart: 'Começar a falar',
+    micStop: 'Parar e montar o cartão',
+    youSaid: 'Você disse',
+    quoted: (spoken: string) => `“${spoken}”`,
+    previewTitle: 'Seu cartão ficou assim',
+    footnote: 'O Pinny preenche. Você dá a palavra final.',
+    edit: 'Editar',
+    confirm: 'Confirmar',
+    noSpeech: 'Não ouvi nada. Toque no microfone para tentar de novo.',
+    interrupted: 'A escuta foi interrompida. Toque no microfone para tentar de novo.',
+    error: 'Não deu para ouvir agora. Tente de novo ou escreva o cartão.',
+    unavailableTitle: 'A voz não está pronta neste iPhone',
+    unavailableMessage:
+      'Para falar o cartão, ative o Ditado em Ajustes › Geral › Teclado, com o português (Brasil). Enquanto isso, dá para escrever.',
+    deniedTitle: 'Microfone desligado para o Pinny',
+    deniedMessage: 'Para falar o cartão, libere o microfone nos Ajustes do iPhone.',
+    openSettings: 'Abrir Ajustes',
+    writeInstead: 'Escrever o cartão',
+    permission: {
+      title: 'Fale o seu cartão',
+      message:
+        'Para ouvir o que você fala e preencher o cartão. A fala vira texto no próprio iPhone, e o áudio não é gravado.',
+      continue: 'Continuar',
+      notNow: 'Agora não',
+    },
+  },
   // Sincronização com o calendário do iPhone (etapa 9.3).
   calendarSync: {
     // Linha no pé da Agenda.
@@ -636,6 +673,7 @@ export const ptBR = {
       dueDateLabel: 'Data e horário',
       dueDateHint: 'Com lembrete 15 min antes',
       dueDateA11y: 'Prazo do cartão',
+      descriptionLabel: 'Descrição',
     },
     priority: {
       low: 'Baixa',
@@ -851,7 +889,6 @@ export const ptBR = {
     emptyMonthTitle: 'Nada marcado neste mês',
     emptyMonthMessage: 'Quando um cartão tiver prazo, ele aparece aqui.',
   },
-  voice: {},
   automations: {},
   settings: {
     // Ferramentas de desenvolvimento (só em __DEV__).

@@ -10,5 +10,6 @@ export {
   duration,
   pullToDelete,
   skeleton,
+  voiceWave,
 } from './motion';
 export { fontFamily, LINE_HEIGHT_RATIO, textScale, type TextScaleToken } from './typography';
