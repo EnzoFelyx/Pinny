@@ -12,6 +12,8 @@ export interface FolderCardActions {
   createBoard: (folderId: string) => void;
   // Fixa no topo da Início ou desafixa (se já estiver fixada).
   pin: (folderId: string) => void;
+  // Tira a pasta da Início (com desfazer, sem alerta).
+  archive: (folderId: string) => void;
   delete: (folderId: string) => void;
 }
 
@@ -24,8 +26,8 @@ interface FolderCardMenuProps {
   actions: FolderCardActions;
 }
 
-// "⋮" do card da pasta na Início (menu nativo do iOS): Personalizar, Novo quadro, Fixar no topo
-// e Apagar (vermelho, papel destrutivo do sistema, separado das outras).
+// "⋮" do card da pasta na Início (menu nativo do iOS): Personalizar, Novo quadro, Fixar no topo,
+// Arquivar e Apagar (vermelho, papel destrutivo do sistema, separado das outras).
 export function FolderCardMenu({
   folderId,
   accessibilityLabel,
@@ -52,6 +54,11 @@ export function FolderCardMenu({
           onPress={() => actions.pin(folderId)}
         />
       ) : null}
+      <Button
+        label={text.archive}
+        systemImage="archivebox"
+        onPress={() => actions.archive(folderId)}
+      />
       <Divider />
       <Button
         label={text.delete}

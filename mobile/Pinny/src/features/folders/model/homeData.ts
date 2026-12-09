@@ -15,16 +15,35 @@ interface HomeRepositories {
   boards: BoardRepository;
 }
 
-export async function loadFoldersWithBoards(
-  repositories: HomeRepositories = { folders: folderRepository, boards: boardRepository },
+const defaultRepositories: HomeRepositories = {
+  folders: folderRepository,
+  boards: boardRepository,
+};
+
+async function withBoards(
+  folders: readonly Folder[],
+  repositories: HomeRepositories,
 ): Promise<FolderWithBoards[]> {
-  const folders = await repositories.folders.list();
   return Promise.all(
     folders.map(async (folder) => ({
       folder,
       boards: await repositories.boards.listByFolder(folder.id),
     })),
   );
+}
+
+// Pastas ativas (Início e busca).
+export async function loadFoldersWithBoards(
+  repositories: HomeRepositories = defaultRepositories,
+): Promise<FolderWithBoards[]> {
+  return withBoards(await repositories.folders.list(), repositories);
+}
+
+// Pastas arquivadas (tela "Pastas arquivadas"), da arquivada mais recente para a mais antiga.
+export async function loadArchivedFoldersWithBoards(
+  repositories: HomeRepositories = defaultRepositories,
+): Promise<FolderWithBoards[]> {
+  return withBoards(await repositories.folders.listArchived(), repositories);
 }
 
 // Busca da tela Início: a pasta aparece se o nome dela bate (com todos os quadros)

@@ -1,5 +1,5 @@
 import { Pin } from 'lucide-react-native';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { Text, View } from 'react-native';
 
 import { HairlineDivider } from '@/components/HairlineDivider';
@@ -9,13 +9,12 @@ import type { HomeFolderItem } from '../../viewmodel/useFolderItems';
 import { folderIcons, folderInkColors } from '../folderAppearance';
 import { AddBoardTile } from './AddBoardTile';
 import { BoardGrid } from './BoardGrid';
-import { type FolderCardActions, FolderCardMenu } from './FolderCardMenu';
 
 interface FolderCardProps {
   folder: HomeFolderItem;
   onOpenBoard: (boardId: string) => void;
-  // Sem actions (ex.: na busca), o "⋮" não aparece.
-  actions?: FolderCardActions;
+  // "⋮" da pasta (ex.: FolderCardMenu na Início). Sem ele (ex.: na busca), não aparece.
+  renderMenu?: (folder: HomeFolderItem) => ReactNode;
   // Sem onCreateBoard (ex.: na busca), o "+" depois dos quadros não aparece.
   onCreateBoard?: (folderId: string) => void;
   // Com ele (Início), a pasta mostra só os primeiros quadros e "+N quadros" abre a pasta.
@@ -28,7 +27,7 @@ const PIN_ICON_SIZE = 15;
 export const FolderCard = memo(function FolderCard({
   folder,
   onOpenBoard,
-  actions,
+  renderMenu,
   onCreateBoard,
   onOpenFolder,
 }: FolderCardProps) {
@@ -68,17 +67,9 @@ export const FolderCard = memo(function FolderCard({
             </View>
           ) : null}
         </View>
-        {actions ? (
+        {renderMenu ? (
           // Margens negativas: a área de toque de 44pt não aumenta a altura do cabeçalho.
-          <View className="-my-3 -mr-3">
-            <FolderCardMenu
-              folderId={folder.id}
-              accessibilityLabel={folder.optionsAccessibilityLabel}
-              isPinned={folder.isPinned}
-              pinLabel={folder.canTogglePin ? folder.pinActionLabel : null}
-              actions={actions}
-            />
-          </View>
+          <View className="-my-3 -mr-3">{renderMenu(folder)}</View>
         ) : null}
       </View>
 

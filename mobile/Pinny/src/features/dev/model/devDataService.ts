@@ -9,6 +9,7 @@ import {
   columns,
   folders,
   preferences,
+  templates,
 } from '@/db/schema';
 import { boardRepository } from '@/features/board/model/boardRepository';
 import { columnRepository } from '@/features/board/model/columnRepository';
@@ -125,6 +126,7 @@ export async function findFirstCard(): Promise<{ card: Card; nextColumnId: strin
 export function clearAllData(): void {
   db.delete(folders).run();
   db.delete(preferences).run();
+  db.delete(templates).run();
 }
 
 const SAMPLE_TITLES = [

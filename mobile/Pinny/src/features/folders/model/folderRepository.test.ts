@@ -9,13 +9,13 @@ beforeEach(() => {
 const titles = async () => (await repositories.folders.list()).map((folder) => folder.title);
 
 describe('folderRepository', () => {
-  test('creates a folder with the default icon and color at the end of the list', async () => {
+  test('creates a folder with the default icon and color at the top of the list', async () => {
     await repositories.folders.create({ title: 'Pessoal' });
 
     const created = await repositories.folders.create({ title: 'Trabalho' });
 
     expect(created).toMatchObject({ icon: 'folder', color: 'lavender', pinnedAt: null });
-    expect(await titles()).toEqual(['Pessoal', 'Trabalho']);
+    expect(await titles()).toEqual(['Trabalho', 'Pessoal']);
   });
 
   test('keeps the chosen icon and color', async () => {
@@ -35,12 +35,20 @@ describe('folderRepository', () => {
     expect(await repositories.folders.getById('missing')).toBeNull();
   });
 
-  test('renames a folder', async () => {
+  test('customizes the name, icon and color of a folder', async () => {
     const folder = await repositories.folders.create({ title: 'Pessoal' });
 
-    await repositories.folders.rename(folder.id, 'Casa');
+    await repositories.folders.customize(folder.id, {
+      title: 'Casa',
+      icon: 'house',
+      color: 'mint',
+    });
 
-    expect(await titles()).toEqual(['Casa']);
+    expect(await repositories.folders.getById(folder.id)).toMatchObject({
+      title: 'Casa',
+      icon: 'house',
+      color: 'mint',
+    });
   });
 
   test('moves a folder between two others', async () => {
@@ -50,7 +58,9 @@ describe('folderRepository', () => {
 
     await repositories.folders.move(third.id, { previousId: first.id, nextId: second.id });
 
-    expect(await titles()).toEqual(['A', 'C', 'B']);
+    // A posição não muda a Início (ela segue o último uso), mas continua valendo para desfazer.
+    const byPosition = (await repositories.folders.list()).sort((a, b) => a.position - b.position);
+    expect(byPosition.map((folder) => folder.title)).toEqual(['A', 'C', 'B']);
   });
 
   test('lists pinned folders first, the most recently pinned on top', async () => {
@@ -93,5 +103,34 @@ describe('folderRepository', () => {
     await repositories.folders.restore(folder);
 
     expect(await repositories.folders.getById(folder.id)).toEqual(folder);
+  });
+
+  describe('most recently used first', () => {
+    const LONG_AGO = '2026-01-01T00:00:00.000Z';
+
+    test('a change inside a folder brings it to the top, pinned folders still first', async () => {
+      const used = await seedBoard(repositories);
+      const pinned = await repositories.folders.create({ title: 'Fixada' });
+      await repositories.folders.setPinnedAt(pinned.id, LONG_AGO);
+      const other = await repositories.folders.create({ title: 'Outra' });
+      await repositories.folders.setActivityAt(used.folder.id, LONG_AGO);
+      await repositories.folders.setActivityAt(other.id, '2026-02-01T00:00:00.000Z');
+
+      await repositories.cards.create({ columnId: used.todo.id, title: 'Novo' });
+
+      expect(await titles()).toEqual(['Fixada', used.folder.title, 'Outra']);
+    });
+
+    test('opening a board, customizing or creating also count as use', async () => {
+      const first = await repositories.folders.create({ title: 'Primeira' });
+      const second = await repositories.folders.create({ title: 'Segunda' });
+      await repositories.folders.setActivityAt(first.id, LONG_AGO);
+      await repositories.folders.setActivityAt(second.id, '2026-02-01T00:00:00.000Z');
+      expect(await titles()).toEqual(['Segunda', 'Primeira']);
+
+      await repositories.folders.touch(first.id);
+
+      expect(await titles()).toEqual(['Primeira', 'Segunda']);
+    });
   });
 });

@@ -54,15 +54,16 @@ describe('togglePinnedFolder', () => {
 
 describe('removeFolderWithContent', () => {
   test('removes the folder with its boards and restoring brings everything back', async () => {
-    const { folder, board, todo } = await seedBoard(repositories);
+    const { folder: seeded, board, todo } = await seedBoard(repositories);
     await seedCards(repositories, todo.id, ['A', 'B']);
+    const folder = await repositories.folders.getById(seeded.id);
 
-    const snapshot = await removeFolderWithContent(folder.id, repositories);
+    const snapshot = await removeFolderWithContent(seeded.id, repositories);
     const afterRemove = await repositories.folders.list();
     if (snapshot) await restoreFolderWithContent(snapshot, repositories);
 
     expect(afterRemove).toEqual([]);
-    expect(await repositories.folders.getById(folder.id)).toEqual(folder);
+    expect(await repositories.folders.getById(seeded.id)).toEqual(folder);
     expect(await repositories.boards.getById(board.id)).toEqual(board);
     expect(await titlesIn(repositories, todo.id)).toEqual(['A', 'B']);
   });
@@ -106,10 +107,10 @@ describe('home data', () => {
   const summary = (items: Awaited<ReturnType<typeof seedHome>>) =>
     items.map((item) => [item.folder.title, item.boards.map((board) => board.title)]);
 
-  test('loads each folder with its boards, in order', async () => {
+  test('loads each folder with its boards, the most recently used folder first', async () => {
     expect(summary(await seedHome())).toEqual([
-      ['Pessoal', ['Viagem de férias', 'Estúdio']],
       ['Trabalho', ['Projeto']],
+      ['Pessoal', ['Viagem de férias', 'Estúdio']],
     ]);
   });
 

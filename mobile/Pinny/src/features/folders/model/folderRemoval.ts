@@ -37,7 +37,7 @@ export async function removeFolderWithContent(
   return { folder, boards: snapshots };
 }
 
-// Recria a pasta exatamente como era (mesmos ids, nomes e posições). Se ela estava fixada e
+// Recria a pasta exatamente como era (mesmos ids, nomes, posições e o último uso). Se ela estava fixada e
 // outras 3 já foram fixadas nesse meio-tempo, volta sem fixar (a Início nunca passa de 3).
 export async function restoreFolderWithContent(
   { folder, boards }: FolderSnapshot,
@@ -49,4 +49,7 @@ export async function restoreFolderWithContent(
   for (const snapshot of boards) {
     await restoreBoardWithContent(snapshot, repositories);
   }
+  // Recriar os quadros marca a pasta como usada agora (gatilhos do banco): ela volta com a marca
+  // de antes, no mesmo lugar da Início.
+  await repositories.folders.setActivityAt(folder.id, folder.activityAt);
 }

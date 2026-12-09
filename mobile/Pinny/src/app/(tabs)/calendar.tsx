@@ -1,7 +1,6 @@
-import { ScreenPlaceholder } from '@/components/ScreenPlaceholder';
-import { ptBR } from '@/i18n/pt-BR';
+import { AgendaScreen } from '@/features/calendar/view/AgendaScreen';
 
-// Tela de calendário (etapa 9).
+// Aba Agenda: os prazos dos cartões no mês ou na semana (etapa 9).
 export default function CalendarRoute() {
-  return <ScreenPlaceholder title={ptBR.calendar.title} />;
+  return <AgendaScreen />;
 }

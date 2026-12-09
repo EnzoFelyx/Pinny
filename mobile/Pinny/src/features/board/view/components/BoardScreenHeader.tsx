@@ -55,6 +55,7 @@ export function BoardScreenHeader({ vm, isLoading }: BoardScreenHeaderProps) {
             onOpenArchived={vm.openArchived}
             onDuplicate={vm.duplicateBoard}
             onMoveToFolder={vm.moveBoardToFolder}
+            onSaveAsTemplate={vm.saveAsTemplate}
             onDelete={vm.requestDeleteBoard}
           />
         )

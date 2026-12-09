@@ -13,13 +13,21 @@ interface FolderMenuProps {
   onCreateBoard: () => void;
   // Modo "Selecionar": escolher quadros para fixar na Início ou excluir.
   onSelect: () => void;
+  // "Arquivar": volta para a Início e arquiva (com desfazer, sem alerta).
+  onArchive: () => void;
   // "Apagar": alerta de confirmação; ao confirmar, volta para a Início e apaga (com desfazer).
   onDelete: () => void;
 }
 
 // "…" do topo da pasta (menu nativo do iOS). Renomear é tocar no nome; fixar a pasta na Início
 // fica só no "⋮" da Início.
-export function FolderMenu({ onCustomize, onCreateBoard, onSelect, onDelete }: FolderMenuProps) {
+export function FolderMenu({
+  onCustomize,
+  onCreateBoard,
+  onSelect,
+  onArchive,
+  onDelete,
+}: FolderMenuProps) {
   return (
     <GlassMenu accessibilityLabel={text.options}>
       <Button label={text.select} systemImage="checkmark.circle" onPress={onSelect} />
@@ -29,6 +37,7 @@ export function FolderMenu({ onCustomize, onCreateBoard, onSelect, onDelete }: F
         systemImage="plus.rectangle.on.rectangle"
         onPress={onCreateBoard}
       />
+      <Button label={text.archive} systemImage="archivebox" onPress={onArchive} />
       <Divider />
       <Button label={text.delete} systemImage="trash" role="destructive" onPress={onDelete} />
     </GlassMenu>

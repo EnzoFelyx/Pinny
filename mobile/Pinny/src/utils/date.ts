@@ -1,17 +1,33 @@
 const LOCALE = 'pt-BR';
 
-// "segunda, 18 de maio" (sem o "-feira", como no Figma).
-export function formatWeekdayAndDate(date: Date): string {
-  const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' })
-    .format(date)
-    .replace('-feira', '');
-  const dayAndMonth = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' }).format(
-    date,
-  );
-  return `${weekday}, ${dayAndMonth}`;
+// "segunda" vira "Segunda".
+export function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function isSameDay(a: Date, b: Date): boolean {
+// "segunda" (sem o "-feira", como no Figma).
+export function formatWeekday(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { weekday: 'long' }).format(date).replace('-feira', '');
+}
+
+// "18 de maio".
+export function formatDayAndMonth(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' }).format(date);
+}
+
+// "segunda, 18 de maio" (sem o "-feira", como no Figma).
+export function formatWeekdayAndDate(date: Date): string {
+  return `${formatWeekday(date)}, ${formatDayAndMonth(date)}`;
+}
+
+// "Maio de 2026".
+export function formatMonthAndYear(date: Date): string {
+  return capitalize(
+    new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' }).format(date),
+  );
+}
+
+export function isSameDay(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
     a.getMonth() === b.getMonth() &&
@@ -44,7 +60,7 @@ export interface RelativeDayLabels {
   tomorrow: string;
 }
 
-function addDays(date: Date, days: number): Date {
+export function addDays(date: Date, days: number): Date {
   const next = new Date(date);
   next.setDate(next.getDate() + days);
   return next;
@@ -72,7 +88,7 @@ export function formatDayWithDate(date: Date, now: Date, labels: RelativeDayLabe
   const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' })
     .format(date)
     .replace('.', '');
-  const day = relative ? labels[relative] : weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  const day = relative ? labels[relative] : capitalize(weekday);
   return `${day}, ${formatShortDateWithYear(date, now)}`;
 }
 
@@ -80,4 +96,20 @@ export function formatDayWithDate(date: Date, now: Date, labels: RelativeDayLabe
 // outro).
 export function formatDueDate(due: Date, now: Date, todayLabel: (time: string) => string): string {
   return isSameDay(due, now) ? todayLabel(formatHour(due)) : formatShortDateWithYear(due, now);
+}
+
+// Meia-noite do mesmo dia (no fuso do aparelho).
+export function startOfDay(date: Date): Date {
+  const day = new Date(date);
+  day.setHours(0, 0, 0, 0);
+  return day;
+}
+
+// Dia 1 do mês da data, à meia-noite; months anda meses para frente ou para trás.
+export function startOfMonth(date: Date, months = 0): Date {
+  return new Date(date.getFullYear(), date.getMonth() + months, 1);
+}
+
+export function isSameMonth(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 }

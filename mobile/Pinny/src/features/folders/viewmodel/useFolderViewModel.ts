@@ -17,6 +17,7 @@ import type { Folder } from '../model/folder.schema';
 import { folderRepository } from '../model/folderRepository';
 import { useBoardSelection } from './useBoardSelection';
 import { useDeleteFolder } from './useDeleteFolder';
+import { useFolderArchive } from './useFolderArchive';
 import { toBoardItem } from './useFolderItems';
 
 const text = ptBR.folders;
@@ -39,8 +40,8 @@ export function useFolderViewModel(folderId: string) {
       Promise.all([folderRepository.getById(folderId), boardRepository.listByFolder(folderId)])
         .then(([folder, boards]) => {
           if (!isActive) return;
-          // Pasta apagada (ex.: em outra tela): volta para a Início.
-          if (!folder) {
+          // Pasta apagada ou arquivada (ex.: em outra tela): volta para a Início.
+          if (!folder || folder.archivedAt !== null) {
             if (!isLeavingRef.current) router.back();
             return;
           }
@@ -69,6 +70,13 @@ export function useFolderViewModel(folderId: string) {
   });
 
   const requestFolderDelete = deleteFolder.request;
+  const { archive } = useFolderArchive();
+  // "Arquivar" do "…": volta para a Início antes de arquivar (como o "Apagar").
+  const archiveFolder = useCallback(() => {
+    isLeavingRef.current = true;
+    router.back();
+    void archive(folderId);
+  }, [archive, folderId]);
 
   const folderBoards = useMemo(() => data?.boards ?? [], [data]);
   const deleteBoard = useDeleteBoard(folderBoards);
@@ -157,6 +165,7 @@ export function useFolderViewModel(folderId: string) {
       () => requestFolderDelete(folderId),
       [requestFolderDelete, folderId],
     ),
+    archiveFolder,
     deleteFolderRequest: deleteFolder.confirmRequest,
     confirmDeleteFolder: deleteFolder.confirm,
     cancelDeleteFolder: deleteFolder.cancel,

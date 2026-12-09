@@ -22,6 +22,9 @@ const textPairs: Pair[] = [
   ['textOnPrimary', 'primary'],
   ...onEach('onSecondary', [...SURFACES, 'secondary']),
   ['textDisabled', 'disabledBackground'],
+  // Agenda: o número de hoje em roxo e, no dia escolhido (lavanda), em roxo escuro.
+  ['primary', 'surface'],
+  ['onSecondary', 'lavender'],
   // Snackbar.
   ['onInverseSurface', 'inverseSurface'],
   ['inverseAction', 'inverseSurface'],

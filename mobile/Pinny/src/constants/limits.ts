@@ -42,3 +42,17 @@ export const DATA_CHANGE_SETTLE_MS = 50;
 
 // Filtro "Próximos dias" do quadro: cartões com prazo de hoje até esta quantidade de dias.
 export const UPCOMING_DAYS = 7;
+
+// Lembretes: quanto antes do prazo cada opção toca (em minutos; 0 = na hora). Um prazo novo já
+// vem com o lembrete de 15 minutos (Figma). O iOS guarda no máximo 64 notificações agendadas por
+// app: o Pinny agenda só as mais próximas, com folga.
+export const REMINDER_OPTIONS_MINUTES = [0, 15, 60, 1440] as const;
+export const DEFAULT_REMINDER_MINUTES = 15;
+export const MAX_SCHEDULED_REMINDERS = 60;
+// Depois de uma mudança no banco, espera esse tempo antes de reagendar os lembretes e atualizar
+// o calendário do iPhone (junta mudanças seguidas).
+export const DATA_SYNC_DELAY_MS = 500;
+
+// Calendário do iPhone (etapa 9.3): cada prazo vira um evento de 30 minutos que começa no horário
+// do prazo (decisão do autor, 2026-12-04).
+export const CALENDAR_EVENT_MINUTES = 30;

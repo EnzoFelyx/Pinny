@@ -7,6 +7,7 @@ import { attachmentRepository } from '@/features/card/model/attachmentRepository
 import { cardRepository } from '@/features/card/model/cardRepository';
 import { checklistRepository } from '@/features/card/model/checklistRepository';
 import { folderRepository } from '@/features/folders/model/folderRepository';
+import { templateRepository } from '@/features/templates/model/templateRepository';
 import { type HistoryEntry, popEntry, pushEntry } from '@/features/history/model/actionHistory';
 import { applyUndo } from '@/features/history/model/applyUndo';
 import { createId } from '@/utils/id';
@@ -88,6 +89,7 @@ export function useDevDataViewModel() {
           boards: boardRepository,
           labels: labelRepository,
           folders: folderRepository,
+          templates: templateRepository,
           checklist: checklistRepository,
           attachments: attachmentRepository,
         });

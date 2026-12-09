@@ -3,6 +3,7 @@ import { FolderPlus } from 'lucide-react-native';
 import { NameSheet } from '@/components/NameSheet';
 import { ptBR } from '@/i18n/pt-BR';
 
+import { FolderAppearanceFields } from './components/FolderAppearanceFields';
 import { useNewFolderViewModel } from '../viewmodel/useNewFolderViewModel';
 
 export function NewFolderScreen() {
@@ -21,6 +22,8 @@ export function NewFolderScreen() {
       errorText={vm.errorText}
       onChangeName={vm.changeName}
       onSubmit={vm.create}
-    />
+    >
+      <FolderAppearanceFields draft={vm.appearance} />
+    </NameSheet>
   );
 }

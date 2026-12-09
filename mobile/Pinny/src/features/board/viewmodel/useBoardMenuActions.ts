@@ -60,6 +60,12 @@ export function useBoardMenuActions({
   return {
     duplicateBoard: duplicate,
     // Mover quadro: folha nativa com as pastas.
+    // "Salvar como modelo": folha com o nome; guarda as colunas e as etiquetas.
+    saveAsTemplate: useCallback(() => {
+      if (board) {
+        openRoute({ pathname: '/board/[boardId]/save-template', params: { boardId: board.id } });
+      }
+    }, [board]),
     moveBoardToFolder: useCallback(() => {
       if (board) openRoute({ pathname: '/board/[boardId]/move', params: { boardId: board.id } });
     }, [board]),

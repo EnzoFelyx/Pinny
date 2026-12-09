@@ -18,7 +18,7 @@ import { type CardDetail, loadCardDetail } from '../model/cardDetail';
 import type { DueDateBlockValue } from '../view/components/DueDateBlock';
 import { updateCardFields } from '../model/cardEdits';
 import { cardRepository } from '../model/cardRepository';
-import { dueDateParts } from './dueDateText';
+import { dueDateParts, reminderLine } from './dueDateText';
 import { useCardChecklist } from './useCardChecklist';
 import { useCardPhotos } from './useCardPhotos';
 
@@ -31,16 +31,21 @@ function noop() {}
 // horário"). Concluído sem prazo também não tem bloco.
 function toDueDateBlock(
   dueAt: string | null,
+  reminderMinutes: number | null,
   status: DeadlineStatus,
   now: Date,
 ): DueDateBlockValue | null {
   const due = dueAt ? new Date(dueAt) : null;
   if (!due || Number.isNaN(due.getTime())) return null;
   const { day, time } = dueDateParts(due, now);
+  const reminderText = reminderLine(due, reminderMinutes);
   return {
     text: text.dueValue(day, time),
-    accessibilityLabel: text.dueA11y(day, time, ptBR.card.deadlineStatus[status]),
+    accessibilityLabel: [text.dueA11y(day, time, ptBR.card.deadlineStatus[status]), reminderText]
+      .filter(Boolean)
+      .join(', '),
     status,
+    reminderText,
   };
 }
 
@@ -187,7 +192,10 @@ export function useCardDetailViewModel(cardId: string) {
     })),
     priority: card?.priority ?? undefined,
     deadline,
-    dueDate: card && deadline ? toDueDateBlock(card.dueAt, deadline.status, now) : null,
+    dueDate:
+      card && deadline
+        ? toDueDateBlock(card.dueAt, card.reminderMinutes, deadline.status, now)
+        : null,
     openDueDate,
     checklist,
     photos,

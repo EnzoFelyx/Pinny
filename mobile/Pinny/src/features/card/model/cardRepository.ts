@@ -21,7 +21,16 @@ export interface NewCardInput {
 }
 
 export type CardPatch = Partial<
-  Pick<Card, 'title' | 'description' | 'priority' | 'dueAt' | 'completedAt' | 'archivedAt'>
+  Pick<
+    Card,
+    | 'title'
+    | 'description'
+    | 'priority'
+    | 'dueAt'
+    | 'reminderMinutes'
+    | 'completedAt'
+    | 'archivedAt'
+  >
 >;
 
 export interface CardRepository {

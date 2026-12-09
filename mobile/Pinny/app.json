@@ -62,6 +62,19 @@
           "microphonePermission": false
         }
       ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "O Pinny cria o calendário \"Pinny\" com os prazos dos seus cartões e, se você quiser, mostra na Agenda os eventos dos calendários que escolher. Nada sai do seu celular.",
+          "remindersPermission": false
+        }
+      ],
       "expo-status-bar"
     ],
     "experiments": {

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Checkbox } from '@/components/Checkbox';
-import { Toggle } from '@/components/Toggle';
 
 // Peças do modal "Filtrar" (Figma "Filter panel open").
 
@@ -75,20 +74,5 @@ export function CheckChoice({
         {children}
       </View>
     </Pressable>
-  );
-}
-
-interface ToggleOptionProps {
-  label: string;
-  value: boolean;
-  onValueChange: (value: boolean) => void;
-}
-
-export function ToggleOption({ label, value, onValueChange }: ToggleOptionProps) {
-  return (
-    <View className="h-10 flex-row items-center justify-between">
-      <Text className="text-label text-text-primary">{label}</Text>
-      <Toggle value={value} onValueChange={onValueChange} accessibilityLabel={label} />
-    </View>
   );
 }

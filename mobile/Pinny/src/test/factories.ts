@@ -13,6 +13,7 @@ export function makeCard(overrides: Partial<Card> = {}): Card {
     description: '',
     priority: null,
     dueAt: null,
+    reminderMinutes: null,
     completedAt: null,
     archivedAt: null,
     position: 1,

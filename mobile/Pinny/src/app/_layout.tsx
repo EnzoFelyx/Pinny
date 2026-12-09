@@ -9,6 +9,8 @@ import { EmptyState } from '@/components/EmptyState';
 import { useDatabaseStatus } from '@/db/useDatabaseStatus';
 import { SnackbarHost } from '@/features/feedback/view/SnackbarHost';
 import { ShakeToUndoListener } from '@/features/history/view/ShakeToUndoListener';
+import { CalendarSyncListener } from '@/features/calendarSync/view/CalendarSyncListener';
+import { ReminderListener } from '@/features/reminders/view/ReminderListener';
 import { ptBR } from '@/i18n/pt-BR';
 import { registerCurrentRouteReader } from '@/navigation/openRoute';
 import { colors } from '@/theme';
@@ -59,6 +61,8 @@ export default function RootLayout() {
             <Stack.Screen name="board/[boardId]/index" />
             {/* Arquivados: mesmo topo desenhado pela tela (como o quadro). */}
             <Stack.Screen name="board/[boardId]/archived" />
+            {/* Quadro de uma pasta arquivada, só para ver: mesmo topo desenhado pela tela. */}
+            <Stack.Screen name="board/[boardId]/preview" />
             <Stack.Screen name="board/[boardId]/move" options={scrollableSheetScreenOptions} />
             <Stack.Screen
               name="board/[boardId]/move-cards"
@@ -67,6 +71,8 @@ export default function RootLayout() {
             <Stack.Screen name="dev/gallery" options={pushedScreenOptions} />
             {/* A pasta também desenha o próprio topo (como o quadro). */}
             <Stack.Screen name="folder/[folderId]/index" />
+            {/* Pastas arquivadas: topo desenhado pela tela (como a pasta). */}
+            <Stack.Screen name="folders/archived" />
             <Stack.Screen name="folder/new" options={sheetScreenOptions} />
             <Stack.Screen name="folder/[folderId]/rename" options={sheetScreenOptions} />
             <Stack.Screen name="folder/[folderId]/new-board" options={sheetScreenOptions} />
@@ -81,9 +87,22 @@ export default function RootLayout() {
             {/* Foto anexada: topo próprio (ScreenHeader), como a tela do cartão. */}
             <Stack.Screen name="card/[cardId]/photo/[attachmentId]" />
             <Stack.Screen name="column/new" options={sheetScreenOptions} />
+            {/* Modelos: a prévia desenha o próprio topo; criar, salvar e renomear são folhas. */}
+            <Stack.Screen name="templates/[templateId]/index" />
+            <Stack.Screen name="templates/[templateId]/new-board" options={sheetScreenOptions} />
+            <Stack.Screen name="templates/[templateId]/rename" options={sheetScreenOptions} />
+            <Stack.Screen name="board/[boardId]/save-template" options={sheetScreenOptions} />
+            {/* Explicação antes do pedido de notificações do iOS. */}
+            <Stack.Screen name="permissions/notifications" options={sheetScreenOptions} />
+            {/* Explicação antes do pedido de calendário do iOS (sincronização da Agenda). */}
+            <Stack.Screen name="permissions/calendar" options={sheetScreenOptions} />
+            {/* Escolha dos calendários do iPhone que aparecem na Agenda. */}
+            <Stack.Screen name="agenda/calendars" options={scrollableSheetScreenOptions} />
           </Stack>
           {/* Chacoalhar para desfazer e o snackbar global valem para todas as telas. */}
           <ShakeToUndoListener />
+          <ReminderListener />
+          <CalendarSyncListener />
           <SnackbarHost />
         </>
       ) : null}
