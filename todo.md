@@ -20,8 +20,8 @@
 | 6 | Quadro kanban (o diferencial) | ✅ |
 | 6R | Refac / Perform (branch própria) | ✅ |
 | 7 | Card completo | ✅ |
-| 8 | Pastas e templates | 🟨 |
-| 9 | Notificações e calendário | 🟨 |
+| 8 | Pastas e templates | ✅ |
+| 9 | Notificações e calendário | ✅ |
 | 10 | Criar cartão e agendamento por voz com IA | ⬜ |
 | 11 | Automações e desfazer | ⬜ |
 | 12 | Configurações e privacidade | ⬜ |
@@ -328,7 +328,11 @@
 
 **Objetivo:** organizar vários quadros e começar rápido.
 
-- [ ] Criar, renomear e excluir pastas
+- [x] Criar, renomear e excluir pastas
+  - [x] Cor e ícone ao criar a pasta e na folha "Personalizar pasta" (antes "Renomear pasta"; 2026-12-04)
+  - [x] Conferir a cor e o ícone da pasta no iPhone (2026-12-08)
+  - [x] Início lista as pastas da usada mais recentemente para a mais antiga, depois das fixadas (pedido do autor, 2026-12-08)
+  - [x] Conferir a ordem das pastas no iPhone (2026-12-08)
   - [x] Tela da pasta (`/folder/[folderId]`, aberta pelo "+N quadros" da Início): todos os quadros em grade, busca pelo nome, "Novo quadro" no fim, renomear no título e no "…", estado vazio e skeleton (adiantado em 2026-11-03)
   - [x] "Apagar" pasta no "⋮" da Início e no "…" da tela da pasta, com confirmação e desfazer (adiantado em 2026-11-11: o item existia mas não fazia nada)
 - [x] Pastas arquivadas (pedido do autor, 2026-11-03; feito em 2026-12-01)
@@ -338,13 +342,13 @@
   - [x] Quadro de uma pasta arquivada só para ver, com "Desarquivar pasta"
   - [x] Testes (modelo, histórico e ViewModels)
   - [x] Conferir no iPhone
-- [ ] Criar, renomear, mover e excluir quadros
+- [x] Criar, renomear, mover e excluir quadros (renomear no título e mover pelo "…" do quadro, feitos na etapa 6.4)
   - [x] Criar quadro pelo "+" da pasta (folha "Novo quadro", já com "Pendentes" e "Concluídas")
   - [x] Excluir quadro segurando o quadro na tela da pasta (alerta de confirmação e desfazer)
 - [x] Templates prontos (Estudos, Tarefas da semana, Projeto pessoal, Viagem): aba Modelos, prévia e folha "Novo quadro a partir de X" (2026-12-03)
 - [x] Criar template personalizado a partir de um quadro: "Salvar como modelo" no "…" do quadro, com renomear e apagar em "Meus modelos" (2026-12-03)
 - [x] Testes (modelos prontos e salvos, criar quadro, salvar, desfazer e ViewModels)
-- [ ] Testes que ficaram para depois (levantados em 2026-12-04, a pedido do autor): `useTemplatePreviewViewModel` (19%) e `useRenameTemplateViewModel` (0%), e os componentes compartilhados `SegmentedControl` e `MenuPickerField` (0%)
+- [x] Testes que ficaram para depois: `useTemplatePreviewViewModel`, `useRenameTemplateViewModel` e `MenuPickerField` (2026-12-04). O `SegmentedControl` é só o controle nativo do SwiftUI, que não roda no Jest: conferido no iPhone
 - [x] Salvar como modelo com os cartões: interruptor "Incluir os cartões", ligado por padrão (2026-12-04)
 - [x] Nome único ao salvar e renomear modelos (2026-12-04)
 - [x] Conferir os modelos no iPhone (2026-12-04)
@@ -361,13 +365,16 @@
 - [x] Tela de explicação antes de pedir permissão de notificações
 - [x] Agendar, atualizar e cancelar notificações locais conforme o card (lembrete na folha "Data e horário", linha no detalhe, tocar abre o cartão)
 - [x] Conferir os lembretes no iPhone (2026-12-04)
-- [ ] Testes que ficaram para depois (levantados em 2026-12-04, a pedido do autor): `useReminderSync` e `useNotificationPermissionViewModel` (0%) e o componente compartilhado `PermissionSheet` (0%)
+- [x] Testes que ficaram para depois: `useReminderSync`, `useNotificationPermissionViewModel`, `PermissionSheet`, `HighlightPanel`, `ToggleRow` e os componentes da Agenda (2026-12-04)
 - [x] Tela Calendário: visões mensal e semanal com mini post-its (aba Agenda, lista do dia e estados vazios; 2026-12-04)
 - [x] Conferir a Agenda no iPhone (2026-12-04)
-- [ ] Tela de explicação antes de pedir permissão de calendário
-- [ ] Sincronização com o calendário do celular (começa desligada)
-- [ ] Ao desativar a sincronização, oferecer remover os eventos criados pelo app
-- [ ] Testes
+- [x] Tela de explicação antes de pedir permissão de calendário (folha "Seus prazos no calendário", 2026-12-04)
+- [x] Sincronização com o calendário do celular (começa desligada): interruptor no pé da Agenda, calendário "Pinny", eventos de 30 min (2026-12-04)
+- [x] Ao desativar a sincronização, oferecer remover os eventos criados pelo app ("Apagar o calendário" / "Manter os eventos")
+- [x] Testes (plano, conciliação, ligar e desligar, ViewModels)
+- [x] Conferir a sincronização com o calendário no iPhone (sem rebuild: o `expo-calendar` já entrou no binário na 9.1) (2026-12-08)
+- [x] Eventos do celular na Agenda, só para ver, com a escolha dos calendários (pedido do autor, 2026-12-08)
+- [x] Conferir os eventos do celular na Agenda no iPhone (pede rebuild: texto da permissão no `app.json`) (2026-12-08)
 
 **Pronto quando:** o lembrete tocar no horário, os cards aparecerem no calendário do app e do celular, e o app funcionar normalmente com as permissões negadas.
 
@@ -420,14 +427,14 @@
 
 - [ ] 🔔 **Lembrete:** tela de primeira abertura pedindo o nome ou apelido da saudação (adiada da etapa 5). Hoje o nome está fixo ("Enzo") no `useHomeViewModel`. Guardar só no aparelho, incluir em "Apagar todos os meus dados" e citar na política de privacidade
 - [ ] Notificações (ativar e desativar)
-- [ ] Sincronização do calendário
+- [ ] Sincronização do calendário (o mesmo `CalendarSyncToggle` da Agenda)
 - [ ] Desfazer ao chacoalhar (ativar e desativar)
 - [ ] Política de privacidade
 - [ ] Termos de uso
 - [ ] Sobre (desenvolvedor, contato e versão)
 - [ ] Licenças de código aberto
 - [ ] Exportar dados (JSON)
-- [ ] Apagar todos os meus dados (com confirmação)
+- [ ] Apagar todos os meus dados (com confirmação), incluindo o calendário "Pinny" do iPhone e os lembretes agendados
 - [ ] Revisar textos de permissão nativos em português
 
 **Pronto quando:** todos os itens do resumo da seção 12 do `CLAUDE.md` estiverem disponíveis em Configurações, sem nenhuma opção de tema ou cor.
