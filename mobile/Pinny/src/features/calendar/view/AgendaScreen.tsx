@@ -4,12 +4,15 @@ import { ScrollView, Text, View } from 'react-native';
 import { GlassTextButton } from '@/components/GlassTextButton';
 import { HighlightPanel } from '@/components/HighlightPanel';
 import { SegmentedControl } from '@/components/SegmentedControl';
+import { CalendarSyncToggle } from '@/features/calendarSync/view/CalendarSyncToggle';
+import { PhoneEventsToggle } from '@/features/calendarSync/view/PhoneEventsToggle';
 import { ptBR } from '@/i18n/pt-BR';
 
 import { useAgendaViewModel } from '../viewmodel/useAgendaViewModel';
 import { AgendaCardRow } from './components/AgendaCardRow';
 import { MonthGrid } from './components/MonthGrid';
 import { PeriodNavigator } from './components/PeriodNavigator';
+import { PhoneEventRow } from './components/PhoneEventRow';
 import { WeekStrip } from './components/WeekStrip';
 
 // Aba Agenda (Figma "Agenda · Visão mensal/semanal", com os estados vazios da versão nova): o
@@ -87,7 +90,7 @@ export function AgendaScreen() {
                 <Text className="text-caption text-text-secondary">{vm.dayCountText}</Text>
               ) : null}
             </View>
-            {vm.dayCards.length === 0 ? (
+            {vm.dayItems.length === 0 ? (
               <HighlightPanel
                 icon={CalendarDays}
                 tone="babyBlue"
@@ -95,17 +98,29 @@ export function AgendaScreen() {
                 message={vm.empty.dayMessage}
               />
             ) : (
-              vm.dayCards.map((card) => (
-                <AgendaCardRow
-                  key={card.id}
-                  card={card}
-                  hint={vm.openCardHint}
-                  onOpen={vm.openCard}
-                />
-              ))
+              vm.dayItems.map((entry) =>
+                entry.kind === 'card' ? (
+                  <AgendaCardRow
+                    key={entry.key}
+                    card={entry.item}
+                    hint={vm.openCardHint}
+                    onOpen={vm.openCard}
+                  />
+                ) : (
+                  <PhoneEventRow
+                    key={entry.key}
+                    event={entry.item}
+                    hint={vm.openEventHint}
+                    onOpen={vm.openEvent}
+                  />
+                ),
+              )
             )}
           </View>
         )}
+
+        <CalendarSyncToggle />
+        <PhoneEventsToggle />
       </ScrollView>
     </View>
   );

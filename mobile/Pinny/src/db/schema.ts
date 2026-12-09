@@ -36,6 +36,11 @@ export const folders = sqliteTable('folders', {
   // Quando a pasta foi arquivada (null = ativa). Arquivada, some da Início, da busca e das
   // folhas de mover, e perde a fixação.
   archivedAt: text('archived_at'),
+  // Última vez que a pasta foi usada (decisão do autor, 2026-12-08): criada, personalizada,
+  // desarquivada, um quadro dela aberto ou qualquer mudança nos quadros, colunas e cartões dela.
+  // A Início lista as pastas da mais recente para a mais antiga (depois das fixadas). Mudanças
+  // no conteúdo são gravadas por gatilhos do SQLite (migração 0010).
+  activityAt: text('activity_at'),
   ...timestamps,
 });
 
@@ -154,8 +159,6 @@ export const attachments = sqliteTable(
   (table) => [index('attachments_card_idx').on(table.cardId)],
 );
 
-// Preferências do app (chave e valor em texto), só no aparelho. Ex.: se a dica do chacoalhar
-// já foi mostrada. Entra em "Apagar todos os meus dados".
 // Modelos salvos pelo usuário ("Salvar como modelo" no "…" do quadro). Os modelos prontos ficam
 // no código. "content" é JSON (colunas e etiquetas), validado pelo Zod em templateRepository.
 export const templates = sqliteTable('templates', {
@@ -165,7 +168,18 @@ export const templates = sqliteTable('templates', {
   ...timestamps,
 });
 
+// Preferências do app (chave e valor em texto), só no aparelho. Ex.: se a dica do chacoalhar
+// já foi mostrada. Entra em "Apagar todos os meus dados".
 export const preferences = sqliteTable('preferences', {
   key: text('key').primaryKey(),
   value: text('value').notNull(),
+});
+
+// Evento que o Pinny criou no calendário "Pinny" do iPhone para cada cartão com prazo (etapa 9.3).
+// Sem chave estrangeira de propósito: quando o cartão é apagado, a linha fica até a sincronização
+// apagar o evento dele. "fingerprint" marca o que o evento mostra (para saber se mudou).
+export const calendarEvents = sqliteTable('calendar_events', {
+  cardId: text('card_id').primaryKey(),
+  eventId: text('event_id').notNull(),
+  fingerprint: text('fingerprint').notNull(),
 });

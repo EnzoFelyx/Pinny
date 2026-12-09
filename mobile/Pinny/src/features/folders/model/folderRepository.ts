@@ -17,6 +17,13 @@ export interface NewFolderInput {
   color?: LabelColor;
 }
 
+// Nome e aparência da pasta (folha "Personalizar pasta").
+export interface FolderAppearance {
+  title: string;
+  icon: FolderIcon;
+  color: LabelColor;
+}
+
 // Onde a pasta está: posição, fixação e arquivamento (o que o "Desfazer" do arquivar precisa).
 export interface FolderPlacement {
   position: number;
@@ -26,14 +33,20 @@ export interface FolderPlacement {
 
 export interface FolderRepository {
   // Só as ativas: fixadas primeiro (da fixada mais recente para a mais antiga), depois as outras
-  // pela posição.
+  // da usada mais recentemente para a mais antiga (activityAt; decisão do autor, 2026-12-08).
   list(): Promise<Folder[]>;
   // Só as arquivadas, da arquivada mais recente para a mais antiga.
   listArchived(): Promise<Folder[]>;
   countArchived(): Promise<number>;
   getById(id: string): Promise<Folder | null>;
   create(input: NewFolderInput): Promise<Folder>;
-  rename(id: string, title: string): Promise<void>;
+  // Folha "Personalizar pasta": nome, ícone e cor de uma vez.
+  customize(id: string, appearance: FolderAppearance): Promise<void>;
+  // Marca a pasta como usada agora (ex.: um quadro dela foi aberto). As mudanças nos quadros,
+  // colunas e cartões já marcam sozinhas, por gatilhos do banco.
+  touch(id: string): Promise<void>;
+  // Grava um último uso exato (o "Desfazer" devolve o de antes).
+  setActivityAt(id: string, activityAt: string | null): Promise<void>;
   move(id: string, placement: Placement): Promise<void>;
   // Fixa no topo da Início (pinnedAt = agora) ou desafixa (null).
   setPinnedAt(id: string, pinnedAt: string | null): Promise<void>;
@@ -53,7 +66,13 @@ export function createFolderRepository(database: Database = db): FolderRepositor
         .select()
         .from(folders)
         .where(isNull(folders.archivedAt))
-        .orderBy(sql`${folders.pinnedAt} IS NULL`, desc(folders.pinnedAt), asc(folders.position))
+        .orderBy(
+          sql`${folders.pinnedAt} IS NULL`,
+          desc(folders.pinnedAt),
+          desc(sql`coalesce(${folders.activityAt}, ${folders.createdAt})`),
+          // Empate (mesmo milissegundo): a criada por último primeiro.
+          desc(folders.position),
+        )
         .all();
       return parseRows(folderSchema, rows, 'folders');
     },
@@ -97,6 +116,7 @@ export function createFolderRepository(database: Database = db): FolderRepositor
           icon,
           color,
           position: positionAtEnd(siblings),
+          activityAt: now,
           createdAt: now,
           updatedAt: now,
         })
@@ -105,8 +125,20 @@ export function createFolderRepository(database: Database = db): FolderRepositor
       return parseRow(folderSchema, row, 'folders');
     },
 
-    async rename(id, title) {
-      database.update(folders).set({ title, updatedAt: nowIso() }).where(eq(folders.id, id)).run();
+    async customize(id, { title, icon, color }) {
+      database
+        .update(folders)
+        .set({ title, icon, color, activityAt: nowIso(), updatedAt: nowIso() })
+        .where(eq(folders.id, id))
+        .run();
+    },
+
+    async touch(id) {
+      database.update(folders).set({ activityAt: nowIso() }).where(eq(folders.id, id)).run();
+    },
+
+    async setActivityAt(id, activityAt) {
+      database.update(folders).set({ activityAt }).where(eq(folders.id, id)).run();
     },
 
     async move(id, placement) {

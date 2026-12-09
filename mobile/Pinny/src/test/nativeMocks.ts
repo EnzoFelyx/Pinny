@@ -92,6 +92,21 @@ jest.mock('expo-notifications', () => ({
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
 }));
 
+// Calendário do iPhone: sem acesso e sem calendários. Os testes da sincronização usam um
+// serviço de mentira (CalendarService), não este mock.
+jest.mock('expo-calendar', () => ({
+  EntityTypes: { EVENT: 'event', REMINDER: 'reminder' },
+  CalendarType: { BIRTHDAYS: 'birthdays', SUBSCRIBED: 'subscribed', LOCAL: 'local' },
+  getCalendars: jest.fn(() => Promise.resolve([])),
+  listEvents: jest.fn(() => Promise.resolve([])),
+  getCalendarPermissions: jest.fn(() => Promise.resolve({ granted: false, canAskAgain: true })),
+  requestCalendarPermissions: jest.fn(() => Promise.resolve({ granted: true, canAskAgain: true })),
+  getDefaultCalendarSync: jest.fn(() => ({ source: { id: 'source', name: 'iCloud' } })),
+  createCalendar: jest.fn(() => Promise.resolve({ id: 'calendar' })),
+  ExpoCalendar: { get: jest.fn(() => Promise.reject(new Error('missing'))) },
+  ExpoCalendarEvent: { get: jest.fn(() => Promise.reject(new Error('missing'))) },
+}));
+
 // Área segura (entalhe e indicador de início): o mock publicado pela própria biblioteca, com
 // margens zeradas.
 jest.mock('react-native-safe-area-context', () => {

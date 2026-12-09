@@ -16,6 +16,7 @@ import {
 
 import { type AgendaPosition, dayKey, monthWeeks, weekDays } from '../model/agendaCalendar';
 import type { AgendaCard } from '../model/agendaRepository';
+import { type AgendaEventItem, eventDotColors } from './phoneEventItems';
 
 const text = ptBR.calendar;
 const cardText = ptBR.card;
@@ -31,6 +32,8 @@ export interface AgendaDayCell {
   isOutside: boolean;
   chip: { text: string; status: DeadlineStatus } | null;
   moreText: string | null;
+  // Pontinhos dos eventos do iPhone no dia, na cor de cada calendário.
+  eventColors: string[];
   accessibilityLabel: string;
 }
 
@@ -43,6 +46,7 @@ export interface AgendaWeekDay {
   isToday: boolean;
   isSelected: boolean;
   hasCards: boolean;
+  eventColors: string[];
   accessibilityLabel: string;
 }
 
@@ -60,9 +64,11 @@ function statusOf(card: AgendaCard, now: Date): DeadlineStatus {
   return getDeadlineStatus(card, now) ?? 'normal';
 }
 
-function dayLabel(date: Date, now: Date, count: number): string {
-  return text.dayA11y(capitalize(formatWeekdayAndDate(date)), isSameDay(date, now), count);
+function dayLabel(date: Date, now: Date, cards: number, events: number): string {
+  return text.dayA11y(capitalize(formatWeekdayAndDate(date)), isSameDay(date, now), cards, events);
 }
+
+type EventGroups = ReadonlyMap<string, readonly AgendaEventItem[]>;
 
 export function toCardItem(card: AgendaCard, now: Date): AgendaCardItem {
   const due = new Date(card.dueAt);
@@ -93,6 +99,7 @@ export function toMonthCells(
   position: AgendaPosition,
   groups: ReadonlyMap<string, readonly AgendaCard[]>,
   now: Date,
+  eventGroups: EventGroups = new Map(),
 ): AgendaDayCell[][] {
   return monthWeeks(position.month).map((week) =>
     week.map((date) => {
@@ -109,7 +116,13 @@ export function toMonthCells(
           ? { text: formatHour(new Date(first.dueAt)), status: statusOf(first, now) }
           : null,
         moreText: rest.length > 0 ? text.more(rest.length) : null,
-        accessibilityLabel: dayLabel(date, now, (first ? 1 : 0) + rest.length),
+        eventColors: eventDotColors(eventGroups.get(key)),
+        accessibilityLabel: dayLabel(
+          date,
+          now,
+          (first ? 1 : 0) + rest.length,
+          eventGroups.get(key)?.length ?? 0,
+        ),
       };
     }),
   );
@@ -119,6 +132,7 @@ export function toWeekStrip(
   position: AgendaPosition,
   groups: ReadonlyMap<string, readonly AgendaCard[]>,
   now: Date,
+  eventGroups: EventGroups = new Map(),
 ): AgendaWeekDay[] {
   return weekDays(position.selected).map((date) => {
     const key = dayKey(date);
@@ -131,7 +145,8 @@ export function toWeekStrip(
       isToday: isSameDay(date, now),
       isSelected: isSameDay(date, position.selected),
       hasCards: count > 0,
-      accessibilityLabel: dayLabel(date, now, count),
+      eventColors: eventDotColors(eventGroups.get(key)),
+      accessibilityLabel: dayLabel(date, now, count, eventGroups.get(key)?.length ?? 0),
     };
   });
 }

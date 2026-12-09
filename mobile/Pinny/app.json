@@ -71,7 +71,7 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "O Pinny cria o calendário \"Pinny\" no seu celular com os prazos dos seus cartões e o mantém atualizado. Ele não lê os seus outros eventos.",
+          "calendarPermission": "O Pinny cria o calendário \"Pinny\" com os prazos dos seus cartões e, se você quiser, mostra na Agenda os eventos dos calendários que escolher. Nada sai do seu celular.",
           "remindersPermission": false
         }
       ],

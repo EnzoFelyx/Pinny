@@ -10,6 +10,8 @@ import m0005 from './0005_attachment_cover.sql';
 import m0006 from './0006_folder_archived_at.sql';
 import m0007 from './0007_templates.sql';
 import m0008 from './0008_card_reminder.sql';
+import m0009 from './0009_calendar_events.sql';
+import m0010 from './0010_folder_activity.sql';
 
   export default {
     journal,
@@ -22,7 +24,9 @@ m0004,
 m0005,
 m0006,
 m0007,
-m0008
+m0008,
+m0009,
+m0010
     }
   }
   

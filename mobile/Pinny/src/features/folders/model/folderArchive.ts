@@ -34,7 +34,7 @@ export async function archiveFolder(
   return placeOf(before);
 }
 
-// "Desarquivar": a pasta volta para o fim da Início, sem fixar. Devolve onde ela estava.
+// "Desarquivar": a pasta volta para a Início, sem fixar, no topo das não fixadas (conta como uso). Devolve onde ela estava.
 // null = a pasta não existe ou não está arquivada.
 export async function unarchiveFolder(
   folderId: string,
@@ -49,6 +49,7 @@ export async function unarchiveFolder(
     pinnedAt: null,
     archivedAt: null,
   });
+  await folders.touch(folderId);
   return placeOf(before);
 }
 

@@ -16,10 +16,26 @@ import {
   visibleRange,
 } from '../model/agendaCalendar';
 import { groupByDay } from '../model/agendaData';
-import { dayTitle, periodTitle, toCardItem, toMonthCells, toWeekStrip } from './agendaItems';
+import { calendarService } from '@/features/calendarSync/model/calendarService';
+
+import {
+  type AgendaCardItem,
+  dayTitle,
+  periodTitle,
+  toCardItem,
+  toMonthCells,
+  toWeekStrip,
+} from './agendaItems';
+import { type AgendaEventItem, groupEventsByDay } from './phoneEventItems';
 import { useAgendaCards } from './useAgendaCards';
+import { useAgendaPhoneEvents } from './useAgendaPhoneEvents';
 
 const text = ptBR.calendar;
+
+// Um item da lista do dia: um cartão ou um evento do iPhone, na ordem do horário.
+export type AgendaDayItem =
+  | { kind: 'card'; key: string; item: AgendaCardItem }
+  | { kind: 'event'; key: string; item: AgendaEventItem };
 // Duas iniciais se repetem (Q e S): a chave é a posição na semana.
 const weekdayHeaders = text.weekdayInitials.map((initial, weekday) => ({
   key: String(weekday),
@@ -34,14 +50,29 @@ export function useAgendaViewModel() {
   const [position, setPosition] = useState(() => positionAt(new Date(), 'month'));
   const range = useMemo(() => visibleRange(position), [position]);
   const { cards, errorText } = useAgendaCards(range);
+  const phoneEvents = useAgendaPhoneEvents(range);
   const groups = useMemo(() => groupByDay(cards ?? []), [cards]);
+  const eventGroups = useMemo(() => groupEventsByDay(phoneEvents, range), [phoneEvents, range]);
 
-  const dayCards = useMemo(
-    () => (groups.get(dayKey(position.selected)) ?? []).map((card) => toCardItem(card, now)),
-    [groups, position.selected, now],
-  );
+  // Cartões e eventos do dia escolhido: os eventos de dia todo primeiro, depois pelo horário.
+  const dayItems = useMemo((): AgendaDayItem[] => {
+    const key = dayKey(position.selected);
+    const cardItems = (groups.get(key) ?? []).map((card) => ({
+      time: new Date(card.dueAt).getTime(),
+      entry: { kind: 'card' as const, key: `card-${card.id}`, item: toCardItem(card, now) },
+    }));
+    const eventItems = (eventGroups.get(key) ?? []).map((item) => ({
+      time: item.sortTime,
+      entry: { kind: 'event' as const, key: `event-${item.key}`, item },
+    }));
+    return [...eventItems, ...cardItems].sort((a, b) => a.time - b.time).map(({ entry }) => entry);
+  }, [groups, eventGroups, position.selected, now]);
+  const dayCardCount = dayItems.filter((entry) => entry.kind === 'card').length;
   const hasCardsInMonth = (cards ?? []).some((card) =>
     isSameMonth(new Date(card.dueAt), position.month),
+  );
+  const hasEventsInMonth = [...eventGroups.keys()].some((key) =>
+    isSameMonth(new Date(`${key}T12:00:00`), position.month),
   );
   const isMonth = position.mode === 'month';
 
@@ -65,21 +96,23 @@ export function useAgendaViewModel() {
     selectDay: useCallback((date: Date) => setPosition((p) => selectDay(p, date)), []),
     weekdayHeaders,
     monthWeeks: useMemo(
-      () => (isMonth ? toMonthCells(position, groups, now) : []),
-      [isMonth, position, groups, now],
+      () => (isMonth ? toMonthCells(position, groups, now, eventGroups) : []),
+      [isMonth, position, groups, now, eventGroups],
     ),
     weekDays: useMemo(
-      () => (isMonth ? [] : toWeekStrip(position, groups, now)),
-      [isMonth, position, groups, now],
+      () => (isMonth ? [] : toWeekStrip(position, groups, now, eventGroups)),
+      [isMonth, position, groups, now, eventGroups],
     ),
     errorText,
     isLoaded: cards !== null,
     // Mês sem nenhum prazo: o bloco "Nada marcado neste mês" no lugar da lista do dia.
-    isMonthEmpty: isMonth && cards !== null && !hasCardsInMonth,
+    isMonthEmpty: isMonth && cards !== null && !hasCardsInMonth && !hasEventsInMonth,
     dayTitle: dayTitle(position.selected, now),
-    dayCountText: dayCards.length > 0 ? text.cardCount(dayCards.length) : null,
-    dayCards,
+    dayCountText:
+      dayItems.length > 0 ? text.dayCount(dayCardCount, dayItems.length - dayCardCount) : null,
+    dayItems,
     openCardHint: text.openCardHint,
+    openEventHint: text.openEventHint,
     empty: {
       dayTitle: text.emptyDayTitle,
       dayMessage: text.emptyDayMessage,
@@ -88,6 +121,13 @@ export function useAgendaViewModel() {
     },
     openCard: useCallback((cardId: string) => {
       openRoute({ pathname: '/card/[cardId]', params: { cardId } });
+    }, []),
+    openEvent: useCallback((item: AgendaEventItem) => {
+      calendarService
+        .openPhoneEvent(item.eventId, item.instanceStartDate)
+        .catch((error: unknown) => {
+          console.warn('Falha ao abrir o evento do iPhone.', error);
+        });
     }, []),
   };
 }

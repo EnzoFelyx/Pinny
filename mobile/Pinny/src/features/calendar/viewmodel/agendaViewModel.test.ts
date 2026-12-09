@@ -78,7 +78,9 @@ describe('useAgendaViewModel', () => {
     const { result } = await renderAgenda();
 
     expect(result.current.dayTitle.startsWith('Hoje, ')).toBe(true);
-    expect(result.current.dayCards.map((item) => item.id)).toContain(card.id);
+    expect(result.current.dayItems.map((entry) => entry.item)).toContainEqual(
+      expect.objectContaining({ id: card.id }),
+    );
     const today = result.current.monthWeeks.flat().find((cell) => cell.isToday);
     expect(today?.chip?.text).toBe('12h');
     expect(today?.isSelected).toBe(true);
@@ -86,12 +88,12 @@ describe('useAgendaViewModel', () => {
 
   test('reloads when the database changes', async () => {
     const { result } = await renderAgenda();
-    const before = result.current.dayCards.length;
+    const before = result.current.dayItems.length;
 
     await seedTodayCard('Mercado');
     await act(async () => emitDataChange());
 
-    await waitFor(() => expect(result.current.dayCards.length).toBe(before + 1));
+    await waitFor(() => expect(result.current.dayItems.length).toBe(before + 1));
   });
 
   test('switches to the week strip and walks one week at a time', async () => {

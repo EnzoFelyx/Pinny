@@ -129,7 +129,19 @@ export const ptBR = {
     folderNameLabel: 'Nome da pasta',
     folderNamePlaceholder: 'Minha próxima ideia',
     createFolder: 'Criar pasta',
-    renameFolderTitle: 'Renomear pasta',
+    customizeFolderTitle: 'Personalizar pasta',
+    colorLabel: 'Cor',
+    iconLabel: 'Ícone',
+    iconA11y: {
+      folder: 'Pasta',
+      briefcase: 'Maleta',
+      heart: 'Coração',
+      lightbulb: 'Lâmpada',
+      book: 'Livro',
+      plane: 'Avião',
+      house: 'Casa',
+      star: 'Estrela',
+    },
   },
   search: {
     title: 'Buscar',
@@ -267,6 +279,50 @@ export const ptBR = {
       continue: 'Continuar',
       notNow: 'Agora não',
     },
+  },
+  // Sincronização com o calendário do iPhone (etapa 9.3).
+  calendarSync: {
+    // Linha no pé da Agenda.
+    toggle: 'Sincronizar com a agenda do celular',
+    toggleHint: 'Os prazos dos cartões aparecem no calendário "Pinny" do iPhone.',
+    // Nota de cada evento: "Estúdio criativo · Em andamento" (e "Concluído", se for o caso).
+    eventNotes: (boardTitle: string, columnTitle: string, isDone: boolean) =>
+      `${boardTitle} · ${columnTitle}${isDone ? ' · Concluído' : ''}`,
+    // Linha "Mostrar eventos do celular" (pé da Agenda) e a folha dos calendários.
+    events: {
+      toggle: 'Mostrar eventos do celular',
+      toggleHint: 'Os eventos dos calendários escolhidos aparecem na Agenda, só para ver.',
+      calendars: 'Calendários',
+      calendarsValue: (chosen: number, total: number) => `${chosen} de ${total}`,
+      calendarsA11y: (chosen: number, total: number) =>
+        `Escolher os calendários, ${chosen} de ${total} na Agenda`,
+      sheetTitle: 'Calendários na Agenda',
+      sheetHint: 'Os eventos ficam no iPhone: o Pinny só mostra, sem guardar nem enviar.',
+      empty: 'Nenhum calendário encontrado no iPhone.',
+      done: 'Pronto',
+    },
+    permission: {
+      title: 'Seu calendário no Pinny',
+      message:
+        'O Pinny cria um calendário "Pinny" com os prazos dos cartões e mostra na Agenda os eventos dos calendários que você escolher. Nada sai do seu celular.',
+      continue: 'Continuar',
+      notNow: 'Agora não',
+    },
+    denied: {
+      title: 'Calendário desligado para o Pinny',
+      message: 'Para sincronizar os prazos, permita o acesso ao calendário nos Ajustes do iPhone.',
+      openSettings: 'Abrir Ajustes',
+      cancel: 'Agora não',
+    },
+    turnOff: {
+      title: 'Parar de sincronizar?',
+      message: 'Quer apagar o calendário "Pinny" e os eventos que o app criou no seu celular?',
+      remove: 'Apagar o calendário',
+      keep: 'Manter os eventos',
+      cancel: 'Cancelar',
+    },
+    errorText:
+      'Não conseguimos atualizar o calendário do iPhone agora. Tente de novo em instantes.',
   },
   history: {
     shakeHint: 'Experimente chacoalhar para desfazer a ação',
@@ -745,18 +801,33 @@ export const ptBR = {
     weekdayInitials: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
     // "18 – 24 de maio" ou, entre dois meses, "29 de jun – 5 de jul".
     weekRange: (start: string, end: string) => `${start} – ${end}`,
-    cardCount: (count: number) => (count === 1 ? '1 cartão' : `${count} cartões`),
     // Mais cartões no mesmo dia da grade do mês.
     more: (count: number) => `+${count}`,
-    // Leitura de um dia: "Segunda, 18 de maio, hoje, 2 cartões".
-    dayA11y: (day: string, isToday: boolean, count: number) =>
+    // Leitura de um dia: "Segunda, 18 de maio, hoje, 2 cartões, 1 evento".
+    dayA11y: (day: string, isToday: boolean, cards: number, events: number) =>
       [
         day,
         isToday ? 'hoje' : null,
-        count === 0 ? 'sem cartões' : count === 1 ? '1 cartão' : `${count} cartões`,
+        cards === 0 ? 'sem cartões' : cards === 1 ? '1 cartão' : `${cards} cartões`,
+        events === 0 ? null : events === 1 ? '1 evento' : `${events} eventos`,
       ]
         .filter(Boolean)
         .join(', '),
+    // Contagem da lista do dia: "2 cartões · 1 evento".
+    dayCount: (cards: number, events: number) =>
+      [
+        cards === 0 ? null : cards === 1 ? '1 cartão' : `${cards} cartões`,
+        events === 0 ? null : events === 1 ? '1 evento' : `${events} eventos`,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    // Eventos do iPhone na Agenda (só para ver).
+    allDay: 'Dia todo',
+    eventA11y: (title: string, when: string, calendar: string) =>
+      [`Evento ${title}`, when, calendar ? `calendário ${calendar}` : null]
+        .filter(Boolean)
+        .join(', '),
+    openEventHint: 'Abre o evento do calendário do iPhone',
     // Título da lista do dia: "Hoje, segunda · 18 de maio" ou "Quarta · 20 de maio".
     dayTitle: (relative: string | null, weekday: string, date: string) =>
       relative ? `${relative}, ${weekday} · ${date}` : `${weekday} · ${date}`,

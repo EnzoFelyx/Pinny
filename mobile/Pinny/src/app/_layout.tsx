@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { useDatabaseStatus } from '@/db/useDatabaseStatus';
 import { SnackbarHost } from '@/features/feedback/view/SnackbarHost';
 import { ShakeToUndoListener } from '@/features/history/view/ShakeToUndoListener';
+import { CalendarSyncListener } from '@/features/calendarSync/view/CalendarSyncListener';
 import { ReminderListener } from '@/features/reminders/view/ReminderListener';
 import { ptBR } from '@/i18n/pt-BR';
 import { registerCurrentRouteReader } from '@/navigation/openRoute';
@@ -93,10 +94,15 @@ export default function RootLayout() {
             <Stack.Screen name="board/[boardId]/save-template" options={sheetScreenOptions} />
             {/* Explicação antes do pedido de notificações do iOS. */}
             <Stack.Screen name="permissions/notifications" options={sheetScreenOptions} />
+            {/* Explicação antes do pedido de calendário do iOS (sincronização da Agenda). */}
+            <Stack.Screen name="permissions/calendar" options={sheetScreenOptions} />
+            {/* Escolha dos calendários do iPhone que aparecem na Agenda. */}
+            <Stack.Screen name="agenda/calendars" options={scrollableSheetScreenOptions} />
           </Stack>
           {/* Chacoalhar para desfazer e o snackbar global valem para todas as telas. */}
           <ShakeToUndoListener />
           <ReminderListener />
+          <CalendarSyncListener />
           <SnackbarHost />
         </>
       ) : null}

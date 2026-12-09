@@ -5,6 +5,7 @@ import { labelToneClass } from '@/components/Chip';
 import { deadlineStyle } from '@/components/DeadlineChip';
 
 import type { AgendaDayCell } from '../../viewmodel/agendaItems';
+import { EventDots } from './EventDots';
 
 // Número do dia: escolhido em lavanda; hoje em roxo (no lavanda, o roxo escuro onSecondary, para
 // passar de 4,5:1); dias dos meses vizinhos mais apagados.
@@ -45,15 +46,16 @@ const DayCell = memo(function DayCell({
       accessibilityLabel={cell.accessibilityLabel}
       accessibilityState={{ selected: cell.isSelected }}
       onPress={() => onSelectDay(cell.date)}
-      // Altura fixa, com lugar para o número, o mini post-it e o "+N": todas as semanas ficam do
-      // mesmo tamanho, com ou sem prazo (antes, a semana com prazo crescia e desalinhava a grade).
-      className="h-[72px] flex-1 items-center gap-0.5 pt-1 active:opacity-60"
+      // Altura fixa, com lugar para o número, os pontinhos dos eventos do iPhone, o mini post-it e
+      // o "+N": todas as semanas ficam do mesmo tamanho, com ou sem prazo.
+      className="h-[80px] flex-1 items-center gap-0.5 pt-1 active:opacity-60"
     >
       <View
         className={`h-8 w-8 items-center justify-center rounded-full ${numberClass[cell.isSelected ? 'selected' : 'default']}`}
       >
         <Text className={numberTextClass[textKey]}>{cell.dayNumber}</Text>
       </View>
+      <EventDots colors={cell.eventColors} />
       {cell.chip ? (
         <View
           className={`max-w-full rounded-[8px] px-1 ${labelToneClass[deadlineStyle[cell.chip.status].tone]}`}

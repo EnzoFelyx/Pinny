@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 
 import type { AgendaWeekDay } from '../../viewmodel/agendaItems';
+import { EventDots } from './EventDots';
 
 const dayClass = {
   selected: 'bg-lavender',
@@ -29,7 +30,8 @@ interface WeekStripProps {
 }
 
 // Faixa da semana (Figma "Agenda · Visão semanal"): os 7 dias, o escolhido em lavanda, hoje com o
-// número em roxo e uma bolinha nos dias com prazo.
+// número em roxo, uma bolinha roxa nos dias com prazo e as dos eventos do iPhone, na cor de cada
+// calendário.
 export function WeekStrip({ days, onSelectDay }: WeekStripProps) {
   return (
     <View className="flex-row gap-1.5">
@@ -52,9 +54,12 @@ export function WeekStrip({ days, onSelectDay }: WeekStripProps) {
           >
             {day.dayNumber}
           </Text>
-          <View
-            className={`h-1.5 w-1.5 rounded-full ${dotClass[day.hasCards ? 'visible' : 'hidden']}`}
-          />
+          <View className="flex-row gap-0.5">
+            <View
+              className={`h-1.5 w-1.5 rounded-full ${dotClass[day.hasCards ? 'visible' : 'hidden']}`}
+            />
+            <EventDots colors={day.eventColors} />
+          </View>
         </Pressable>
       ))}
     </View>

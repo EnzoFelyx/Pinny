@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { DEADLINE_REFRESH_MS } from '@/constants/limits';
 import { subscribeToDataChanges } from '@/db/changes';
+import { folderRepository } from '@/features/folders/model/folderRepository';
 import { usePeriodicRefresh } from '@/hooks/usePeriodicRefresh';
 import { ptBR } from '@/i18n/pt-BR';
 
@@ -86,6 +87,24 @@ export function useBoardData(boardId: string) {
       unsubscribe();
     };
   }, [boardId, setData]);
+
+  // Entrar num quadro conta como usar a pasta dele (a Início lista as pastas da usada mais
+  // recentemente para a mais antiga). A marca é gravada ao sair do quadro, não ao abrir: assim o
+  // quadro não recarrega logo na entrada, e a pasta já aparece no topo quando a Início volta.
+  const folderIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    folderIdRef.current = board.data?.board.folderId ?? null;
+  }, [board.data]);
+  useEffect(
+    () => () => {
+      const folderId = folderIdRef.current;
+      if (!folderId) return;
+      folderRepository.touch(folderId).catch((error: unknown) => {
+        console.warn('Falha ao marcar o uso da pasta.', error);
+      });
+    },
+    [],
+  );
 
   const reportSaveError = useCallback(() => setErrorText(ptBR.common.saveError), []);
 

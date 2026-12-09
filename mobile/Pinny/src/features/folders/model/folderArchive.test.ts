@@ -83,14 +83,14 @@ describe('archiveFolder', () => {
 });
 
 describe('unarchiveFolder', () => {
-  test('brings the folder back at the end of the active list, unpinned', async () => {
+  test('brings the folder back on top of the active list, unpinned', async () => {
     const [work] = await createFolders(['Trabalho', 'Pessoal', 'Estudos']);
     await repositories.folders.setPinnedAt(work!.id, PINNED_AT);
     await archiveFolder(work!.id, repositories.folders);
 
     await unarchiveFolder(work!.id, repositories.folders);
 
-    expect(await activeTitles()).toEqual(['Pessoal', 'Estudos', 'Trabalho']);
+    expect(await activeTitles()).toEqual(['Trabalho', 'Estudos', 'Pessoal']);
     expect((await repositories.folders.getById(work!.id))?.pinnedAt).toBeNull();
     expect(await loadArchivedFoldersWithBoards(repositories)).toEqual([]);
   });
@@ -135,7 +135,7 @@ describe('restoreFolderPlace', () => {
     const afterUndo = await activeTitles();
     await applyUndo(redo!, repositories);
 
-    expect(afterUndo).toEqual(['Trabalho', 'Pessoal']);
+    expect(afterUndo).toEqual(['Pessoal', 'Trabalho']);
     const active = await loadFoldersWithBoards(repositories);
     expect(active.map((item) => item.folder.title)).toEqual(['Pessoal']);
   });
