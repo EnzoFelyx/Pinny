@@ -140,21 +140,8 @@ const SAMPLE_TITLES = [
   'Marcar café com a Ana',
 ] as const;
 const SAMPLE_PRIORITIES = [null, 'low', 'medium', 'high'] as const;
-const SAMPLE_MAX_DAYS_AHEAD = 7;
 
 const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
-
-// Cartão de exemplo para testar a coluna crescendo. Provisório: o "Adicionar cartão" de verdade
-// (formulário) chega na etapa 7.
-export async function createSampleCard(columnId: string): Promise<Card> {
-  const hasDueDate = Math.random() < 0.5;
-  return cardRepository.create({
-    columnId,
-    title: pick(SAMPLE_TITLES),
-    priority: pick(SAMPLE_PRIORITIES),
-    dueAt: hasDueDate ? daysFromNow(Math.round(Math.random() * SAMPLE_MAX_DAYS_AHEAD)) : null,
-  });
-}
 
 // Quadro superlotado para testar performance (Ajustes, só em desenvolvimento).
 export interface StressSize {

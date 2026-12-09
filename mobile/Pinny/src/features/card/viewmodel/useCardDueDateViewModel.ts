@@ -5,10 +5,8 @@ import { DEFAULT_REMINDER_MINUTES, REMINDER_OPTIONS_MINUTES } from '@/constants/
 
 import { historyStore } from '@/features/history/model/historyStore';
 import type { DestructiveConfirmRequest } from '@/hooks/useDestructiveConfirm';
-import {
-  type NotificationAccess,
-  notificationService,
-} from '@/features/reminders/model/notificationService';
+import { notificationService } from '@/features/reminders/model/notificationService';
+import { useNotificationAccess } from '@/features/reminders/viewmodel/useNotificationAccess';
 import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 
@@ -54,7 +52,7 @@ export function useCardDueDateViewModel(cardId: string) {
   const [hasDueDate, setHasDueDate] = useState(false);
   const [initialReminder, setInitialReminder] = useState<number | null>(null);
   const [reminder, setReminder] = useState<number | null>(null);
-  const [access, setAccess] = useState<NotificationAccess | null>(null);
+  const access = useNotificationAccess();
   // Ao fechar, abre a folha que explica as notificações (primeira vez com lembrete).
   const [isAskingAccessNext, setIsAskingAccessNext] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
@@ -89,21 +87,6 @@ export function useCardDueDateViewModel(cardId: string) {
       isActive = false;
     };
   }, [cardId]);
-
-  useEffect(() => {
-    let isActive = true;
-    notificationService
-      .getAccess()
-      .then((result) => {
-        if (isActive) setAccess(result);
-      })
-      .catch((error: unknown) => {
-        console.warn('Falha ao ler a permissão de notificações.', error);
-      });
-    return () => {
-      isActive = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (!isClosing) return;

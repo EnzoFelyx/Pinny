@@ -22,7 +22,7 @@
 | 7 | Card completo | ✅ |
 | 8 | Pastas e templates | ✅ |
 | 9 | Notificações e calendário | ✅ |
-| 10 | Criar cartão e agendamento por voz com IA | ⬜ |
+| 10 | Criar cartão e agendamento por voz com IA | 🟨 |
 | 11 | Automações e desfazer | ⬜ |
 | 12 | Configurações e privacidade | ⬜ |
 | 13 | Widgets e Live Activities | ⬜ |
@@ -385,12 +385,18 @@
 **Objetivo:** criar um card escrevendo ou falando, sempre com confirmação do usuário.
 
 > **Movido da etapa 7 (decisão do autor, 2026-11-22):** tudo que envolve criar o cartão fica nesta etapa, junto com a voz. Decisão anterior (2026-11-13): "Criar cartão" em **folha nativa** (o Figma a desenha em tela cheia: "Criar cartão · Texto ou voz", node `3:45582`); perguntar ao autor se continua assim antes de começar.
+>
+> **Decidido (2026-12-08):** folha nativa "Novo cartão" com o **título** e a linha opcional **"Data e horário"**, e o microfone em destaque; o microfone abre a **tela cheia de voz** (onda, transcrição e prévia). Criar deixa o cartão no quadro, sem abrir o detalhe.
 
-- [ ] Folha "Criar cartão": formulário simples (título e o que mais o autor decidir), com o botão de microfone em destaque; substitui o cartão de exemplo do "Adicionar cartão" (coluna, estado vazio, menu da coluna e atalho do "…" do quadro)
-- [ ] Cartão criado entra no histórico ("Criação") e respeita filtro e busca ligados (aviso "Cartão criado, mas escondido pelos filtros")
-- [ ] Testes do ViewModel e do Model da criação
-- [ ] Decidir o serviço de reconhecimento de voz, o serviço de IA e onde roda o backend, e registrar na seção 9 do `CLAUDE.md`
-- [ ] Backend para a chamada à IA (chave fora do app)
+- [x] Folha "Novo cartão" (`/card/new?columnId=`): título e "Data e horário" opcional; substitui o cartão de exemplo do "Adicionar cartão" (coluna, estado vazio e menu da coluna; o "…" do quadro não tem esse atalho) (2026-12-09)
+- [ ] Botão de microfone em destaque na folha "Novo cartão" (entra com a tela de voz)
+- [x] Cartão criado entra no histórico ("Criação") e respeita filtro e busca ligados (aviso "Cartão criado, mas escondido pelos filtros", pelo `cardCreatedSignal`)
+- [x] Testes do ViewModel da criação (`useNewCardViewModel.test.ts`)
+- [x] Decidir o serviço de reconhecimento de voz, o serviço de IA e onde roda o backend, e registrar na seção 9 do `CLAUDE.md` (2026-12-08: voz do iOS por `expo-speech-recognition`, Foundation Models da Apple por módulo Expo local e, sem Apple Intelligence, interpretador por regras; sem backend)
+- [ ] ~~Backend para a chamada à IA (chave fora do app)~~ — não se aplica: tudo roda no aparelho
+- [ ] Instalar o `expo-speech-recognition` (`npx expo install`, prebuild e rebuild) e declarar os textos de microfone e reconhecimento de fala no `app.json`
+- [ ] Módulo Expo local com o Foundation Models (Swift), com checagem de disponibilidade
+- [ ] Interpretador por regras (datas e horários em pt-BR) para aparelhos sem Apple Intelligence
 - [ ] Interface do serviço de voz/IA no Model, com mock para testes
 - [ ] Tela de explicação antes de pedir permissão de microfone
 - [ ] Tela de voz: microfone, onda sonora, transcrição

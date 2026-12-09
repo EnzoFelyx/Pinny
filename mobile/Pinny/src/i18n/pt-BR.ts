@@ -627,6 +627,16 @@ export const ptBR = {
     columnDeleted: 'Coluna apagada',
   },
   card: {
+    // Folha "Novo cartão" (etapa 10).
+    newCard: {
+      title: 'Um novo cartão',
+      label: 'Título do cartão',
+      placeholder: 'Estudar para a prova',
+      submit: 'Criar cartão',
+      dueDateLabel: 'Data e horário',
+      dueDateHint: 'Com lembrete 15 min antes',
+      dueDateA11y: 'Prazo do cartão',
+    },
     priority: {
       low: 'Baixa',
       medium: 'Média',

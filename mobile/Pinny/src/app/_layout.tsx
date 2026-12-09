@@ -76,6 +76,7 @@ export default function RootLayout() {
             <Stack.Screen name="folder/new" options={sheetScreenOptions} />
             <Stack.Screen name="folder/[folderId]/rename" options={sheetScreenOptions} />
             <Stack.Screen name="folder/[folderId]/new-board" options={sheetScreenOptions} />
+            <Stack.Screen name="card/new" options={sheetScreenOptions} />
             {/* Tela do cartão: topo próprio (ScreenHeader), como o quadro e a pasta. */}
             <Stack.Screen name="card/[cardId]/index" />
             <Stack.Screen name="card/[cardId]/move" options={sheetScreenOptions} />

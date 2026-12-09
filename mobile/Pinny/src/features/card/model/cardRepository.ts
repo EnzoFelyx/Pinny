@@ -18,6 +18,8 @@ export interface NewCardInput {
   description?: string;
   priority?: Priority | null;
   dueAt?: string | null;
+  // Minutos antes do prazo (0 = na hora); null = sem lembrete.
+  reminderMinutes?: number | null;
 }
 
 export type CardPatch = Partial<
@@ -104,7 +106,14 @@ export function createCardRepository(database: Database = db): CardRepository {
       return row ? parseRow(cardSchema, row, 'cards') : null;
     },
 
-    async create({ columnId, title, description = '', priority = null, dueAt = null }) {
+    async create({
+      columnId,
+      title,
+      description = '',
+      priority = null,
+      dueAt = null,
+      reminderMinutes = null,
+    }) {
       const now = nowIso();
       const row = database
         .insert(cards)
@@ -115,6 +124,7 @@ export function createCardRepository(database: Database = db): CardRepository {
           description,
           priority,
           dueAt,
+          reminderMinutes,
           position: positionAtEnd(siblingsOf(columnId)),
           createdAt: now,
           updatedAt: now,
