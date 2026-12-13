@@ -1,14 +1,13 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 
-import { createSampleCard } from '@/features/dev/model/devDataService';
 import { snackbarStore } from '@/features/feedback/model/snackbarStore';
-import { historyStore } from '@/features/history/model/historyStore';
 import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 
 import { type BoardData, withCardMoved } from '../model/boardData';
 import { moveCardWithHistory } from '../model/cardMove';
 import { toPlacement } from '../model/reorder';
+import { cardCreatedSignal } from './cardCreatedSignal';
 import type { VisibleCards } from './useVisibleCards';
 
 const text = ptBR.board;
@@ -23,7 +22,7 @@ interface CardActionsOptions {
 }
 
 // Ações sobre um cartão do quadro: mover (arraste e alternativas sem gesto), abrir a folha
-// "Mover para…" e criar (provisório até a etapa 7).
+// "Mover para…" e abrir a folha "Novo cartão".
 export function useCardActions({
   data,
   onDataChange,
@@ -84,23 +83,18 @@ export function useCardActions({
     openRoute({ pathname: '/card/[cardId]/move', params: { cardId } });
   }, []);
 
-  // Provisório até a etapa 7: cria um cartão de exemplo no fim da coluna. Se o filtro o esconder,
-  // avisa (senão pareceria que nada aconteceu).
-  const addCard = useCallback(
-    async (columnId: string) => {
-      try {
-        const card = await createSampleCard(columnId);
-        historyStore.record(ptBR.history.actions.createCard, {
-          kind: 'deleteCard',
-          cardId: card.id,
-        });
+  // "Adicionar cartão" (coluna, estado vazio, menu da coluna): abre a folha "Novo cartão". Se o
+  // filtro ou a busca esconderem o cartão criado, avisa (senão pareceria que nada aconteceu).
+  const addCard = useCallback((columnId: string) => {
+    openRoute({ pathname: '/card/new', params: { columnId } });
+  }, []);
+
+  useEffect(
+    () =>
+      cardCreatedSignal.subscribe((card) => {
         if (visible.hidesNewCard(card)) snackbarStore.show(text.filter.newCardHidden);
-      } catch (error: unknown) {
-        console.warn('Falha ao criar o cartão.', error);
-        onSaveError();
-      }
-    },
-    [visible, onSaveError],
+      }),
+    [visible],
   );
 
   return { moveCard, moveCardToAdjacentColumn, openMoveCard, addCard };

@@ -62,6 +62,13 @@ jest.mock('@/modules/shake-to-undo', () => ({
   isShakeToUndoEnabledAsync: () => Promise.resolve(false),
 }));
 
+// IA da Apple: no Jest, indisponível (a voz cai nas regras). O aiInterpreter tem testes próprios
+// com um motor de mentira.
+jest.mock('@/modules/apple-intelligence', () => ({
+  getAppleIntelligenceAvailabilityAsync: () => Promise.resolve('unsupported'),
+  suggestCardAsync: () => Promise.reject(new Error('IA indisponível no Jest.')),
+}));
+
 // Câmera e galeria: os testes de ViewModel trocam o photoService inteiro; estes mocks só deixam o
 // arquivo dele ser importado.
 jest.mock('expo-image-picker', () => ({
@@ -94,6 +101,21 @@ jest.mock('expo-notifications', () => ({
 
 // Calendário do iPhone: sem acesso e sem calendários. Os testes da sincronização usam um
 // serviço de mentira (CalendarService), não este mock.
+// Reconhecimento de fala: sem aparelho no Jest; cada teste troca o speechService com jest.mock.
+jest.mock('expo-speech-recognition', () => ({
+  ExpoSpeechRecognitionModule: {
+    isRecognitionAvailable: jest.fn(() => true),
+    supportsOnDeviceRecognition: jest.fn(() => true),
+    getSupportedLocales: jest.fn(() => Promise.resolve({ locales: [], installedLocales: [] })),
+    getMicrophonePermissionsAsync: jest.fn(() => Promise.resolve({ status: 'undetermined' })),
+    requestMicrophonePermissionsAsync: jest.fn(() => Promise.resolve({ granted: false })),
+    addListener: jest.fn(() => ({ remove: jest.fn() })),
+    start: jest.fn(),
+    stop: jest.fn(),
+    abort: jest.fn(),
+  },
+}));
+
 jest.mock('expo-calendar', () => ({
   EntityTypes: { EVENT: 'event', REMINDER: 'reminder' },
   CalendarType: { BIRTHDAYS: 'birthdays', SUBSCRIBED: 'subscribed', LOCAL: 'local' },

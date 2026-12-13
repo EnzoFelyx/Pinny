@@ -56,3 +56,11 @@ export const DATA_SYNC_DELAY_MS = 500;
 // Calendário do iPhone (etapa 9.3): cada prazo vira um evento de 30 minutos que começa no horário
 // do prazo (decisão do autor, 2026-12-04).
 export const CALENDAR_EVENT_MINUTES = 30;
+
+// Voz: quanto esperar pela IA da Apple antes de montar o cartão pelas regras.
+export const VOICE_AI_TIMEOUT_MS = 10 * 1000;
+
+// Voz: o iOS para de ouvir sozinho depois de 3 s sem fala, então o app controla o tempo. Tempo para
+// começar a falar depois de tocar no microfone, e a pausa que encerra depois que a pessoa falou.
+export const VOICE_START_TIMEOUT_MS = 5 * 1000;
+export const VOICE_PAUSE_MS = 3 * 1000;

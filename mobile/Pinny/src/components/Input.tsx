@@ -6,7 +6,13 @@ import { colors } from '@/theme';
 
 type NativeInputProps = Pick<
   TextInputProps,
-  'value' | 'onChangeText' | 'placeholder' | 'autoFocus' | 'returnKeyType' | 'onSubmitEditing'
+  | 'value'
+  | 'onChangeText'
+  | 'placeholder'
+  | 'autoFocus'
+  | 'returnKeyType'
+  | 'onSubmitEditing'
+  | 'multiline'
 >;
 
 interface InputProps extends NativeInputProps {
