@@ -8,7 +8,7 @@ const context: DraftContext = {
   columnId: 'todo',
   columns: [{ id: 'todo', title: 'Pendentes' }],
 };
-const spoken = 'Me lembra de estudar amanhã às 14h';
+const spoken = 'Me lembra de estudar para a prova amanhã às 14h, capítulos 3 e 4';
 
 function engineWith(overrides: Partial<AiEngine>): AiEngine {
   return {
@@ -55,7 +55,7 @@ describe('createAiInterpreter', () => {
     const draft = await createAiInterpreter(engine).interpret(spoken, context);
 
     expect(engine.suggest).not.toHaveBeenCalled();
-    expect(draft.title).toBe('Estudar');
+    expect(draft.title).toBe('Estudar para a prova, capítulos 3 e 4');
   });
 
   test('falls back to the rules when the AI fails or answers out of shape', async () => {
@@ -67,7 +67,10 @@ describe('createAiInterpreter', () => {
       createAiInterpreter(malformed).interpret(spoken, context),
     ]);
 
-    expect(drafts.map((draft) => draft.title)).toEqual(['Estudar', 'Estudar']);
+    expect(drafts.map((draft) => draft.title)).toEqual([
+      'Estudar para a prova, capítulos 3 e 4',
+      'Estudar para a prova, capítulos 3 e 4',
+    ]);
   });
 
   test('falls back to the rules when the AI takes too long', async () => {
@@ -77,6 +80,6 @@ describe('createAiInterpreter', () => {
     const pending = createAiInterpreter(engine, undefined, 1000).interpret(spoken, context);
     await jest.advanceTimersByTimeAsync(1000);
 
-    expect((await pending).title).toBe('Estudar');
+    expect((await pending).title).toBe('Estudar para a prova, capítulos 3 e 4');
   });
 });

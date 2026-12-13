@@ -7,10 +7,10 @@
   @available(iOS 26.0, *)
   @Generable
   struct CardSuggestion {
-    @Guide(description: "Título curto do cartão: a tarefa em poucas palavras, começando com verbo, sem o prazo, a prioridade ou a coluna")
+    @Guide(description: "Título curto do cartão, só com palavras da frase (sem acrescentar verbos), sem o prazo, a prioridade ou a coluna")
     var title: String
 
-    @Guide(description: "Detalhes ditos além do título, numa frase; vazio se não houver")
+    @Guide(description: "Detalhes ditos além do título, com as palavras da frase; vazio se não houver")
     var details: String
 
     @Guide(description: "Dia do prazo no formato AAAA-MM-DD, tirado do calendário do pedido; vazio se a frase não fala de dia")

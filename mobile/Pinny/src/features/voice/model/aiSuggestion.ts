@@ -6,6 +6,7 @@ import { normalizeForSearch } from '@/utils/text';
 
 import { type CardDraft, cardDraftSchema, type DraftContext } from './cardDraft';
 import { type Clock, combineDueDate, findDueDate } from './spokenDate';
+import { interpretByRules } from './ruleInterpreter';
 import { NUMBER_WORD_PATTERN, toPlain } from './spokenText';
 
 // A resposta da IA da Apple é dado externo: passa pelo Zod e por estas regras antes da prévia.
@@ -73,13 +74,36 @@ function columnIdFor(suggestion: AiSuggestion, spoken: string, context: DraftCon
   return column?.id ?? context.columnId;
 }
 
+// Palavras com mais de 2 letras, sem acento: "de", "a" e "às" não contam.
+const SHORT_WORD_MAX = 2;
+
+function wordsOf(text: string): string[] {
+  return normalizeForSearch(text)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length > SHORT_WORD_MAX);
+}
+
+// A IA não acrescenta palavras: o texto dela só vale se cada palavra foi dita (ex.: "picolé" não
+// pode virar "Comprar picolé").
+function usesOnlySpokenWords(text: string, spoken: string): boolean {
+  const said = new Set(wordsOf(spoken));
+  return wordsOf(text).every((word) => said.has(word));
+}
+
 export function toCardDraft(
   suggestion: AiSuggestion,
   spoken: string,
   context: DraftContext,
 ): CardDraft {
-  const title = capitalize(suggestion.title.trim());
-  const details = suggestion.details.trim().slice(0, DESCRIPTION_MAX);
+  const aiTitle = capitalize(suggestion.title.trim());
+  // Título vazio: o interpretador cai nas regras inteiras. Com palavra inventada, só o título é
+  // o das regras.
+  const title =
+    aiTitle === '' || usesOnlySpokenWords(aiTitle, spoken)
+      ? aiTitle
+      : interpretByRules(spoken, context).title;
+  const aiDetails = suggestion.details.trim().slice(0, DESCRIPTION_MAX);
+  const details = usesOnlySpokenWords(aiDetails, spoken) ? aiDetails : '';
   const isSameAsTitle = normalizeForSearch(details) === normalizeForSearch(title);
 
   return cardDraftSchema.parse({
