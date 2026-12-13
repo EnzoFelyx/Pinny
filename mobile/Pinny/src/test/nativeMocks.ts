@@ -62,6 +62,13 @@ jest.mock('@/modules/shake-to-undo', () => ({
   isShakeToUndoEnabledAsync: () => Promise.resolve(false),
 }));
 
+// IA da Apple: no Jest, indisponível (a voz cai nas regras). O aiInterpreter tem testes próprios
+// com um motor de mentira.
+jest.mock('@/modules/apple-intelligence', () => ({
+  getAppleIntelligenceAvailabilityAsync: () => Promise.resolve('unsupported'),
+  suggestCardAsync: () => Promise.reject(new Error('IA indisponível no Jest.')),
+}));
+
 // Câmera e galeria: os testes de ViewModel trocam o photoService inteiro; estes mocks só deixam o
 // arquivo dele ser importado.
 jest.mock('expo-image-picker', () => ({

@@ -83,7 +83,7 @@ function findDay(plain: string, now: Date): Found<Date> | null {
   return null;
 }
 
-interface Clock {
+export interface Clock {
   hours: number;
   minutes: number;
 }
@@ -126,19 +126,26 @@ function findTime(plain: string, dayRange?: TextRange): Found<Clock> | null {
 
 export interface SpokenDueDate {
   dueAt: Date | null;
+  // O dia e o horário achados, separados (a IA completa o que faltar).
+  day: Date | null;
+  clock: Clock | null;
   ranges: TextRange[];
 }
 
-// Só o dia: às 9h (o padrão do app). Só o horário: hoje, ou amanhã se já passou.
+// Junta o dia e o horário ditos (das regras ou da IA). Só o dia: às 9h (o padrão do app). Só o
+// horário: hoje, ou amanhã se já passou. Nenhum dos dois: sem prazo.
+export function combineDueDate(day: Date | null, clock: Clock | null, now: Date): Date | null {
+  if (!day && !clock) return null;
+  const time = clock ?? { hours: DEFAULT_DUE_HOUR, minutes: 0 };
+  const due = new Date(day ?? startOfDay(now));
+  due.setHours(time.hours, time.minutes, 0, 0);
+  return !day && due <= now ? addDays(due, 1) : due;
+}
+
 export function findDueDate(plain: string, now: Date): SpokenDueDate {
   const day = findDay(plain, now);
   const time = findTime(plain, day?.range);
   const ranges = [day?.range, time?.range].filter((range): range is TextRange => !!range);
-  if (!day && !time) return { dueAt: null, ranges };
-
-  const clock = time?.value ?? { hours: DEFAULT_DUE_HOUR, minutes: 0 };
-  const due = new Date(day?.value ?? startOfDay(now));
-  due.setHours(clock.hours, clock.minutes, 0, 0);
-  if (!day && due <= now) return { dueAt: addDays(due, 1), ranges };
-  return { dueAt: due, ranges };
+  const found = { day: day?.value ?? null, clock: time?.value ?? null };
+  return { ...found, dueAt: combineDueDate(found.day, found.clock, now), ranges };
 }

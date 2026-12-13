@@ -37,7 +37,8 @@ export function VoiceScreen({ columnId }: VoiceScreenProps) {
         renameLabels={titleLabels}
         renderMenu={() => null}
       />
-      <ScrollView contentContainerClassName="gap-5 px-6 pb-6">
+      {/* pt-3: o halo do microfone cresce ao respirar e a rolagem cortaria o topo dele. */}
+      <ScrollView contentContainerClassName="gap-5 px-6 pb-6 pt-3">
         {vm.blocked ? (
           <HighlightPanel
             icon={MicOff}
@@ -48,14 +49,22 @@ export function VoiceScreen({ columnId }: VoiceScreenProps) {
         ) : (
           <View className="items-center gap-3">
             <MicrophoneButton
-              isListening={vm.isListening}
+              state={vm.microphone}
               disabled={!vm.canUseMicrophone}
               onPress={vm.toggleListening}
             />
-            <SoundWave subscribeVolume={vm.subscribeVolume} />
-            <Text accessibilityLiveRegion="polite" className="text-tag text-on-secondary">
-              {vm.statusText}
-            </Text>
+            {/* A onda é da escuta: depois da fala, sai do layout e o estado sobe para perto do check. */}
+            {vm.showsWave ? <SoundWave subscribeVolume={vm.subscribeVolume} /> : null}
+            <View accessible className="items-center gap-1">
+              <Text accessibilityLiveRegion="polite" className="text-tag text-on-secondary">
+                {vm.statusText}
+              </Text>
+              {vm.statusHint ? (
+                <Text className="text-center text-caption text-text-secondary">
+                  {vm.statusHint}
+                </Text>
+              ) : null}
+            </View>
           </View>
         )}
 
@@ -86,7 +95,7 @@ export function VoiceScreen({ columnId }: VoiceScreenProps) {
             <View className="flex-1">
               <Button label={text.edit} variant="secondary" onPress={vm.edit} />
             </View>
-            <View className="flex-[2]">
+            <View className="flex-1">
               <Button label={text.confirm} icon={Check} onPress={vm.confirm} />
             </View>
           </>

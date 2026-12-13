@@ -8,6 +8,16 @@ const text = ptBR.voice;
 export type VoicePhase =
   'checking' | 'unavailable' | 'denied' | 'ready' | 'listening' | 'thinking' | 'preview';
 
+// O que o microfone mostra: esperando, ouvindo, montando o cartão (já desligado) ou pronto.
+export type MicrophoneState = 'idle' | 'listening' | 'thinking' | 'done';
+
+export function microphoneState(phase: VoicePhase): MicrophoneState {
+  if (phase === 'listening') return 'listening';
+  if (phase === 'thinking') return 'thinking';
+  if (phase === 'preview') return 'done';
+  return 'idle';
+}
+
 export interface VoiceBlocked {
   title: string;
   message: string;
@@ -22,6 +32,13 @@ export function voiceStatusText(phase: VoicePhase, elapsed: string | null): stri
   if (phase === 'thinking') return text.thinking;
   if (phase === 'preview' && elapsed) return text.done(elapsed);
   return text.tapToSpeak;
+}
+
+// Linha menor embaixo do estado: depois da fala, deixa claro que o microfone já desligou.
+export function voiceStatusHint(phase: VoicePhase): string | null {
+  if (phase === 'thinking') return text.micOffHint;
+  if (phase === 'preview') return text.speakAgainHint;
+  return null;
 }
 
 // Quando não dá para falar: o bloco que explica e o caminho para escrever o cartão.

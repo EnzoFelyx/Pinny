@@ -5,7 +5,13 @@ import { speechService } from '../model/speechService';
 import { microphonePermissionSignal } from './microphonePermissionSignal';
 import { useMicrophonePermissionViewModel } from './useMicrophonePermissionViewModel';
 import { toVoicePreview } from './voicePreview';
-import { formatElapsed, voiceBlocked, voiceStatusText } from './voiceStatus';
+import {
+  formatElapsed,
+  microphoneState,
+  voiceBlocked,
+  voiceStatusHint,
+  voiceStatusText,
+} from './voiceStatus';
 
 jest.mock('../model/speechService', () => ({
   speechService: { requestAccess: jest.fn() },
@@ -42,6 +48,23 @@ describe('voice status', () => {
   test('formats the length of the speech', () => {
     expect(formatElapsed(8_200)).toBe('0:08');
     expect(formatElapsed(75_000)).toBe('1:15');
+  });
+});
+
+describe('after speaking', () => {
+  test('the microphone stops looking on while the card is built and when it is ready', () => {
+    expect(microphoneState('listening')).toBe('listening');
+    expect(microphoneState('thinking')).toBe('thinking');
+    expect(microphoneState('preview')).toBe('done');
+    expect(microphoneState('ready')).toBe('idle');
+  });
+
+  test('a hint says the microphone is already off', () => {
+    expect(voiceStatusHint('listening')).toBeNull();
+    expect(voiceStatusHint('thinking')).toBe('Já ouvi você. O microfone está desligado.');
+    expect(voiceStatusHint('preview')).toBe(
+      'O microfone está desligado. Toque nele para falar de novo.',
+    );
   });
 });
 

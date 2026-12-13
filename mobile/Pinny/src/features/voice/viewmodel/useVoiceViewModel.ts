@@ -7,12 +7,19 @@ import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 import { createSignal } from '@/utils/signal';
 
+import { cardInterpreter } from '../model/aiInterpreter';
 import type { CardDraft, DraftColumn } from '../model/cardDraft';
-import { ruleInterpreter } from '../model/ruleInterpreter';
 import { type SpeechError, speechService } from '../model/speechService';
 import { microphonePermissionSignal } from './microphonePermissionSignal';
 import { toVoicePreview } from './voicePreview';
-import { formatElapsed, type VoicePhase, voiceBlocked, voiceStatusText } from './voiceStatus';
+import {
+  formatElapsed,
+  microphoneState,
+  type VoicePhase,
+  voiceBlocked,
+  voiceStatusHint,
+  voiceStatusText,
+} from './voiceStatus';
 
 const text = ptBR.voice;
 
@@ -78,7 +85,7 @@ export function useVoiceViewModel(columnId: string) {
     async (spoken: string, draftColumns: readonly DraftColumn[]) => {
       setPhase('thinking');
       try {
-        const result = await ruleInterpreter.interpret(spoken, {
+        const result = await cardInterpreter.interpret(spoken, {
           now: new Date(),
           columns: draftColumns,
           columnId,
@@ -201,6 +208,9 @@ export function useVoiceViewModel(columnId: string) {
     preview: draft ? toVoicePreview(draft, columns, new Date()) : null,
     notice,
     statusText: voiceStatusText(phase, elapsedText),
+    statusHint: voiceStatusHint(phase),
+    microphone: microphoneState(phase),
+    showsWave: phase === 'ready' || phase === 'listening',
     blocked: voiceBlocked(phase),
     isListening: phase === 'listening',
     canUseMicrophone: phase !== 'checking' && phase !== 'unavailable' && phase !== 'denied',
