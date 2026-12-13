@@ -2,7 +2,12 @@ import { and, asc, desc, eq, inArray, isNotNull, isNull, ne } from 'drizzle-orm'
 
 import { type Database, db } from '@/db/client';
 import { applyPlacement } from '@/db/ordering';
-import { cards } from '@/db/schema';
+import { cards, columns } from '@/db/schema';
+import {
+  applyEnterEffects,
+  type EnterEffects,
+  NO_EFFECTS,
+} from '@/features/automations/model/columnEffects';
 import { parseRow, parseRows } from '@/db/validation';
 import { createId } from '@/utils/id';
 import { type Placement, positionAtEnd } from '@/utils/position';
@@ -41,10 +46,13 @@ export interface CardRepository {
   // Cartões arquivados dessas colunas, do arquivado mais recente para o mais antigo.
   listArchivedByColumns(columnIds: readonly string[]): Promise<Card[]>;
   getById(id: string): Promise<Card | null>;
+  // Numa coluna de concluídos, o cartão já nasce concluído.
   create(input: NewCardInput): Promise<Card>;
   update(id: string, patch: CardPatch): Promise<void>;
-  // Mesma coluna ou outra: o cartão fica entre previousId e nextId da coluna de destino.
-  move(id: string, columnId: string, placement: Placement): Promise<void>;
+  // Mesma coluna ou outra: o cartão fica entre previousId e nextId da coluna de destino. Ao trocar
+  // de coluna, aplica as automações da coluna de destino (conclusão e checklist) e devolve o que
+  // elas mudaram, para o "Desfazer".
+  move(id: string, columnId: string, placement: Placement): Promise<EnterEffects>;
   // Volta o cartão a uma posição exata (usado pelo "Desfazer").
   moveToPosition(id: string, columnId: string, position: number): Promise<void>;
   // Exclui e devolve o retrato completo, para o "Desfazer".
@@ -115,6 +123,11 @@ export function createCardRepository(database: Database = db): CardRepository {
       reminderMinutes = null,
     }) {
       const now = nowIso();
+      const column = database
+        .select({ isDone: columns.isDone })
+        .from(columns)
+        .where(eq(columns.id, columnId))
+        .get();
       const row = database
         .insert(cards)
         .values({
@@ -125,6 +138,7 @@ export function createCardRepository(database: Database = db): CardRepository {
           priority,
           dueAt,
           reminderMinutes,
+          completedAt: column?.isDone ? now : null,
           position: positionAtEnd(siblingsOf(columnId)),
           createdAt: now,
           updatedAt: now,
@@ -143,17 +157,22 @@ export function createCardRepository(database: Database = db): CardRepository {
     },
 
     async move(id, columnId, placement) {
-      database.transaction((tx) => {
+      return database.transaction((tx) => {
+        const before = tx
+          .select({ columnId: cards.columnId, completedAt: cards.completedAt })
+          .from(cards)
+          .where(eq(cards.id, id))
+          .get();
         const position = applyPlacement(
           siblingsOf(columnId, id),
           placement,
           (itemId, itemPosition) =>
             tx.update(cards).set({ position: itemPosition }).where(eq(cards.id, itemId)).run(),
         );
-        tx.update(cards)
-          .set({ columnId, position, updatedAt: nowIso() })
-          .where(eq(cards.id, id))
-          .run();
+        const now = nowIso();
+        tx.update(cards).set({ columnId, position, updatedAt: now }).where(eq(cards.id, id)).run();
+        if (!before || before.columnId === columnId) return NO_EFFECTS;
+        return applyEnterEffects(tx, id, before.completedAt, columnId, now);
       });
     },
 

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { ARCHIVE_AFTER_DAYS_MAX, ARCHIVE_AFTER_DAYS_MIN } from '@/constants/limits';
 import { LABEL_COLORS, PRIORITIES } from '@/db/schema';
 
 // Cartão de um modelo: sem prazo (ficaria vencido no quadro novo), sem fotos e com os passos do
@@ -16,7 +17,8 @@ export const templateCardSchema = z.object({
 export type TemplateCard = z.infer<typeof templateCardSchema>;
 
 // O que um modelo leva para o quadro novo: as colunas (com os cartões, nos prontos e nos salvos
-// com "Incluir os cartões") e as etiquetas. É o que fica gravado em JSON na coluna "content" dos
+// com "Incluir os cartões", e as automações) e as etiquetas. As automações têm padrão: os modelos
+// salvos antes delas (etapa 11) continuam válidos. É o que fica gravado em JSON na coluna "content" dos
 // modelos salvos.
 export const templateContentSchema = z.object({
   columns: z
@@ -24,6 +26,15 @@ export const templateContentSchema = z.object({
       z.object({
         title: z.string().min(1),
         cards: z.array(templateCardSchema).default([]),
+        isDone: z.boolean().default(false),
+        autoCheckChecklist: z.boolean().default(false),
+        archiveAfterDays: z
+          .number()
+          .int()
+          .min(ARCHIVE_AFTER_DAYS_MIN)
+          .max(ARCHIVE_AFTER_DAYS_MAX)
+          .nullable()
+          .default(null),
       }),
     )
     .min(1),

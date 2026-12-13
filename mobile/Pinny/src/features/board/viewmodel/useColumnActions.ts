@@ -25,7 +25,8 @@ interface ColumnActionsOptions {
   onSaveError: () => void;
 }
 
-// Ações das colunas do quadro: criar, mover, renomear, duplicar e apagar (em useDeleteColumn). Todas entram no
+// Ações das colunas do quadro: criar, mover, renomear, duplicar, abrir as automações e apagar
+// (em useDeleteColumn). Todas entram no
 // histórico (chacoalhar desfaz); o quadro recarrega sozinho quando o banco muda.
 export function useColumnActions({
   boardId,
@@ -157,8 +158,14 @@ export function useColumnActions({
     [data, onSaveError],
   );
 
+  // Menu da coluna: a tela "Automações" (coluna de concluídos e regras).
+  const openColumnAutomations = useCallback((columnId: string) => {
+    openRoute({ pathname: '/column/[columnId]/automations', params: { columnId } });
+  }, []);
+
   return {
     createColumn,
+    openColumnAutomations,
     createColumnWithCards,
     moveColumn,
     moveColumnTo,

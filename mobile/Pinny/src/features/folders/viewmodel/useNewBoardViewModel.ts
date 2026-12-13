@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 
-import { createBoardWithColumns } from '@/features/board/model/boardCreation';
+import { createBoardWithColumns, defaultBoardColumns } from '@/features/board/model/boardCreation';
 import { boardRepository } from '@/features/board/model/boardRepository';
 import { columnRepository } from '@/features/board/model/columnRepository';
 import { ptBR } from '@/i18n/pt-BR';
@@ -45,7 +45,7 @@ export function useNewBoardViewModel(folderId: string, initialTitle = '') {
       const board = await createBoardWithColumns(
         folderId,
         title,
-        text.defaultColumns,
+        defaultBoardColumns(text.defaultColumns),
         repositories,
       );
       router.back();

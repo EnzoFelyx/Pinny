@@ -12,6 +12,7 @@ type BoardActionsSource = Pick<CardActions, 'openMoveCard'> & {
   moveColumn: ColumnActions['move'];
   moveColumnTo: ColumnActions['moveTo'];
   duplicateColumn: ColumnActions['duplicate'];
+  openColumnAutomations: ColumnActions['openAutomations'];
   renameColumn: ColumnActions['rename'];
   requestDeleteColumn: ColumnActions['requestDelete'];
   selectColumnCards: ColumnActions['selectAllCards'];
@@ -34,6 +35,7 @@ export function useBoardActions(vm: BoardActionsSource) {
   const moveColumn = useStableCallback(vm.moveColumn);
   const moveColumnTo = useStableCallback(vm.moveColumnTo);
   const duplicateColumn = useStableCallback(vm.duplicateColumn);
+  const openAutomations = useStableCallback(vm.openColumnAutomations);
   const renameColumn = useStableCallback(vm.renameColumn);
   const requestDeleteColumn = useStableCallback(vm.requestDeleteColumn);
   const selectAllCards = useStableCallback(vm.selectColumnCards);
@@ -57,6 +59,7 @@ export function useBoardActions(vm: BoardActionsSource) {
       move: moveColumn,
       moveTo: moveColumnTo,
       duplicate: duplicateColumn,
+      openAutomations,
       rename: renameColumn,
       requestDelete: requestDeleteColumn,
       selectAllCards,
@@ -67,6 +70,7 @@ export function useBoardActions(vm: BoardActionsSource) {
       moveColumn,
       moveColumnTo,
       duplicateColumn,
+      openAutomations,
       renameColumn,
       requestDeleteColumn,
       selectAllCards,

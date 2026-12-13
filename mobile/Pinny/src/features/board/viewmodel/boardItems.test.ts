@@ -22,6 +22,14 @@ describe('toCardItem', () => {
     expect(withoutCover.thumbnail).toBeUndefined();
   });
 
+  test('marks the card as completed only when it has a completion date', () => {
+    const done = toCardItem(makeBoardCard({ completedAt: at(17, 10) }), now);
+    const pending = toCardItem(makeBoardCard(), now);
+
+    expect(done.isCompleted).toBe(true);
+    expect(pending.isCompleted).toBe(false);
+  });
+
   test('reads the whole card to the screen reader', () => {
     const item = toCardItem(
       makeBoardCard(

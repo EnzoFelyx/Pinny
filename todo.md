@@ -23,7 +23,7 @@
 | 8 | Pastas e templates | ✅ |
 | 9 | Notificações e calendário | ✅ |
 | 10 | Criar cartão e agendamento por voz com IA | ✅ |
-| 11 | Automações e desfazer | ⬜ |
+| 11 | Automações e desfazer | ✅ |
 | 12 | Configurações e privacidade | ⬜ |
 | 13 | Widgets e Live Activities | ⬜ |
 | 14 | Polimento, testes e publicação | ⬜ |
@@ -415,13 +415,17 @@
 
 **Objetivo:** menos trabalho manual e liberdade para errar.
 
-- [ ] Tela de automações da coluna
-- [ ] Regra: ao mover para Concluído, marcar todo o checklist
-- [ ] Regra: arquivar concluídos após X dias
+> **Decidido (2026-12-12):** "concluído" = estar numa **coluna de concluídos** (interruptor na tela de automações; "Concluídas" já vem marcada nos quadros novos e nos modelos prontos). Layout do Figma "Pinny · 06" (interruptores, grava na hora), sem skeleton. O arquivamento automático não entra no histórico nem mostra aviso.
+
+- [x] Tela de automações da coluna (`/column/[columnId]/automations`, pelo "…" da coluna) (2026-12-12)
+- [x] Coluna de concluídos: entrar grava o `completedAt`, sair apaga (migração `0011`) (2026-12-12)
+- [x] Regra: ao mover para Concluído, marcar todo o checklist (desfazer volta tudo junto com o movimento) (2026-12-12)
+- [x] Regra: arquivar concluídos após X dias (folha com roleta de 1 a 30; roda ao abrir, ao voltar do segundo plano e quando o banco muda) (2026-12-12)
+- [x] Conferido no iPhone pelo autor: menu da coluna, tela, roleta, arquivamento e o visual do cartão concluído (2026-12-12)
 - [x] Shake to undo usando o histórico de ações (antecipado na etapa 6.1, 2026-10-29: acelerômetro + histórico global)
 - [x] Snackbar após mover: dica do chacoalhar na primeira vez; botão "Desfazer" sempre, para quem desligou o "Agitar para Desfazer" do iPhone
 - [ ] Toggle "Desfazer ao chacoalhar" em Ajustes (etapa 12)
-- [ ] Testes das automações e do desfazer
+- [x] Testes das automações e do desfazer (`features/automations`: regras, repositório, movimento com desfazer/refazer, ViewModels; cópias e modelos) (2026-12-12)
 
 **Pronto quando:** as automações rodarem corretamente, e mover, editar ou excluir puderem ser desfeitos tanto chacoalhando quanto pelo botão.
 

@@ -1,3 +1,4 @@
+import { automationOf } from '@/features/automations/model/columnAutomation';
 import type { Board } from '@/features/board/model/board.schema';
 import type { BoardRepository } from '@/features/board/model/boardRepository';
 import type { ColumnRepository } from '@/features/board/model/columnRepository';
@@ -18,7 +19,7 @@ export interface TemplateBoardRepositories {
 
 // "Usar este modelo": cria o quadro no fim da pasta com as etiquetas e as colunas do modelo, e os
 // cartões de cada coluna na ordem (com a descrição, a prioridade, as etiquetas e os passos do
-// checklist desmarcados).
+// checklist desmarcados) e as automações de cada coluna.
 export async function createBoardFromTemplate(
   folderId: string,
   title: string,
@@ -32,7 +33,7 @@ export async function createBoardFromTemplate(
     labelIds.set(label.name, created.id);
   }
   for (const column of content.columns) {
-    const created = await columns.create(board.id, column.title);
+    const created = await columns.create(board.id, column.title, automationOf(column));
     for (const card of column.cards) {
       const { id } = await cards.create({
         columnId: created.id,
@@ -81,7 +82,7 @@ async function columnCards(
   );
 }
 
-// "Salvar como modelo": guarda as colunas, na ordem, e as etiquetas do quadro e, com
+// "Salvar como modelo": guarda as colunas, na ordem e com as automações, e as etiquetas do quadro e, com
 // includeCards, os cartões ativos de cada coluna. null = o quadro não tem colunas (nada para
 // guardar).
 export async function saveBoardAsTemplate(
@@ -99,6 +100,7 @@ export async function saveBoardAsTemplate(
   const templateColumns = await Promise.all(
     boardColumns.map(async (column) => ({
       title: column.title,
+      ...automationOf(column),
       cards: includeCards ? await columnCards(column.id, repositories) : [],
     })),
   );

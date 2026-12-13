@@ -255,6 +255,7 @@ export const SortableCard = memo(function SortableCard({
           labels={card.labels}
           priority={card.priority}
           deadline={card.deadline}
+          isCompleted={card.isCompleted}
           checklistText={card.checklistText}
           thumbnail={card.thumbnail}
           accessibilityActions={accessibility.accessibilityActions}

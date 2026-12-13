@@ -73,4 +73,15 @@ describe('duplicateColumn', () => {
 
     expect(await columnTitles()).toEqual(['Pendentes', 'Concluídas', 'Concluídas (cópia)']);
   });
+
+  test('the copy keeps the automations of the original', async () => {
+    await repositories.automations.setDone(doneId, true);
+    await repositories.automations.setAutoCheckChecklist(doneId, true);
+    const column = await repositories.columns.getById(doneId);
+    if (!column) throw new Error('Coluna do teste não encontrada.');
+
+    const copy = await duplicateColumn(column, 'Concluídas (cópia)', null, repositories);
+
+    expect(copy).toMatchObject({ isDone: true, autoCheckChecklist: true });
+  });
 });

@@ -8,13 +8,16 @@ import { createId } from '@/utils/id';
 import { type Placement, positionAtEnd } from '@/utils/position';
 import { nowIso } from '@/utils/time';
 
+import type { ColumnAutomation } from '@/features/automations/model/columnAutomation';
+
 import { type Column, columnSchema } from './board.schema';
 
 export interface ColumnRepository {
   listByBoard(boardId: string): Promise<Column[]>;
   getById(id: string): Promise<Column | null>;
-  // Novas colunas entram no fim do quadro ("+ Adicionar coluna").
-  create(boardId: string, title: string): Promise<Column>;
+  // Novas colunas entram no fim do quadro ("+ Adicionar coluna"). automation: as automações já
+  // ligadas (ex.: a coluna "Concluídas" de um quadro novo, ou a cópia de uma coluna).
+  create(boardId: string, title: string, automation?: Partial<ColumnAutomation>): Promise<Column>;
   rename(id: string, title: string): Promise<void>;
   move(id: string, placement: Placement): Promise<void>;
   // Volta a coluna a uma posição exata (usado pelo "Desfazer").
@@ -54,11 +57,12 @@ export function createColumnRepository(database: Database = db): ColumnRepositor
       return row ? parseRow(columnSchema, row, 'columns') : null;
     },
 
-    async create(boardId, title) {
+    async create(boardId, title, automation = {}) {
       const now = nowIso();
       const row = database
         .insert(columns)
         .values({
+          ...automation,
           id: createId(),
           boardId,
           title,

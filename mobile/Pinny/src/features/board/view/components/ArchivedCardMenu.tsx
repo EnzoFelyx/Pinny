@@ -46,6 +46,7 @@ export function ArchivedCardMenu({ card, onUnarchive, onOpen }: ArchivedCardMenu
               labels={card.labels}
               priority={card.priority}
               deadline={card.deadline}
+              isCompleted={card.isCompleted}
               checklistText={card.checklistText}
               thumbnail={card.thumbnail}
               footnote={card.archivedText}

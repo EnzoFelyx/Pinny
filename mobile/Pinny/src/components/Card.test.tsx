@@ -24,6 +24,23 @@ describe('Card', () => {
     expect(screen.getByText('2 de 5')).toBeOnTheScreen();
   });
 
+  // No Jest o NativeWind não transforma as classes em estilo: o teste confere as classes.
+  test('a completed card has the title struck through and is a bit faded', async () => {
+    await render(
+      <Card title="Estudar" accessibilityLabel={A11Y_LABEL} onPress={jest.fn()} isCompleted />,
+    );
+
+    expect(screen.getByText('Estudar').props.className).toContain('line-through');
+    expect(screen.getByRole('button').props.className).toContain('opacity-60');
+  });
+
+  test('a pending card keeps the title as it is', async () => {
+    await render(<Card title="Estudar" accessibilityLabel={A11Y_LABEL} onPress={jest.fn()} />);
+
+    expect(screen.getByText('Estudar').props.className).not.toContain('line-through');
+    expect(screen.getByRole('button').props.className).not.toContain('opacity-60');
+  });
+
   test('is a button read with the full description and opens on press', async () => {
     const onPress = jest.fn();
     await render(<Card title="Estudar" accessibilityLabel={A11Y_LABEL} onPress={onPress} />);

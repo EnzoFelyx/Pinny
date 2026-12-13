@@ -12,6 +12,7 @@ interface ColumnMenuProps {
   onAddCard: (columnId: string) => void;
   onMove: (columnId: string, step: -1 | 1) => void;
   onDuplicate: (columnId: string) => void;
+  onOpenAutomations: (columnId: string) => void;
   onDelete: (columnId: string) => void;
 }
 
@@ -24,6 +25,7 @@ export function ColumnMenu({
   onAddCard,
   onMove,
   onDuplicate,
+  onOpenAutomations,
   onDelete,
 }: ColumnMenuProps) {
   return (
@@ -47,6 +49,11 @@ export function ColumnMenu({
         label={text.duplicate}
         systemImage="plus.square.on.square"
         onPress={() => onDuplicate(columnId)}
+      />
+      <Button
+        label={text.automations}
+        systemImage="wand.and.stars"
+        onPress={() => onOpenAutomations(columnId)}
       />
       {/* Ação destrutiva separada das outras, como no iOS. */}
       <Divider />

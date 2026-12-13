@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { EmptyState } from '@/components/EmptyState';
+import { AutomationListener } from '@/features/automations/view/AutomationListener';
 import { useDatabaseStatus } from '@/db/useDatabaseStatus';
 import { SnackbarHost } from '@/features/feedback/view/SnackbarHost';
 import { ShakeToUndoListener } from '@/features/history/view/ShakeToUndoListener';
@@ -89,6 +90,9 @@ export default function RootLayout() {
             {/* Foto anexada: topo próprio (ScreenHeader), como a tela do cartão. */}
             <Stack.Screen name="card/[cardId]/photo/[attachmentId]" />
             <Stack.Screen name="column/new" options={sheetScreenOptions} />
+            {/* Automações da coluna: topo próprio (ScreenHeader); os dias são uma folha. */}
+            <Stack.Screen name="column/[columnId]/automations" />
+            <Stack.Screen name="column/[columnId]/archive-days" options={sheetScreenOptions} />
             {/* Modelos: a prévia desenha o próprio topo; criar, salvar e renomear são folhas. */}
             <Stack.Screen name="templates/[templateId]/index" />
             <Stack.Screen name="templates/[templateId]/new-board" options={sheetScreenOptions} />
@@ -106,6 +110,7 @@ export default function RootLayout() {
           <ShakeToUndoListener />
           <ReminderListener />
           <CalendarSyncListener />
+          <AutomationListener />
           <SnackbarHost />
         </>
       ) : null}

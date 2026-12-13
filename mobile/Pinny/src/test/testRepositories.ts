@@ -1,3 +1,4 @@
+import { createAutomationRepository } from '@/features/automations/model/automationRepository';
 import { createBoardRepository } from '@/features/board/model/boardRepository';
 import { createColumnRepository } from '@/features/board/model/columnRepository';
 import { createLabelRepository } from '@/features/board/model/labelRepository';
@@ -27,6 +28,7 @@ export function createTestRepositories(database: Database = createTestDatabase()
     attachments: createAttachmentRepository(database),
     preferences: createPreferencesRepository(database),
     templates: createTemplateRepository(database),
+    automations: createAutomationRepository(database),
   };
 }
 

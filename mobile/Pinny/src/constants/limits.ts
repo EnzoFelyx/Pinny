@@ -64,3 +64,9 @@ export const VOICE_AI_TIMEOUT_MS = 10 * 1000;
 // começar a falar depois de tocar no microfone, e a pausa que encerra depois que a pessoa falou.
 export const VOICE_START_TIMEOUT_MS = 5 * 1000;
 export const VOICE_PAUSE_MS = 3 * 1000;
+
+// Automações (etapa 11): "Arquivar concluídos após" vai de 1 a 30 dias (Figma) e começa em 7 ao
+// ligar a regra.
+export const ARCHIVE_AFTER_DAYS_MIN = 1;
+export const ARCHIVE_AFTER_DAYS_MAX = 30;
+export const DEFAULT_ARCHIVE_AFTER_DAYS = 7;

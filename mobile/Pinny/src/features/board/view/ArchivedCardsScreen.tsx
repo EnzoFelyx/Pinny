@@ -111,6 +111,7 @@ export function ArchivedCardsScreen({ boardId }: ArchivedCardsScreenProps) {
                   accessibilityLabel={card.accessibilityLabel}
                   labels={card.labels}
                   priority={card.priority}
+                  isCompleted={card.isCompleted}
                   checklistText={card.checklistText}
                   thumbnail={card.thumbnail}
                   footnote={card.archivedText}

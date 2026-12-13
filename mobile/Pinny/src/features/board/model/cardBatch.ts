@@ -1,3 +1,4 @@
+import { undoEnterEffects } from '@/features/automations/model/columnEffects';
 import type { Card } from '@/features/card/model/card.schema';
 import type { CardRepository } from '@/features/card/model/cardRepository';
 import type { UndoOperation } from '@/features/history/model/actionHistory';
@@ -77,7 +78,8 @@ interface MoveTarget {
 }
 
 // Mover: os cartões vão juntos para a vaga da coluna de destino (antes de nextId ou no fim), na
-// ordem dada. Desfazer volta cada um à coluna, à posição e às etiquetas de antes.
+// ordem dada. Desfazer volta cada um à coluna, à posição, às etiquetas e ao que as automações
+// mudaram.
 export async function moveCards(
   cardIds: readonly string[],
   { columnId, toBoardId, nextId = null }: MoveTarget,
@@ -97,14 +99,16 @@ export async function moveCards(
   let previousId =
     nextIndex >= 0 ? (siblings[nextIndex - 1]?.id ?? null) : (siblings.at(-1)?.id ?? null);
   for (const card of moving) {
-    await cards.move(card.id, columnId, { previousId, nextId: nextIndex >= 0 ? next : null });
-    previousId = card.id;
-    operations.push({
-      kind: 'moveCard',
-      cardId: card.id,
-      columnId: card.columnId,
-      position: card.position,
+    const effects = await cards.move(card.id, columnId, {
+      previousId,
+      nextId: nextIndex >= 0 ? next : null,
     });
+    previousId = card.id;
+    operations.push(
+      { kind: 'moveCard', cardId: card.id, columnId: card.columnId, position: card.position },
+      // As automações da coluna de destino (conclusão, checklist) voltam junto.
+      ...undoEnterEffects(card.id, effects),
+    );
     if (!labelMap) continue;
     const before = (previousLabels[card.id] ?? []).map((label) => label.id);
     if (before.length === 0) continue;
