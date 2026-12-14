@@ -201,6 +201,7 @@ export const SortableColumnView = memo(function SortableColumnView({
                     onAddCard={addCard}
                     onMove={columnActions.move}
                     onDuplicate={columnActions.duplicate}
+                    onOpenAutomations={columnActions.openAutomations}
                     onDelete={requestDelete}
                   />
                 }

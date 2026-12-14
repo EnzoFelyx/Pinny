@@ -70,6 +70,7 @@ export function ReadOnlyBoardScreen({ boardId }: ReadOnlyBoardScreenProps) {
                       labels={card.labels}
                       priority={card.priority}
                       deadline={card.deadline}
+                      isCompleted={card.isCompleted}
                       checklistText={card.checklistText}
                       thumbnail={card.thumbnail}
                     />

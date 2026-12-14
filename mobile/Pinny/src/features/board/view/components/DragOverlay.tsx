@@ -98,6 +98,7 @@ export function DragOverlay({
             labels={card.labels}
             priority={card.priority}
             deadline={card.deadline}
+            isCompleted={card.isCompleted}
             checklistText={card.checklistText}
             thumbnail={card.thumbnail}
             isSelected={isCardSelected ? true : undefined}

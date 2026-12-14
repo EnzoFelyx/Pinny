@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { NO_AUTOMATION } from '@/features/automations/model/columnAutomation';
 import { router } from 'expo-router';
 
 import { db } from '@/db/client';
@@ -16,7 +17,7 @@ jest.mock('@/navigation/openRoute', () => ({ openRoute: jest.fn() }));
 
 // O banco do app é o mesmo em todos os testes do arquivo: cada teste confere só o que criou.
 const repositories = createTestRepositories(db);
-const content = { columns: [{ title: 'A fazer', cards: [] }], labels: [] };
+const content = { columns: [{ title: 'A fazer', cards: [], ...NO_AUTOMATION }], labels: [] };
 
 beforeEach(() => {
   jest.mocked(router.back).mockClear();
@@ -39,8 +40,8 @@ describe('useTemplatesViewModel', () => {
   test('lists a saved template with its summary', async () => {
     const template = await repositories.templates.create('Sprint', {
       columns: [
-        { title: 'A fazer', cards: [] },
-        { title: 'Feito', cards: [] },
+        { title: 'A fazer', cards: [], ...NO_AUTOMATION },
+        { title: 'Feito', cards: [], ...NO_AUTOMATION },
       ],
       labels: [{ name: 'Design', color: 'mint' }],
     });

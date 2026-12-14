@@ -12,6 +12,8 @@ export const CARD_INSTRUCTIONS = [
   'Recebe uma frase falada em português do Brasil e preenche os campos do cartão.',
   'Use só o que a frase diz. Não invente prazo, prioridade, coluna nem detalhes.',
   'O título é a tarefa em poucas palavras, sem "me lembra de", sem o prazo e sem a prioridade.',
+  'Use só palavras da frase: não acrescente verbos nem palavras que não foram ditos.',
+  'Se a frase for curta, o título é a própria frase.',
   'Se a frase não falar de dia, deixe o dia vazio; se não falar de horário, deixe o horário vazio.',
   'Para o dia, use a data do calendário do pedido que corresponde ao que foi dito.',
   'Horário sem "da manhã" de 1 a 6 costuma ser de tarde (às 3 = 15:00).',

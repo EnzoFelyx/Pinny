@@ -1,3 +1,4 @@
+import { automationOf } from '@/features/automations/model/columnAutomation';
 import type { CardRepository } from '@/features/card/model/cardRepository';
 
 import type { Board } from './board.schema';
@@ -13,7 +14,7 @@ interface BoardCopyRepositories {
 }
 
 // "Duplicar quadro": cria a cópia logo depois do original, na mesma pasta e sem fixar, com cópias
-// das etiquetas, das colunas (na mesma ordem) e dos cartões ativos com checklist. Os anexos não
+// das etiquetas, das colunas (na mesma ordem, com as automações) e dos cartões ativos com checklist. Os anexos não
 // vão junto, como no "Duplicar coluna". Devolve o quadro novo.
 export async function duplicateBoard(
   board: Board,
@@ -36,7 +37,7 @@ export async function duplicateBoard(
   }
 
   for (const column of await columns.listByBoard(board.id)) {
-    const columnCopy = await columns.create(copy.id, column.title);
+    const columnCopy = await columns.create(copy.id, column.title, automationOf(column));
     await cards.copyToColumn(column.id, columnCopy.id, labelIdMap);
   }
   return copy;

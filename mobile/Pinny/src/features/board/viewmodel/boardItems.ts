@@ -27,6 +27,8 @@ export interface BoardCardItem {
   checklistText?: string;
   // Foto de capa do post-it (miniatura).
   thumbnail?: { uri: string };
+  // Concluído (está numa coluna de concluídos): título riscado e cartão mais apagado.
+  isCompleted: boolean;
 }
 
 export interface BoardColumnItem {
@@ -85,6 +87,7 @@ export function toCardItem(item: BoardCard, now: Date): BoardCardItem {
     deadline,
     checklistText: checklist ? text.checklist(checklist.done, checklist.total) : undefined,
     thumbnail: coverPath ? { uri: photoUri(coverPath) } : undefined,
+    isCompleted: card.completedAt !== null,
   };
 }
 
@@ -107,6 +110,7 @@ export function toColumnItem(
 function isSameCardItem(a: BoardCardItem, b: BoardCardItem): boolean {
   return (
     a.title === b.title &&
+    a.isCompleted === b.isCompleted &&
     a.accessibilityLabel === b.accessibilityLabel &&
     a.priority === b.priority &&
     a.checklistText === b.checklistText &&

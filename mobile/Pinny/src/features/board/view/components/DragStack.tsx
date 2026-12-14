@@ -92,6 +92,7 @@ function StackCard({ card, depth, drag, isReducedMotion }: StackCardProps) {
         labels={card.labels}
         priority={card.priority}
         deadline={card.deadline}
+        isCompleted={card.isCompleted}
         checklistText={card.checklistText}
         thumbnail={card.thumbnail}
         // Todos da pilha estão marcados: mesmo visual da coluna, sem a bolinha.

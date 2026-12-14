@@ -1,4 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { NO_AUTOMATION } from '@/features/automations/model/columnAutomation';
 import { router } from 'expo-router';
 
 import { db } from '@/db/client';
@@ -12,7 +13,7 @@ import { useTemplatePreviewViewModel } from './useTemplatePreviewViewModel';
 jest.mock('@/navigation/openRoute', () => ({ openRoute: jest.fn() }));
 
 const repositories = createTestRepositories(db);
-const content = { columns: [{ title: 'A fazer', cards: [] }], labels: [] };
+const content = { columns: [{ title: 'A fazer', cards: [], ...NO_AUTOMATION }], labels: [] };
 
 beforeEach(() => {
   jest.mocked(router.back).mockClear();
@@ -43,7 +44,7 @@ describe('useTemplatePreviewViewModel', () => {
       checklist: [],
     }));
     const saved = await repositories.templates.create('Muitos', {
-      columns: [{ title: 'Fila', cards }],
+      columns: [{ title: 'Fila', cards, ...NO_AUTOMATION }],
       labels: [],
     });
 

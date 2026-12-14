@@ -70,6 +70,14 @@ export const columns = sqliteTable(
       .references(() => boards.id, { onDelete: 'cascade' }),
     title: text('title').notNull(),
     position: real('position').notNull(),
+    // Automações (etapa 11). Coluna "de concluídos": quem entra nela conta como concluído.
+    isDone: integer('is_done', { mode: 'boolean' }).notNull().default(false),
+    // Só valem numa coluna de concluídos: marcar o checklist ao entrar e arquivar os concluídos
+    // depois de N dias (null = regra desligada).
+    autoCheckChecklist: integer('auto_check_checklist', { mode: 'boolean' })
+      .notNull()
+      .default(false),
+    archiveAfterDays: integer('archive_after_days'),
     ...timestamps,
   },
   (table) => [index('columns_board_idx').on(table.boardId, table.position)],

@@ -42,6 +42,9 @@ interface CardProps {
   footnote?: string;
   // Foto opcional (anexo do cartão). Aceita arquivo local ou { uri }.
   thumbnail?: ImageSourcePropType;
+  // Concluído: título riscado e o cartão a 60% de opacidade (pedido do autor, 2026-12-12). O
+  // leitor de tela já ouve "Concluído" pelo prazo.
+  isCompleted?: boolean;
   onPress?: () => void;
   onLongPress?: () => void;
   // Tempo segurando até o onLongPress (padrão do React Native: 500 ms).
@@ -90,6 +93,7 @@ export const Card = memo(function Card({
   checklistText,
   footnote,
   thumbnail,
+  isCompleted = false,
   onPress,
   onLongPress,
   delayLongPress,
@@ -130,7 +134,7 @@ export const Card = memo(function Card({
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={delayLongPress}
-      className={`w-full gap-2 rounded-[18px] border-2 p-3 shadow-card ${surfaceClass[surface]}`}
+      className={`w-full gap-2 rounded-[18px] border-2 p-3 shadow-card ${surfaceClass[surface]} ${isCompleted ? 'opacity-60' : ''}`}
     >
       {background}
       {thumbnail ? (
@@ -146,7 +150,7 @@ export const Card = memo(function Card({
         </View>
       ) : null}
 
-      <Text className="text-card-title text-text-primary">
+      <Text className={`text-card-title text-text-primary ${isCompleted ? 'line-through' : ''}`}>
         {titleParts
           ? titleParts.map((part, index) =>
               part.isMatch ? (

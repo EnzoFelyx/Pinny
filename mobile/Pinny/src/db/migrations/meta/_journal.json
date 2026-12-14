@@ -78,6 +78,13 @@
       "when": 1796776043289,
       "tag": "0010_folder_activity",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1797123204824,
+      "tag": "0011_column_automations",
+      "breakpoints": true
     }
   ]
 }

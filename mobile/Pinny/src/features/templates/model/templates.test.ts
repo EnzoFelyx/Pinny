@@ -1,6 +1,7 @@
 import { applyUndo } from '@/features/history/model/applyUndo';
 import { CorruptedDataError } from '@/db/validation';
 import { templates } from '@/db/schema';
+import { NO_AUTOMATION } from '@/features/automations/model/columnAutomation';
 import { createTestRepositories, seedBoard, type TestRepositories } from '@/test/testRepositories';
 
 import { findReadyTemplate, READY_TEMPLATES } from './readyTemplates';
@@ -55,7 +56,10 @@ describe('createBoardFromTemplate', () => {
     const board = await createBoardFromTemplate(
       folder.id,
       'Sprint',
-      { columns: [{ title: 'A fazer', cards: [] }], labels: [{ name: 'Design', color: 'mint' }] },
+      {
+        columns: [{ title: 'A fazer', cards: [], ...NO_AUTOMATION }],
+        labels: [{ name: 'Design', color: 'mint' }],
+      },
       repositories,
     );
 
@@ -79,8 +83,8 @@ describe('saveBoardAsTemplate', () => {
 
     expect(template?.content).toEqual({
       columns: [
-        { title: 'Pendentes', cards: [] },
-        { title: 'Concluídas', cards: [] },
+        { title: 'Pendentes', cards: [], ...NO_AUTOMATION },
+        { title: 'Concluídas', cards: [], ...NO_AUTOMATION },
       ],
       labels: [{ name: 'Casa', color: 'peach' }],
     });
@@ -148,6 +152,7 @@ describe('saveBoardAsTemplate', () => {
               checklist: ['Frutas', 'Pão'],
             },
           ],
+          ...NO_AUTOMATION,
         },
       ],
       labels: [{ name: 'Casa', color: 'peach' as const }],
@@ -168,20 +173,58 @@ describe('saveBoardAsTemplate', () => {
     ]);
   });
 
-  test('a template saved before the cards existed still reads', async () => {
-    const saved = await repositories.templates.create('Antigo', {
-      columns: [{ title: 'A fazer', cards: [] }],
-      labels: [],
-    });
+  test('a template saved before the cards and automations existed still reads', async () => {
+    repositories.database
+      .insert(templates)
+      .values({
+        id: 'old-template',
+        title: 'Antigo',
+        content: JSON.stringify({ columns: [{ title: 'A fazer' }], labels: [] }),
+        createdAt: '2026-12-01T10:00:00.000Z',
+        updatedAt: '2026-12-01T10:00:00.000Z',
+      })
+      .run();
 
-    expect((await repositories.templates.getById(saved.id))?.content.columns).toEqual([
-      { title: 'A fazer', cards: [] },
+    expect((await repositories.templates.getById('old-template'))?.content.columns).toEqual([
+      { title: 'A fazer', cards: [], ...NO_AUTOMATION },
     ]);
   });
 });
 
+describe('template automations', () => {
+  test('a saved template keeps the done column and its rules, and the new board gets them', async () => {
+    const { folder, board, done } = await seedBoard(repositories);
+    await repositories.automations.setDone(done.id, true);
+    await repositories.automations.setArchiveAfterDays(done.id, 5);
+
+    const template = await saveBoardAsTemplate(
+      board.id,
+      'Com regras',
+      { includeCards: false },
+      repositories,
+    );
+    const created = await createBoardFromTemplate(
+      folder.id,
+      'Novo',
+      template!.content,
+      repositories,
+    );
+
+    const [, newDone] = await repositories.columns.listByBoard(created.id);
+    expect(newDone).toMatchObject({ isDone: true, archiveAfterDays: 5 });
+  });
+
+  test('ready templates end with a done column, except the trip', () => {
+    const lastIsDone = READY_TEMPLATES.map(
+      (template) => template.content.columns.at(-1)?.isDone ?? false,
+    );
+
+    expect(lastIsDone).toEqual([true, true, true, false]);
+  });
+});
+
 describe('templateRepository', () => {
-  const content = { columns: [{ title: 'A fazer', cards: [] }], labels: [] };
+  const content = { columns: [{ title: 'A fazer', cards: [], ...NO_AUTOMATION }], labels: [] };
 
   test('lists the most recently saved template first and renames it', async () => {
     const first = await repositories.templates.create('Antigo', content);
@@ -242,7 +285,7 @@ describe('isTemplateNameTaken', () => {
     {
       id: 'saved-1',
       title: 'Rotina da manhã',
-      content: { columns: [{ title: 'A fazer', cards: [] }], labels: [] },
+      content: { columns: [{ title: 'A fazer', cards: [], ...NO_AUTOMATION }], labels: [] },
       createdAt: '2026-12-04T10:00:00.000Z',
       updatedAt: '2026-12-04T10:00:00.000Z',
     },

@@ -42,7 +42,7 @@ describe('toCardDraft', () => {
     const draft = toCardDraft(
       suggestion({
         title: 'mandar a proposta',
-        details: 'incluir o orçamento revisado',
+        details: 'com o orçamento revisado',
         dueDate: '2026-12-18',
         dueTime: '17:30',
         priority: 'high',
@@ -53,7 +53,7 @@ describe('toCardDraft', () => {
 
     expect(draft).toEqual({
       title: 'Mandar a proposta',
-      description: 'Incluir o orçamento revisado',
+      description: 'Com o orçamento revisado',
       dueAt: new Date(2026, 11, 18, 17, 30).toISOString(),
       priority: 'high',
       columnId: 'todo',
@@ -116,6 +116,22 @@ describe('toCardDraft', () => {
 
     expect(said.columnId).toBe('doing');
     expect(guessed.columnId).toBe('todo');
+  });
+
+  test('keeps the words that were said instead of a title with invented words', () => {
+    const draft = toCardDraft(suggestion({ title: 'Comprar picolé' }), 'Picolé', context);
+
+    expect(draft.title).toBe('Picolé');
+  });
+
+  test('drops a description with words that were not said', () => {
+    const draft = toCardDraft(
+      suggestion({ title: 'Ligar para a Ana', details: 'Lembrar do aniversário dela' }),
+      'ligar para a Ana',
+      context,
+    );
+
+    expect(draft.description).toBe('');
   });
 
   test('drops a description that only repeats the title', () => {

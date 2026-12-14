@@ -17,6 +17,8 @@ export interface ColumnActions {
   // Solta numa vaga do quadro (arraste pelo cabeçalho).
   moveTo: (columnId: string, toIndex: number) => void;
   duplicate: (columnId: string) => void;
+  // Menu da coluna: abre a tela "Automações".
+  openAutomations: (columnId: string) => void;
   rename: (columnId: string, title: string) => void;
   requestDelete: (columnId: string) => void;
   // Modo de seleção: "Selecionar todos" e "Limpar" da coluna.

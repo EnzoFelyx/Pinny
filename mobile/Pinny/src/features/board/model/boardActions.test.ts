@@ -10,7 +10,7 @@ import {
 
 import type { Board } from './board.schema';
 import { duplicateBoard } from './boardCopy';
-import { createBoardWithColumns } from './boardCreation';
+import { createBoardWithColumns, defaultBoardColumns } from './boardCreation';
 import { moveBoardToFolder, restoreBoardPlace } from './boardMove';
 import {
   orderForPreview,
@@ -53,12 +53,24 @@ describe('createBoardWithColumns', () => {
     const created = await createBoardWithColumns(
       folderId,
       'Estudos',
-      ['Pendentes', 'Concluídas'],
+      defaultBoardColumns(['Pendentes', 'Concluídas']),
       repositories,
     );
 
     expect(await boardTitles(folderId)).toEqual(['Semana', 'Estudos']);
     expect(await columnTitles(created.id)).toEqual(['Pendentes', 'Concluídas']);
+  });
+
+  test('makes the last starting column the done column', async () => {
+    const created = await createBoardWithColumns(
+      folderId,
+      'Estudos',
+      defaultBoardColumns(['Pendentes', 'Concluídas']),
+      repositories,
+    );
+
+    const columns = await repositories.columns.listByBoard(created.id);
+    expect(columns.map((column) => column.isDone)).toEqual([false, true]);
   });
 });
 

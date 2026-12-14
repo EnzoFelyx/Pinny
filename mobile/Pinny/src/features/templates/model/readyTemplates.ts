@@ -21,23 +21,34 @@ export interface ReadyTemplate {
   content: TemplateContent;
 }
 
-const appearance: Record<ReadyTemplateId, { icon: TemplateIcon; color: LabelColor }> = {
-  estudos: { icon: 'book', color: 'lavender' },
-  semana: { icon: 'calendar', color: 'mint' },
-  projeto: { icon: 'sparkles', color: 'peach' },
-  viagem: { icon: 'luggage', color: 'butter' },
+interface ReadyAppearance {
+  icon: TemplateIcon;
+  color: LabelColor;
+  // A última coluna é a de concluídos (automações, etapa 11)? "Viagem" não tem uma.
+  endsDone: boolean;
+}
+
+const appearance: Record<ReadyTemplateId, ReadyAppearance> = {
+  estudos: { icon: 'book', color: 'lavender', endsDone: true },
+  semana: { icon: 'calendar', color: 'mint', endsDone: true },
+  projeto: { icon: 'sparkles', color: 'peach', endsDone: true },
+  viagem: { icon: 'luggage', color: 'butter', endsDone: false },
 };
 
 function toReadyTemplate(id: ReadyTemplateId): ReadyTemplate {
   const { columns, ...texts } = ptBR.templates.ready[id];
+  const { endsDone, ...look } = appearance[id];
   return {
     id,
     ...texts,
-    ...appearance[id],
+    ...look,
     content: {
-      columns: columns.map((column) => ({
+      columns: columns.map((column, index) => ({
         title: column.title,
         cards: column.cards.map((title) => templateCardSchema.parse({ title })),
+        isDone: endsDone && index === columns.length - 1,
+        autoCheckChecklist: false,
+        archiveAfterDays: null,
       })),
       labels: [],
     },
