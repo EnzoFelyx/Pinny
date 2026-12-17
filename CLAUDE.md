@@ -287,6 +287,8 @@ Em caso de conflito entre o Figma e este arquivo, pergunte ao autor antes de seg
 - Arquivo: `wfGj6T0xiY95z4AQ8dP3zT`. A biblioteca de componentes está no node `3:46232` ("Biblioteca · Miolo").
 - O nome **"Miolo"** que aparece no Figma foi inventado pela IA. **Ignore-o**: o app se chama Pinny.
 - O Figma **não tem variáveis de cor**. Os valores foram lidos das camadas (ver seção 4).
+- **Seções por etapa ("Pinny · 01" a "09"):** além das telas geradas pela IA do Figma, o arquivo tem seções com as telas de cada parte do app. Use a seção da etapa como referência visual antes de implementar.
+- **Etapa 12 (Configurações e privacidade): seção "Pinny · 07 · Ajustes"**, node `207:85`. Telas: "Ajustes · Preferências e dados" (`207:2412`), "Notificações" (`207:86`), "Sobre o Pinny" (`207:89`), "Privacidade" (`207:92`), "Termos" (`207:95`), "Licenças" (`207:98`), "Exportar dados" (`207:101`), "Apagar dados · Confirmação" (`207:104`) e "Apagar dados · Sucesso" (`207:107`). A tela de primeira abertura com o nome da saudação está nos frames "Primeiro acesso · Empty name" (`76:3477`) e "Primeiro acesso · Name entered" (`76:3636`). Sem opção de tema ou cor, mesmo que o Figma mostre (ver seção 3).
 
 ---
 
