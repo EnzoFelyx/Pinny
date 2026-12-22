@@ -29,6 +29,11 @@ O app deve ser **local-first**: os dados do usuário (quadros, cards, fotos) fic
 - Regras de uso do app, limitações de responsabilidade e, principalmente, o aviso de que a **IA pode interpretar a fala errado** e que o usuário deve conferir o card antes de confirmar.
 - Acessível em Configurações.
 
+**Status (etapa 12, 2026-12-21):**
+- Os textos da política e dos termos (chaves `settings.privacy` e `settings.terms` do i18n, em `src/i18n/pt-BR.ts`) são **rascunho do Claude**. O autor revisa antes de publicar.
+- O e-mail de contato está só em `src/constants/appInfo.ts` e pode ser trocado ali.
+- A política precisa também de um link público para as lojas.
+
 **3. Política de reembolso** — ⏳ quando acontecer
 
 - Só será necessária se o app tiver compras ou assinaturas.
@@ -59,12 +64,13 @@ O app deve ser **local-first**: os dados do usuário (quadros, cards, fotos) fic
 - Se o usuário negar, o app **continua funcionando** sem aquela função e explica como reativar nas configurações do celular. Nunca bloqueie o app por uma permissão negada.
 - Os textos de permissão (`NSMicrophoneUsageDescription`, `NSCameraUsageDescription`, `NSCalendarsUsageDescription` etc. no iOS) devem ser claros, específicos e em português.
 - Sincronização com o calendário e envio de voz para IA começam **desligados** e só funcionam após ação do usuário.
+- **Permissões nativas (etapa 12, 2026-12-21):** as descrições do `app.json` foram revisadas e já estão em português. A do calendário ganhou a menção ao iCloud; para ela chegar ao Info.plist, rode `npx expo prebuild`. O `NSLocalNetworkUsageDescription`, em inglês, é só do dev client.
 
 **7. Sem dados desnecessários** — ✅ v1
 
 - Colete apenas o mínimo necessário para cada função.
 - A v1 **não precisa de conta, e-mail ou login**. Não peça.
-- **Exceção decidida em 2026-10-28:** na primeira abertura, o app pede um **nome ou apelido** para a saudação ("Oi, Enzo"). Ele fica **só no aparelho**, nunca sai dele, e entra em "Apagar todos os meus dados". Por enquanto o nome está fixo ("Enzo") no `useHomeViewModel`; a tela de primeira abertura foi adiada para a etapa 12 do `todo.md`. Lembrar de citar esse dado na política de privacidade.
+- **Exceção decidida em 2026-10-28, implementada na etapa 12 (2026-12-21):** na primeira abertura, o app pede um **nome ou apelido** para a saudação. Ele fica **só no aparelho**, guardado em `preferences` com a chave `userName`, nunca sai dele, e entra em "Apagar todos os meus dados". Citar esse dado na política de privacidade.
 - Áudio de voz: envie para processamento apenas o necessário e **não guarde a gravação** depois que o card for criado.
 - Fotos anexadas ficam no armazenamento local do app. Remova metadados sensíveis (ex.: localização GPS do EXIF) quando possível.
 - Leia do calendário do celular apenas o necessário para a sincronização.
@@ -206,5 +212,5 @@ O diferencial do app é o arraste de cards, que por natureza **não é acessíve
 - [ ] Fonte grande do sistema e "Reduzir movimento" testados
 - [ ] Classificação etária definida
 - [ ] Licenças de fontes, ícones e ilustrações registradas
-- [ ] "Apagar todos os meus dados" funcionando
+- [x] "Apagar todos os meus dados" funcionando
 - [ ] Descrição da loja revisada, sem promessas exageradas

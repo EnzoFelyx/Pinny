@@ -1,56 +1,61 @@
-import { Text } from 'react-native';
+import { Bell, Download, FileText, Info, ShieldCheck, Trash2 } from 'lucide-react-native';
+import { View } from 'react-native';
 
-import { Button } from '@/components/Button';
-import { ScreenPlaceholder } from '@/components/ScreenPlaceholder';
-import { ptBR } from '@/i18n/pt-BR';
+import { SettingsRow } from '@/components/SettingsRow';
+import { ToggleCard } from '@/components/ToggleCard';
+import { CalendarSyncToggle } from '@/features/calendarSync/view/CalendarSyncToggle';
 
 import { useSettingsViewModel } from '../viewmodel/useSettingsViewModel';
+import { DeveloperTools } from './components/DeveloperTools';
+import { SettingsPage } from './components/SettingsPage';
 
-const text = ptBR.settings;
-
+// Aba Ajustes (Figma "Pinny · 07 · Ajustes", tela "Ajustes"). Calendário e "Desfazer ao
+// chacoalhar" ficam logo abaixo de Notificações (decisão do autor, 2026-12-21).
 export function SettingsScreen() {
   const vm = useSettingsViewModel();
+  const { labels, open, shake } = vm;
 
   return (
-    <ScreenPlaceholder title={text.title}>
-      {vm.showDeveloperTools ? (
-        <>
-          <Button
-            label={text.componentGallery}
-            variant="secondary"
-            onPress={vm.openComponentGallery}
-          />
-          <Button
-            label={text.stressHeavy}
-            variant="secondary"
-            disabled={vm.isSeeding}
-            onPress={vm.createHeavyBoard}
-          />
-          <Button
-            label={text.stressExtreme}
-            variant="secondary"
-            disabled={vm.isSeeding}
-            onPress={vm.createExtremeBoard}
-          />
-          {vm.largeFolderOptions.map((option) => (
-            <Button
-              key={option.boardCount}
-              label={option.label}
-              variant="secondary"
-              disabled={vm.isSeeding}
-              onPress={option.create}
-            />
-          ))}
-          {vm.devFeedback ? (
-            <Text
-              accessibilityLiveRegion="polite"
-              className="text-center text-caption text-text-secondary"
-            >
-              {vm.devFeedback}
-            </Text>
-          ) : null}
-        </>
-      ) : null}
-    </ScreenPlaceholder>
+    <SettingsPage title={vm.title} subtitle={vm.subtitle}>
+      <View className="gap-2">
+        <SettingsRow
+          icon={Bell}
+          tone="lavender"
+          title={labels.notifications}
+          onPress={open.notifications}
+        />
+        <CalendarSyncToggle />
+        <ToggleCard
+          label={shake.label}
+          hint={shake.hint}
+          value={shake.value}
+          onValueChange={shake.change}
+          errorText={shake.errorText}
+        />
+        <SettingsRow icon={Info} tone="mint" title={labels.about} onPress={open.about} />
+        <SettingsRow
+          icon={ShieldCheck}
+          tone="babyBlue"
+          title={labels.privacy}
+          onPress={open.privacy}
+        />
+        <SettingsRow icon={FileText} tone="lavender" title={labels.terms} onPress={open.terms} />
+        <SettingsRow
+          icon={FileText}
+          tone="butter"
+          title={labels.licenses}
+          onPress={open.licenses}
+        />
+        <SettingsRow icon={Download} tone="mint" title={labels.export} onPress={open.export} />
+        <SettingsRow
+          icon={Trash2}
+          tone="peach"
+          title={labels.erase}
+          isDanger
+          onPress={open.erase}
+        />
+      </View>
+      <DeveloperTools />
+    </SettingsPage>
   );
 }

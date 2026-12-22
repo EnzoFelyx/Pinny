@@ -3,8 +3,9 @@ import { Pressable, Text } from 'react-native';
 
 import { colors } from '@/theme';
 
-// destructive = só texto, sem fundo, na cor de alerta (ex.: "Remover prazo").
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
+// destructive = só texto, sem fundo, na cor de alerta (ex.: "Remover prazo"); danger = botão cheio
+// na cor de alerta, para confirmar uma ação sem volta (ex.: "Apagar todos os meus dados").
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'danger';
 
 interface ButtonProps {
   label: string;
@@ -22,6 +23,7 @@ const containerClass: Record<ButtonVariant, string> = {
   secondary: 'bg-secondary',
   ghost: 'bg-transparent',
   destructive: 'bg-transparent',
+  danger: 'bg-alert',
 };
 
 const labelClass: Record<ButtonVariant, string> = {
@@ -29,6 +31,7 @@ const labelClass: Record<ButtonVariant, string> = {
   secondary: 'text-on-secondary',
   ghost: 'text-on-secondary',
   destructive: 'text-alert',
+  danger: 'text-text-on-primary',
 };
 
 const iconColor: Record<ButtonVariant, string> = {
@@ -36,6 +39,7 @@ const iconColor: Record<ButtonVariant, string> = {
   secondary: colors.onSecondary,
   ghost: colors.onSecondary,
   destructive: colors.alert,
+  danger: colors.textOnPrimary,
 };
 
 export function Button({

@@ -70,7 +70,7 @@
       [
         "expo-calendar",
         {
-          "calendarPermission": "O Pinny cria o calendário \"Pinny\" com os prazos dos seus cartões e, se você quiser, mostra na Agenda os eventos dos calendários que escolher. Nada sai do seu celular.",
+          "calendarPermission": "O Pinny cria o calendário \"Pinny\" com os prazos dos seus cartões e, se você quiser, mostra na Agenda os eventos dos calendários que escolher. O Pinny não envia nada para fora; o iCloud pode sincronizar o calendário \"Pinny\" como faz com os seus outros.",
           "remindersPermission": false
         }
       ],

@@ -1,0 +1,7 @@
+# Fecha e abre o app de novo, mantendo os dados.
+appId: com.enzofelyx.pinny
+---
+- launchApp:
+    stopApp: true
+    clearState: false
+- runFlow: connect.yaml

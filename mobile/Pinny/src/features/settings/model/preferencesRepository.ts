@@ -6,9 +6,19 @@ import { preferences } from '@/db/schema';
 // Chaves conhecidas: nada de string solta pelo app.
 // calendarSync: sincronização com o calendário do iPhone ligada; calendarId: o calendário
 // "Pinny" criado pelo app; phoneEvents: "Mostrar eventos do celular" ligado; phoneCalendarIds: os
-// calendários do iPhone escolhidos (JSON; sem ele, os sugeridos).
+// calendários do iPhone escolhidos (JSON; sem ele, os sugeridos); userName: nome ou apelido da
+// saudação (só no aparelho); remindersDisabled e shakeToUndoDisabled: o usuário desligou os
+// lembretes ou o desfazer ao chacoalhar em Ajustes (guardados "ao contrário" porque ambos
+// começam ligados e uma chave ausente vale "falso").
 export type PreferenceKey =
-  'shakeHintSeen' | 'calendarSync' | 'calendarId' | 'phoneEvents' | 'phoneCalendarIds';
+  | 'shakeHintSeen'
+  | 'calendarSync'
+  | 'calendarId'
+  | 'phoneEvents'
+  | 'phoneCalendarIds'
+  | 'userName'
+  | 'remindersDisabled'
+  | 'shakeToUndoDisabled';
 
 export interface PreferencesRepository {
   getFlag(key: PreferenceKey): Promise<boolean>;

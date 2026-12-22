@@ -1,0 +1,14 @@
+# Responde ao primeiro acesso com um nome acentuado. A saudação confere que os acentos entraram.
+appId: com.enzofelyx.pinny
+---
+- tapOn: 'Nome ou apelido'
+- inputText: 'José Antônio'
+- assertVisible:
+    text: 'Continuar'
+    enabled: true
+- takeScreenshot: first-access-filled
+- tapOn: 'Continuar'
+- extendedWaitUntil:
+    visible: 'Bem vindo, José Antônio!'
+    timeout: 10000
+- assertNotVisible: 'Como posso te chamar\?'

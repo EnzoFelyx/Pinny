@@ -14,3 +14,4 @@
   - Aviso depois de mover (`decideUndoNotice`): na primeira vez, um snackbar ensina o chacoalhar ("Experimente chacoalhar para desfazer a ação", com ícone), sem botão. Quem não pode chacoalhar recebe sempre o snackbar com "Desfazer" (regra 15), que desfaz direto, sem alerta. A primeira vez fica gravada na tabela `preferences`.
   - Um único snackbar global (`features/feedback`), montado no layout raiz.
   - No dev client, o gesto de chacoalhar do menu de desenvolvimento foi desligado no aparelho (Go home → Settings → Menu gestures). O menu abre com três dedos ou `m` no Metro.
+- **Ajustes > "Desfazer ao chacoalhar" (etapa 12, 2026-12-21):** desliga o chacoalhar. `useShakeAvailability` lê a preferência e, com ela desligada, o aviso volta a trazer o botão "Desfazer" (regra 15).

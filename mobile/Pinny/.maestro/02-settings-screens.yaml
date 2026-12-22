@@ -1,0 +1,71 @@
+# Ajustes: abre e volta de cada subtela; nas longas, rola até o fim.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/open-settings.yaml
+- takeScreenshot: 02-settings
+
+- tapOn: 'Notificações'
+- assertVisible: 'Escolha quais avisos quer receber.'
+- assertVisible: 'Não está recebendo avisos\?'
+- takeScreenshot: 02-notifications
+- tapOn: 'Voltar'
+- assertVisible: 'Preferências e dados.'
+
+- tapOn: 'Sobre o Pinny'
+- assertVisible: 'Organize do seu jeito.*'
+- assertVisible: 'Desenvolvedor: Enzo Felix'
+- assertVisible: 'Contato: .+@.+'
+- assertVisible: 'Versão: [0-9]+\.[0-9]+\.[0-9]+.*'
+- takeScreenshot: 02-about
+- tapOn: 'Voltar'
+- assertVisible: 'Preferências e dados.'
+
+- tapOn: 'Privacidade'
+- assertVisible: 'Política de privacidade'
+- takeScreenshot: 02-privacy
+- scrollUntilVisible:
+    element: 'Mudanças e contato'
+    direction: DOWN
+    timeout: 40000
+- scroll
+- takeScreenshot: 02-privacy-end
+- scrollUntilVisible:
+    element: 'Voltar'
+    direction: UP
+    timeout: 40000
+- tapOn: 'Voltar'
+- assertVisible: 'Preferências e dados.'
+
+- tapOn: 'Termos'
+- assertVisible: 'Termos de uso'
+- takeScreenshot: 02-terms
+- scrollUntilVisible:
+    element: 'Mudanças e contato'
+    direction: DOWN
+    timeout: 40000
+- scroll
+- takeScreenshot: 02-terms-end
+- scrollUntilVisible:
+    element: 'Voltar'
+    direction: UP
+    timeout: 40000
+- tapOn: 'Voltar'
+- assertVisible: 'Preferências e dados.'
+
+- tapOn: 'Licenças'
+- assertVisible: 'Créditos e licenças'
+- takeScreenshot: 02-licenses
+- scrollUntilVisible:
+    element: 'zod, licença .*'
+    direction: DOWN
+    timeout: 60000
+- takeScreenshot: 02-licenses-end
+- scrollUntilVisible:
+    element: 'Voltar'
+    direction: UP
+    timeout: 60000
+- tapOn: 'Voltar'
+- assertVisible: 'Preferências e dados.'
+- runFlow: subflows/assert-no-logbox.yaml

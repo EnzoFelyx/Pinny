@@ -1,0 +1,49 @@
+# Interruptores: lembretes e chacoalhar mudam e continuam assim depois de reabrir; o do calendário
+# abre a explicação antes do pedido do iOS, e "Agora não" o deixa desligado.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/open-settings.yaml
+
+- assertVisible:
+    text: 'Desfazer ao chacoalhar, .*'
+    checked: true
+- tapOn: 'Desfazer ao chacoalhar, .*'
+- assertVisible:
+    text: 'Desfazer ao chacoalhar, .*'
+    checked: false
+
+- tapOn: 'Notificações'
+- assertVisible:
+    text: 'Lembretes de cartões, .*'
+    checked: true
+- tapOn: 'Lembretes de cartões, .*'
+- assertVisible:
+    text: 'Lembretes de cartões, .*'
+    checked: false
+- takeScreenshot: 03-reminders-off
+- tapOn: 'Voltar'
+
+- tapOn: 'Sincronizar com a agenda do celular, .*'
+- extendedWaitUntil:
+    visible: 'Seu calendário no Pinny.*'
+    timeout: 10000
+- takeScreenshot: 03-calendar-permission
+- tapOn: 'Agora não'
+- assertVisible:
+    text: 'Sincronizar com a agenda do celular, .*'
+    checked: false
+
+- runFlow: subflows/relaunch.yaml
+- runFlow: subflows/open-settings.yaml
+- assertVisible:
+    text: 'Desfazer ao chacoalhar, .*'
+    checked: false
+- takeScreenshot: 03-settings-after-reopen
+- tapOn: 'Notificações'
+- assertVisible:
+    text: 'Lembretes de cartões, .*'
+    checked: false
+- takeScreenshot: 03-reminders-after-reopen
+- runFlow: subflows/assert-no-logbox.yaml
