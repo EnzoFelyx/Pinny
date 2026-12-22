@@ -8,3 +8,7 @@
   - **Histórico de ações** em `features/history/model/actionHistory.ts`: pilha imutável de até `HISTORY_LIMIT` (20) entradas, cada uma com a operação que desfaz a ação.
 - **Preferências (2026-10-29):** tabela `preferences` (chave/valor, migração `0002`) com `preferencesRepository` em `features/settings/model`. Entra em "Apagar todos os meus dados".
 - **Idioma do app no iOS (2026-11-21):** o `app.json` declara pt-BR no Info.plist (`CFBundleDevelopmentRegion`, `CFBundleLocalizations` e `CFBundleAllowMixedLocalizations`). Sem isso, as telas do sistema dentro do app (ex.: a câmera, com "Retake"/"Use Photo") apareciam em inglês. Mudou o `app.json`: rodar `npx expo prebuild` e rebuild.
+- **Ajustes e dados (etapa 12, 2026-12-21):**
+  - Preferências novas: `userName` (nome da saudação) e `remindersDisabled` e `shakeToUndoDisabled`. As duas últimas ficam ao contrário: a linha só existe quando a função está desligada, então sem linha vale ligado.
+  - **Exportar dados:** JSON só com o conteúdo (pastas, quadros, colunas, cartões, etiquetas e checklists), sem fotos nem preferências. Vai pela folha de compartilhar e o arquivo temporário é apagado depois.
+  - **Apagar todos os meus dados**, nesta ordem: cancela os lembretes, apaga o calendário "Pinny", esvazia o banco numa transação, limpa o histórico e, por último, apaga as fotos. Falha em calendário, lembretes ou fotos não impede o resto e avisa por snackbar.

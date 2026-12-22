@@ -24,7 +24,7 @@
 | 9 | Notificações e calendário | ✅ |
 | 10 | Criar cartão e agendamento por voz com IA | ✅ |
 | 11 | Automações e desfazer | ✅ |
-| 12 | Configurações e privacidade | ⬜ |
+| 12 | Configurações e privacidade | ✅ |
 | 13 | Widgets e Live Activities | ⬜ |
 | 14 | Polimento, testes e publicação | ⬜ |
 
@@ -424,7 +424,7 @@
 - [x] Conferido no iPhone pelo autor: menu da coluna, tela, roleta, arquivamento e o visual do cartão concluído (2026-12-12)
 - [x] Shake to undo usando o histórico de ações (antecipado na etapa 6.1, 2026-10-29: acelerômetro + histórico global)
 - [x] Snackbar após mover: dica do chacoalhar na primeira vez; botão "Desfazer" sempre, para quem desligou o "Agitar para Desfazer" do iPhone
-- [ ] Toggle "Desfazer ao chacoalhar" em Ajustes (etapa 12)
+- [x] Toggle "Desfazer ao chacoalhar" em Ajustes (etapa 12)
 - [x] Testes das automações e do desfazer (`features/automations`: regras, repositório, movimento com desfazer/refazer, ViewModels; cópias e modelos) (2026-12-12)
 
 **Pronto quando:** as automações rodarem corretamente, e mover, editar ou excluir puderem ser desfeitos tanto chacoalhando quanto pelo botão.
@@ -437,17 +437,17 @@
 
 **Design:** leia `docs/contexto/etapa-12-ajustes.md` antes de criar as telas (medidas, cores e textos do Figma). **Skeleton:** nenhuma tela desta etapa usa (2026-12-21).
 
-- [ ] 🔔 **Lembrete:** tela de primeira abertura pedindo o nome ou apelido da saudação (adiada da etapa 5). Hoje o nome está fixo ("Enzo") no `useHomeViewModel`. Guardar só no aparelho, incluir em "Apagar todos os meus dados" e citar na política de privacidade
-- [ ] Notificações (ativar e desativar)
-- [ ] Sincronização do calendário (o mesmo `CalendarSyncToggle` da Agenda)
-- [ ] Desfazer ao chacoalhar (ativar e desativar)
-- [ ] Política de privacidade
-- [ ] Termos de uso
-- [ ] Sobre (desenvolvedor, contato e versão)
-- [ ] Licenças de código aberto
-- [ ] Exportar dados (JSON)
-- [ ] Apagar todos os meus dados (com confirmação), incluindo o calendário "Pinny" do iPhone e os lembretes agendados
-- [ ] Revisar textos de permissão nativos em português
+- [x] 🔔 **Lembrete:** tela de primeira abertura pedindo o nome ou apelido da saudação (adiada da etapa 5). Hoje o nome está fixo ("Enzo") no `useHomeViewModel`. Guardar só no aparelho, incluir em "Apagar todos os meus dados" e citar na política de privacidade
+- [x] Notificações (ativar e desativar)
+- [x] Sincronização do calendário (o mesmo `CalendarSyncToggle` da Agenda)
+- [x] Desfazer ao chacoalhar (ativar e desativar)
+- [x] Política de privacidade
+- [x] Termos de uso
+- [x] Sobre (desenvolvedor, contato e versão)
+- [x] Licenças de código aberto
+- [x] Exportar dados (JSON)
+- [x] Apagar todos os meus dados (com confirmação), incluindo o calendário "Pinny" do iPhone e os lembretes agendados
+- [x] Revisar textos de permissão nativos em português
 
 **Pronto quando:** todos os itens do resumo da seção 12 do `CLAUDE.md` estiverem disponíveis em Configurações, sem nenhuma opção de tema ou cor.
 

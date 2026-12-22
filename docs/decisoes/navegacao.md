@@ -13,3 +13,8 @@
   - **Trava global de navegação (2026-11-14, pedido do autor):** toda tela ou folha abre por `openRoute` (`src/navigation/openRoute.ts`), **nunca `router.push` direto**. Depois de abrir algo, outro "abrir" é ignorado por `NAVIGATION_LOCK_MS` (600 ms, a animação de entrada), e uma rota que já está na frente com os mesmos parâmetros não abre de novo (o layout raiz registra a leitura da rota da frente, `useNavigationContainerRef`). Assim, toque duplo ou toques rápidos em dois botões não empilham folhas. `router.back` e `router.replace` não passam pela trava.
   - A galeria de componentes saiu da rota inicial: agora fica em `/dev/gallery`, aberta por Ajustes **só em `__DEV__`**.
   - As telas recarregam sozinhas quando o banco muda (`src/db/changes.ts`, ouvinte do `expo-sqlite`).
+- **Ajustes e primeira abertura (etapa 12, 2026-12-21):**
+  - As telas de Ajustes são rotas `settings/*` com topo próprio (`PageHeader`), não a barra nativa.
+  - `settings/erase` (Apagar todos os meus dados) é folha.
+  - `erase-done` não tem gesto para fechar: o botão "Voltar ao Início" faz `dismissAll` e depois `navigate('/')`.
+  - `first-access` é `transparentModal` sem gesto para fechar. Abre por `useAskNameOnFocus` sempre que a Início fica à frente sem nome gravado.

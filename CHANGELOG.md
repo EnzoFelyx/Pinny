@@ -7,6 +7,25 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ---
 
+## Unreleased
+
+### Adicionado
+
+- **Configurações e privacidade (etapa 12):** tela de Ajustes com Notificações (ligar e desligar os lembretes), sincronização com o calendário, "Desfazer ao chacoalhar" (ligar e desligar), Política de privacidade, Termos de uso, Sobre (desenvolvedor, contato e versão), Licenças de código aberto, Exportar dados (JSON) e Apagar todos os meus dados. (`845a800`)
+- Primeira abertura pede o nome ou apelido da saudação, guardado só no aparelho (preferência `userName`). (`845a800`)
+- Exportar dados: arquivo JSON com pastas, quadros, colunas, cartões, etiquetas e checklists, entregue pela folha de compartilhar (sem fotos nem preferências). (`845a800`)
+- Apagar todos os meus dados, com confirmação: cancela os lembretes, apaga o calendário "Pinny", esvazia o banco, limpa o histórico e, por último, apaga as fotos. Uma falha em uma parte não impede o resto e aparece num snackbar. (`845a800`)
+- Componentes `PageHeader`, `SettingsRow` e `ToggleCard`, e a variante `danger` do `Button`. (`845a800`)
+
+### Alterado
+
+- `syncReminders` aceita desligar os lembretes: com eles desligados, os agendados são cancelados. (`845a800`)
+- `useShakeAvailability` lê a preferência "Desfazer ao chacoalhar". (`845a800`)
+- O `CalendarSyncToggle` da Agenda passou a usar o `ToggleCard`. (`845a800`)
+- Textos de permissão do `app.json` revisados e em português; o do calendário menciona o iCloud (pede `npx expo prebuild`). (`845a800`)
+
+---
+
 ## 2026-11-09 — Selecionar cartões (etapa 6.5)
 
 ### Adicionado

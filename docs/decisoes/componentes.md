@@ -10,3 +10,4 @@
   - Cartão aceita foto opcional (`thumbnail`, arquivo local ou `{ uri }`).
 - **Bloco de destaque (`HighlightPanel`, 2026-12-04):** o ícone num quadradinho claro, o título e a frase, centralizados no fundo de um acento e lidos juntos pelo VoiceOver. Substituiu os blocos repetidos do estado vazio de "Meus modelos", da prévia do modelo e do `PermissionSheet` (REGRAS.md, regra 4), e é o estado vazio da Agenda.
 - **Campo de texto (2026-11-02):** em foco, só a borda do campo e o ícone ficam em `primary` (sem a moldura em volta do componente).
+- **Componentes da etapa 12 (2026-12-21):** `PageHeader` (topo das telas de Ajustes), `SettingsRow` (linha de Ajustes), `ToggleCard` (cartão com interruptor; o `CalendarSyncToggle` usa o `ToggleCard`) e a variante `danger` do `Button` (ação destrutiva).
