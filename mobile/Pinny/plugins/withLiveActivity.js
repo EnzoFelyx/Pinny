@@ -23,6 +23,7 @@ const FONTS = [
 
 const INFO_PLIST_NAME = `${TARGET_NAME}-Info.plist`;
 
+// Só pt-BR, como o app (app.json): o contador do iOS usa o idioma da extensão, não o do formato.
 function buildInfoPlist(fontFiles) {
   const fonts = fontFiles.map((file) => `    <string>${file}</string>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -30,7 +31,11 @@ function buildInfoPlist(fontFiles) {
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
-  <string>$(DEVELOPMENT_LANGUAGE)</string>
+  <string>pt-BR</string>
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>pt-BR</string>
+  </array>
   <key>CFBundleDisplayName</key>
   <string>Pinny</string>
   <key>CFBundleExecutable</key>

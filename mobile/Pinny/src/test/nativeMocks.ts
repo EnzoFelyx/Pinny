@@ -44,7 +44,12 @@ jest.mock('@/db/changes', () => jest.requireActual('./dataChanges'));
 // Navegação: sem navegador nos testes de ViewModel. As funções viram jest.fn() para os testes
 // conferirem se a tela fechou (router.back) ou travou o fechar (usePreventRemove).
 jest.mock('expo-router', () => ({
-  router: { back: jest.fn(), push: jest.fn(), replace: jest.fn() },
+  router: {
+    back: jest.fn(),
+    canGoBack: jest.fn(() => true),
+    push: jest.fn(),
+    replace: jest.fn(),
+  },
   useFocusEffect: jest.fn(),
   usePreventRemove: jest.fn(),
 }));

@@ -29,6 +29,8 @@ async function renderDetail(cardId: string) {
 
 beforeEach(() => {
   jest.mocked(router.back).mockClear();
+  jest.mocked(router.replace).mockClear();
+  jest.mocked(router.canGoBack).mockReturnValue(true);
   jest.mocked(openRoute).mockClear();
 });
 
@@ -117,6 +119,58 @@ describe('useCardDetailViewModel', () => {
     await act(async () => emitDataChange());
 
     await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+  });
+
+  test('goes back to the previous screen when there is one', async () => {
+    const { cardId } = await seedCard();
+    const { result } = await renderDetail(cardId);
+
+    result.current.goBack();
+
+    expect(router.back).toHaveBeenCalledTimes(1);
+    expect(router.replace).not.toHaveBeenCalled();
+  });
+
+  // Toque na Live Activity com o app fechado: o cartão é a primeira tela da pilha.
+  describe('when the app opened straight on the card', () => {
+    beforeEach(() => {
+      jest.mocked(router.canGoBack).mockReturnValue(false);
+    });
+
+    function expectHome() {
+      expect(router.replace).toHaveBeenCalledTimes(1);
+      expect(router.replace).toHaveBeenCalledWith('/');
+      expect(router.back).not.toHaveBeenCalled();
+    }
+
+    test('goes back to the home screen', async () => {
+      const { cardId } = await seedCard();
+      const { result } = await renderDetail(cardId);
+
+      result.current.goBack();
+
+      expectHome();
+    });
+
+    test('leaves to the home screen after archiving the card', async () => {
+      const { cardId } = await seedCard();
+      const { result } = await renderDetail(cardId);
+
+      await act(() => result.current.archive());
+
+      expectHome();
+    });
+
+    test('leaves to the home screen after deleting the card', async () => {
+      const { cardId } = await seedCard();
+      const { result } = await renderDetail(cardId);
+
+      await act(async () => result.current.requestDelete());
+      await act(() => result.current.confirmDelete());
+      await act(async () => emitDataChange());
+
+      await waitFor(expectHome);
+    });
   });
 
   test('opens the sheets of labels, due date and move', async () => {
