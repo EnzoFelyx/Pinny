@@ -1,5 +1,6 @@
 import { calendarSyncDependencies } from '@/features/calendarSync/model/calendarSyncDependencies';
 import { historyStore } from '@/features/history/model/historyStore';
+import { liveActivityService } from '@/features/liveActivity/model/liveActivityService';
 import { notificationService } from '@/features/reminders/model/notificationService';
 
 import type { DataErasureDependencies } from './dataErasure';
@@ -12,5 +13,6 @@ export const dataErasureDependencies: DataErasureDependencies = {
   photos: photoFileEraser,
   notifications: notificationService,
   calendar: calendarSyncDependencies,
+  liveActivity: liveActivityService,
   clearHistory: () => historyStore.clear(),
 };

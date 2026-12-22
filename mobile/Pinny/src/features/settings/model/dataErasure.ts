@@ -2,6 +2,7 @@ import {
   type CalendarSyncDependencies,
   turnOffCalendarSync,
 } from '@/features/calendarSync/model/calendarSync';
+import type { LiveActivityService } from '@/features/liveActivity/model/liveActivityService';
 import type { NotificationService } from '@/features/reminders/model/notificationService';
 
 import type { DataRepository } from './dataRepository';
@@ -12,16 +13,19 @@ export interface DataErasureDependencies {
   photos: PhotoFileEraser;
   notifications: Pick<NotificationService, 'listScheduled' | 'cancel'>;
   calendar: CalendarSyncDependencies;
+  // Live Activity da tela bloqueada.
+  liveActivity: Pick<LiveActivityService, 'endAll'>;
   // Esvazia o histórico de desfazer (que só vive em memória).
   clearHistory: () => void;
 }
 
 // O que não deu para limpar fora do banco. O banco é sempre esvaziado.
 export interface ErasureResult {
-  failed: ('calendar' | 'reminders' | 'photos')[];
+  failed: ('calendar' | 'reminders' | 'liveActivity' | 'photos')[];
 }
 
 // "Apagar todos os meus dados" (CLAUDE.md, seção 12, regra 20): cancela os lembretes agendados,
+// encerra a Live Activity da tela bloqueada,
 // apaga o calendário "Pinny" do iPhone com os eventos, esvazia o banco (inclusive o nome e as
 // preferências), o histórico de desfazer e, por último, as fotos. Uma etapa que falha (ex.:
 // calendário sem acesso) é registrada e não impede as outras: o que está no banco do app tem de
@@ -31,6 +35,7 @@ export async function eraseAllData({
   photos,
   notifications,
   calendar,
+  liveActivity,
   clearHistory,
 }: DataErasureDependencies): Promise<ErasureResult> {
   const failed: ErasureResult['failed'] = [];
@@ -50,6 +55,7 @@ export async function eraseAllData({
       await notifications.cancel(cardId);
     }
   });
+  await attempt('liveActivity', () => liveActivity.endAll());
   await attempt('calendar', () => turnOffCalendarSync(calendar, true));
 
   // As fotos só saem depois do banco: se esvaziá-lo falhar, nenhum cartão fica com foto sumida.

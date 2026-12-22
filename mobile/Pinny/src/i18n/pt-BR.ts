@@ -280,6 +280,19 @@ export const ptBR = {
       notNow: 'Agora não',
     },
   },
+  // Live Activity na tela bloqueada (etapa 13): cartão com prazo próximo.
+  liveActivity: {
+    // Antes do contador nativo do iOS: "Faltam 19 min".
+    remaining: 'Faltam',
+    overdue: 'Atrasado',
+    // "2 de 3" (checklist, à direita do prazo).
+    checklist: (done: number, total: number) => `${done} de ${total}`,
+    today: (time: string) => `Hoje, ${time}`,
+    tomorrow: (time: string) => `Amanhã, ${time}`,
+    on: (date: string, time: string) => `${date}, ${time}`,
+    // "Hoje, 10:00 · Em andamento" (prazo e coluna).
+    subtitle: (when: string, columnTitle: string) => `${when} · ${columnTitle}`,
+  },
   // Criar o cartão falando (etapa 10, Figma "Voz · Agendamento com IA").
   voice: {
     title: 'Você fala. Acontece.',

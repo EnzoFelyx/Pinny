@@ -11,6 +11,7 @@ import { useDatabaseStatus } from '@/db/useDatabaseStatus';
 import { SnackbarHost } from '@/features/feedback/view/SnackbarHost';
 import { ShakeToUndoListener } from '@/features/history/view/ShakeToUndoListener';
 import { CalendarSyncListener } from '@/features/calendarSync/view/CalendarSyncListener';
+import { LiveActivityListener } from '@/features/liveActivity/view/LiveActivityListener';
 import { ReminderListener } from '@/features/reminders/view/ReminderListener';
 import { ptBR } from '@/i18n/pt-BR';
 import { registerCurrentRouteReader } from '@/navigation/openRoute';
@@ -130,6 +131,7 @@ export default function RootLayout() {
           <ShakeToUndoListener />
           <ReminderListener />
           <CalendarSyncListener />
+          <LiveActivityListener />
           <AutomationListener />
           <SnackbarHost />
         </>
