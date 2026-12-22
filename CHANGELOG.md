@@ -19,6 +19,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Exportar dados: arquivo JSON com pastas, quadros, colunas, cartões, etiquetas e checklists, entregue pela folha de compartilhar (sem fotos nem preferências). (`845a800`)
 - Apagar todos os meus dados, com confirmação: cancela os lembretes, apaga o calendário "Pinny", esvazia o banco, limpa o histórico e, por último, apaga as fotos. Uma falha em uma parte não impede o resto e aparece num snackbar. (`845a800`)
 - Componentes `PageHeader`, `SettingsRow` e `ToggleCard`, e a variante `danger` do `Button`. (`845a800`)
+- **Polimento (etapa 14):** skeleton loading em Início, Busca, Modelos (só "Meus modelos") e Agenda (lista do dia), no mesmo padrão do quadro. O estado vazio e o "0 pastas" só aparecem depois da carga. Ajustes continua sem skeleton. (`6329ef9`)
 
 ### Alterado
 
@@ -26,6 +27,8 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - `useShakeAvailability` lê a preferência "Desfazer ao chacoalhar". (`845a800`)
 - O `CalendarSyncToggle` da Agenda passou a usar o `ToggleCard`. (`845a800`)
 - Textos de permissão do `app.json` revisados e em português; o do calendário menciona o iCloud (pede `npx expo prebuild`). (`845a800`)
+- Ajustes alinhado ao Figma: bloco de Sobre em lavanda, com a linha de ícone de nota; subtítulo das subtelas na margem; "Apagar todos os meus dados" com o ícone em vermelho e o título na cor normal; "Abrir Ajustes" e "Cancelar" sem fundo; tela de sucesso com o cabeçalho "Ajustes". (`6329ef9`)
+- Folha de permissão do calendário: deixou de dizer que nada sai do celular e agora informa que o iCloud pode sincronizar o calendário "Pinny". (`6329ef9`)
 
 ### Corrigido
 
@@ -33,6 +36,16 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Live Activity: o fundo aparecia amarelo no iOS 27; agora é a cor `surface` do tema. (`4d029e5`)
 - Live Activity: o tempo que falta aparece em português e sem segundos ("Faltam 19 min"; antes do iOS 18, contador numérico), e a pílula tem a largura do texto. Pede `npx expo prebuild` e novo build. (`4d029e5`)
 - Cartão aberto pela Live Activity com o app fechado: "Voltar", apagar e arquivar levam à Início, em vez de deixar a pessoa presa na tela. (`4d029e5`)
+- Saudação da Início: "Bem vindo" virou "Bem-vindo" (ortografia). (`6329ef9`)
+
+### Infraestrutura
+
+- Fluxos Maestro `06` a `11` (quadro e cartão, agenda, modelos, busca, base populada e apagar tudo com fotos e calendário) e o subfluxo `add-due-date`, com `.maestro/README.md` atualizado. Rodados no simulador iOS: 06 a 10 passaram; 11 passou com ressalvas (foto e interruptor do calendário tocados por posição). (`6329ef9`)
+- Testes do ViewModel do quadro (`useBoardViewModel.test.ts`, 14 testes sobre o banco real). Lint, typecheck e 836 testes passando. (`6329ef9`)
+
+### Documentação
+
+- README do `mobile/Pinny` final, em pt-BR: arquitetura MVVM, decisões técnicas e limites. Pendente: os prints do simulador ainda não estão no repositório; o autor copia alguns e os embute. (`6329ef9`)
 
 ---
 

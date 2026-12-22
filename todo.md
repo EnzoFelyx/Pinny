@@ -26,7 +26,7 @@
 | 11 | Automações e desfazer | ✅ |
 | 12 | Configurações e privacidade | ✅ |
 | 13 | Live Activity (só iOS) | ✅ |
-| 14 | Polimento e testes | ⬜ |
+| 14 | Polimento e testes | ✅ (pendente: prints do README) |
 | 15 | Ícone e apresentação (com o autor) | ⬜ |
 
 ---
@@ -480,14 +480,19 @@
 
 **Objetivo:** deixar a v1 pronta para o portfólio. O app não será publicado nas lojas (decisão do autor, 2026-12-22).
 
-- [ ] Skeleton loading de Início, Modelos, Agenda e Busca, no padrão do quadro. Ajustes fica sem (decisão do autor, 2026-12-21)
-- [ ] Testes do ViewModel do quadro
-- [ ] Alinhar Ajustes ao Figma (`docs/contexto/etapa-12/`): bloco de Sobre em lavanda e a linha com o ícone de nota, subtítulo das subtelas na margem, "Apagar todos os meus dados" na cor de texto normal, "Abrir Ajustes" e "Cancelar" sem fundo, e a tela de sucesso com o título "Ajustes"
-- [ ] Corrigir a explicação da permissão do calendário: ela diz "Nada sai do seu celular", mas o iCloud pode sincronizar o calendário "Pinny"
-- [ ] Teste de ponta a ponta no simulador do iOS (Maestro, `mobile/Pinny/.maestro/`; Ajustes e primeiro acesso já têm fluxo): quadro, cartão, agenda, modelos e busca, com usuário novo e com base populada. Incluir "Apagar todos os meus dados" com fotos, lembretes e o calendário "Pinny" criados
-- [ ] Revisão do tom amigável em todos os textos
-- [ ] Revisão de acessibilidade no código: rótulos, papéis, fonte grande e "Reduzir movimento"
-- [ ] README final com prints do simulador, arquitetura MVVM e decisões técnicas, sem promessas exageradas
+- [x] Skeleton loading de Início, Modelos, Agenda e Busca, no padrão do quadro. Ajustes fica sem (decisão do autor, 2026-12-21). Feito em 2026-12-22, com a decisão do autor de que os quatro ganham skeleton:
+  - Início e Busca: `FolderCardsSkeleton` enquanto `useFolderItems` carrega (`isLoading`); o estado vazio e o "0 pastas" só aparecem depois da carga.
+  - Modelos: só em "Meus modelos" (`TemplatesSkeleton`, enquanto `isSavedLoading`); os prontos não carregam nada.
+  - Agenda: na lista do dia (`AgendaSkeleton`, enquanto `isLoading`); a grade do mês não tem skeleton.
+- [x] Testes do ViewModel do quadro (2026-12-22): `useBoardViewModel.test.ts`, 14 testes sobre o banco real, só `openRoute` mockado. Quadro inexistente chama `router.back` e fica com `isLoading` em true, porque a tela fecha. O arquivo tem ~225 linhas (acima de 200): **aceito** (decisão do autor, 2026-12-22).
+- [x] Alinhar Ajustes ao Figma (`docs/contexto/etapa-12/`): bloco de Sobre em lavanda e a linha com o ícone de nota, subtítulo das subtelas na margem, "Apagar todos os meus dados" na cor de texto normal, "Abrir Ajustes" e "Cancelar" sem fundo, e a tela de sucesso com o título "Ajustes" (feito em 2026-12-22; detalhes em `docs/contexto/etapa-12-ajustes.md`, seção "Alinhamento ao Figma").
+- [x] Corrigir a explicação da permissão do calendário: ela diz "Nada sai do seu celular", mas o iCloud pode sincronizar o calendário "Pinny" (feito em 2026-12-22: a folha diz que o Pinny não envia nada para fora e que o iCloud pode sincronizar o calendário "Pinny").
+- [x] Teste de ponta a ponta no simulador do iOS (Maestro, `mobile/Pinny/.maestro/`; Ajustes e primeiro acesso já têm fluxo): quadro, cartão, agenda, modelos e busca, com usuário novo e com base populada. Incluir "Apagar todos os meus dados" com fotos, lembretes e o calendário "Pinny" criados (feito em 2026-12-22, **com ressalvas**: os fluxos `06` a `10` passaram; o `11` passou, mas a foto e o interruptor do calendário são tocados por posição, não por rótulo. Os prints ficam em `~/.maestro/tests/`).
+- [x] Revisão do tom amigável em todos os textos (2026-12-22: "Bem vindo" virou "Bem-vindo" na saudação da Início. Sugestão aberta ao autor, não aplicada: saudação neutra em gênero, ex.: "Boas-vindas").
+- [x] Revisão de acessibilidade no código: rótulos, papéis, fonte grande e "Reduzir movimento" (feita em 2026-12-22 só na leitura do código: os `Pressable` têm papel, nenhum texto desliga a escala de fonte e as animações respeitam "Reduzir movimento", exceto as duas pendências abaixo). **Pendências aceitas** (decisão do autor, 2026-12-22): o anel do "puxar para excluir" da coluna e o fade skeleton→lista (`FadeIn`/`FadeOut`) não passam pelo hook de movimento reduzido. A fonte grande não foi conferida no aparelho.
+- [x] README final com prints do simulador, arquitetura MVVM e decisões técnicas, sem promessas exageradas. **Ressalva:** os prints do simulador ainda **não estão no repositório**. O Maestro os grava em `~/.maestro/tests/`, e o run não conseguiu copiá-los. O README explica de onde vêm; o autor deve copiar alguns para o repositório e embuti-los.
+
+> **Etapa concluída em 2026-12-22, com pendências aceitas:** (1) prints do simulador fora do repositório: o autor copia alguns de `~/.maestro/tests/` e embute no README; (2) o anel do "puxar para excluir" e o fade do skeleton não respeitam "Reduzir movimento" (ver `docs/decisoes/quadro.md` e `docs/decisoes/componentes.md`); (3) a saudação sem gênero ("Boas-vindas") segue em aberto; (4) `useBoardViewModel.test.ts` tem ~225 linhas, aceito.
 
 **Pronto quando:** lint, tipos e testes passarem, e o README estiver pronto para o autor revisar.
 
