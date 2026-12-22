@@ -25,8 +25,9 @@
 | 10 | Criar cartão e agendamento por voz com IA | ✅ |
 | 11 | Automações e desfazer | ✅ |
 | 12 | Configurações e privacidade | ✅ |
-| 13 | Widgets e Live Activities | ⬜ |
-| 14 | Polimento, testes e publicação | ⬜ |
+| 13 | Live Activity (só iOS) | ⬜ |
+| 14 | Polimento e testes | ⬜ |
+| 15 | Publicação (com o autor) | ⬜ |
 
 ---
 
@@ -453,40 +454,63 @@
 
 ---
 
-## Etapa 13 — Widgets e Live Activities
+## Etapa 13 — Live Activity (só iOS)
 
-**Objetivo:** o app presente fora dele, com código nativo.
+**Objetivo:** mostrar na tela bloqueada do iPhone o cartão com prazo próximo. Os widgets da tela de início saíram da v1, porque não têm tela no Figma, e o Android fica para depois (decisões do autor, 2026-12-21).
 
-- [ ] Cores do widget centralizadas em um arquivo por plataforma, espelhando os tokens
-- [ ] Compartilhar os dados dos próximos cards com o widget
-- [ ] Widget iOS (pequeno e médio)
-- [ ] Widget Android (pequeno e médio)
-- [ ] Live Activity / Dynamic Island para card com prazo próximo
-- [ ] Widget atualizando quando os cards mudam
+**Design:** `docs/contexto/etapa-13-live-activity.md`. **Skeleton:** não se aplica.
+**Tecnologia:** Swift próprio (WidgetKit e ActivityKit), sem `expo-widgets` (decisão do autor, 2026-12-21).
 
-**Pronto quando:** o widget mostrar os próximos cards nas duas plataformas, e a Live Activity aparecer para um card com prazo próximo, no estilo pastel do app.
+- [ ] Alvo da extensão gerado por config plugin, porque `ios/` fica fora do git e é recriada pelo `prebuild`
+- [ ] Módulo Expo local para iniciar, atualizar e encerrar a Live Activity, atrás de um serviço (REGRAS.md, regra 1)
+- [ ] Cores da extensão num arquivo Swift só, espelhando os tokens de `src/theme/colors.ts`
+- [ ] Live Activity na tela bloqueada, igual ao Figma
+- [ ] Dynamic Island mínima (o iOS exige): ícone do Pinny e o tempo que falta
+- [ ] Escolher o cartão: o de prazo mais próximo, só quando o prazo já conta como "próximo" (o mesmo critério do chip de prazo do cartão), fora os arquivados, os concluídos e os de pastas arquivadas, como nos lembretes
+- [ ] Atualizar quando o cartão muda e encerrar quando ele for concluído, apagado, arquivado ou ficar sem prazo, pelo `useDataSync`
+- [ ] Tocar na Live Activity abre o cartão
+- [ ] "Apagar todos os meus dados" encerra a Live Activity
+- [ ] Registrar em `docs/contexto/privacidade.md` (os dados continuam no aparelho)
+
+**Pronto quando:** a Live Activity aparecer na tela bloqueada para um cartão com prazo próximo, no estilo pastel do app.
 
 ---
 
-## Etapa 14 — Polimento, testes e publicação
+## Etapa 14 — Polimento e testes
 
-**Objetivo:** um app pronto para as lojas e para o portfólio.
+**Objetivo:** tudo que o Claude consegue terminar antes da publicação.
 
-- [ ] Revisão de performance em build de release
-- [ ] Skeleton loading das telas da tab bar (Início, Modelos, Agenda, Ajustes e Busca), no padrão do quadro (pedido do autor, 2026-11-09)
-- [ ] Testes do ViewModel do quadro (vieram da etapa 6R; a base de testes já existe desde 2026-11-16)
-- [ ] Teste completo com VoiceOver e TalkBack
-- [ ] Teste com fonte grande do sistema e "Reduzir movimento"
+- [ ] Skeleton loading de Início, Modelos, Agenda e Busca, no padrão do quadro. Ajustes fica sem (decisão do autor, 2026-12-21)
+- [ ] Testes do ViewModel do quadro
+- [ ] Alinhar Ajustes ao Figma (`docs/contexto/etapa-12/`): bloco de Sobre em lavanda e a linha com o ícone de nota, subtítulo das subtelas na margem, "Apagar todos os meus dados" na cor de texto normal, "Abrir Ajustes" e "Cancelar" sem fundo, e a tela de sucesso com o título "Ajustes"
+- [ ] Corrigir a explicação da permissão do calendário: ela diz "Nada sai do seu celular", mas o iCloud pode sincronizar o calendário "Pinny"
+- [ ] Teste de ponta a ponta no simulador do iOS (Maestro, `mobile/Pinny/.maestro/`; Ajustes e primeiro acesso já têm fluxo): quadro, cartão, agenda, modelos e busca, com usuário novo e com base populada. Incluir "Apagar todos os meus dados" com fotos, lembretes e o calendário "Pinny" criados
 - [ ] Revisão do tom amigável em todos os textos
-- [ ] Privacy Manifest, Rótulos de privacidade (App Store) e Segurança dos dados (Google Play)
-- [ ] Classificação etária
-- [ ] Ícone do app, splash screen e prints para as lojas
-- [ ] Descrição das lojas sem promessas exageradas
-- [ ] README final com GIFs, arquitetura MVVM e decisões técnicas
-- [ ] Checklist "antes de publicar" da seção 12 do `CLAUDE.md` concluída
-- [ ] Publicar nas lojas
+- [ ] Revisão de acessibilidade no código: rótulos, papéis, fonte grande e "Reduzir movimento"
+- [ ] Privacy Manifest
+- [ ] Rascunho das respostas de privacidade da App Store e da descrição da loja, sem promessas exageradas
+- [ ] README final com arquitetura MVVM e decisões técnicas
 
-**Pronto quando:** o app estiver publicado e o README pronto para mostrar no portfólio.
+**Pronto quando:** lint, tipos e testes passarem, e os rascunhos estiverem prontos para o autor revisar.
+
+---
+
+## Etapa 15 — Publicação (com o autor)
+
+> Não rodar com o `megabrain run`: depende do iPhone, do Figma e das contas do autor.
+
+- [ ] Ícone do app e splash screen
+- [ ] Desempenho em build de release no iPhone
+- [ ] Teste completo com VoiceOver, fonte grande e "Reduzir movimento" no iPhone
+- [ ] Revisar a política de privacidade e os termos, e publicar os dois num link público
+- [ ] E-mail de contato definitivo
+- [ ] Prints da loja e GIFs do README
+- [ ] Rótulos de privacidade e classificação etária na App Store
+- [ ] Checklist "antes de publicar" da seção 12 do `CLAUDE.md`
+- [ ] Publicar na App Store
+- [ ] Android: TalkBack, Segurança dos dados e Google Play, quando o autor pedir
+
+**Pronto quando:** o app estiver publicado e o README pronto para o portfólio.
 
 ---
 

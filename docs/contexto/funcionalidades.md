@@ -72,8 +72,9 @@ Chacoalhar o celular desfaz a última ação (ex.: mover, excluir ou editar um c
 
 ### 5.10 Widgets e Live Activities
 
-- **Widget de tela inicial**, nos tamanhos pequeno e médio, mostrando os próximos cards.
-- **Live Activity / Dynamic Island** (iOS) exibindo um card com prazo próximo.
+- **Na v1 entra só a Live Activity, no iPhone** (decisão do autor, 2026-12-21).
+- **Live Activity** (iOS) na tela bloqueada, exibindo um card com prazo próximo, com a Dynamic Island mínima que o iOS exige.
+- **Widget de tela inicial** (pequeno e médio): saiu da v1, porque não tem tela no Figma. Ver o roadmap.
 - Mesmo estilo pastel do app.
 - Exige código nativo (Swift para iOS, Kotlin para Android). O autor já tem experiência com integrações nativas e estuda as duas linguagens.
 
@@ -90,6 +91,6 @@ Chacoalhar o celular desfaz a última ação (ex.: mover, excluir ou editar um c
 7. **Calendário:** visões mensal e semanal, com toggle de sincronização.
 8. **Automações da coluna:** configuração das regras da seção 5.8.
 9. **Configurações:** notificações, sincronização do calendário e "Desfazer ao chacoalhar" (toggle). **Sem opções de tema ou cor.** Também inclui os itens de privacidade e transparência listados no resumo da seção 12.
-10. **Extras:** widget de tela inicial e Live Activity.
+10. **Extras:** Live Activity na tela bloqueada.
 
 As telas 3 (quadro) e 4 (detalhe do card) são as mais importantes e devem receber mais cuidado.
