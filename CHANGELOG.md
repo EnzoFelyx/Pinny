@@ -11,6 +11,9 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- **Live Activity na tela bloqueada (etapa 13, só iOS):** o cartão com prazo próximo (até 24 h) aparece na tela bloqueada, no estilo pastel do app, com o tempo que falta, o checklist e a barra de progresso; tocar nele abre o cartão (a conferir no iPhone). A Dynamic Island mostra o mínimo exigido pelo iOS: ícone do Pinny e o tempo que falta. (`617088d`)
+- Módulo local `live-activity` (ActivityKit) e extensão `PinnyLiveActivity` (WidgetKit), criada por config plugin (`plugins/withLiveActivity.js`), sem biblioteca nova. (`617088d`)
+- "Apagar todos os meus dados" encerra a Live Activity que estiver na tela bloqueada. (`617088d`)
 - **Configurações e privacidade (etapa 12):** tela de Ajustes com Notificações (ligar e desligar os lembretes), sincronização com o calendário, "Desfazer ao chacoalhar" (ligar e desligar), Política de privacidade, Termos de uso, Sobre (desenvolvedor, contato e versão), Licenças de código aberto, Exportar dados (JSON) e Apagar todos os meus dados. (`845a800`)
 - Primeira abertura pede o nome ou apelido da saudação, guardado só no aparelho (preferência `userName`). (`845a800`)
 - Exportar dados: arquivo JSON com pastas, quadros, colunas, cartões, etiquetas e checklists, entregue pela folha de compartilhar (sem fotos nem preferências). (`845a800`)

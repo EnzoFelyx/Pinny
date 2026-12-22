@@ -28,3 +28,11 @@ As medidas não foram lidas do Figma: siga a proporção da imagem e as margens 
 
 - As regras atuais do ActivityKit para iniciar com o app fechado e a duração máxima. O Pinny não tem servidor nem push, então a Live Activity pode depender de o app ter sido aberto antes do prazo. Se for assim, explique no resumo da etapa.
 - Se a fonte Nunito funciona na extensão. Se não, usar a fonte do sistema arredondada.
+
+## Conferido na implementação
+
+Respostas dos pontos acima, registradas em 2026-12-22 (detalhes em `docs/decisoes/live-activity.md`):
+
+- **Início só em primeiro plano:** o ActivityKit só inicia a Live Activity com o app em primeiro plano. Sem push, ela aparece quando o app foi aberto, ou voltou ao primeiro plano, com o prazo já nas próximas 24 h. Não inicia sozinha com o app fechado.
+- **Duração:** 8 h ativa, mais até 4 h na tela bloqueada depois de encerrar.
+- **Fonte:** a Nunito vai embutida na extensão (`UIAppFonts`), com fallback para a fonte do sistema.

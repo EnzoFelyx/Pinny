@@ -25,7 +25,7 @@
 | 10 | Criar cartão e agendamento por voz com IA | ✅ |
 | 11 | Automações e desfazer | ✅ |
 | 12 | Configurações e privacidade | ✅ |
-| 13 | Live Activity (só iOS) | ⬜ |
+| 13 | Live Activity (só iOS) | ✅ |
 | 14 | Polimento e testes | ⬜ |
 | 15 | Publicação (com o autor) | ⬜ |
 
@@ -461,18 +461,18 @@
 **Design:** `docs/contexto/etapa-13-live-activity.md`. **Skeleton:** não se aplica.
 **Tecnologia:** Swift próprio (WidgetKit e ActivityKit), sem `expo-widgets` (decisão do autor, 2026-12-21).
 
-- [ ] Alvo da extensão gerado por config plugin, porque `ios/` fica fora do git e é recriada pelo `prebuild`
-- [ ] Módulo Expo local para iniciar, atualizar e encerrar a Live Activity, atrás de um serviço (REGRAS.md, regra 1)
-- [ ] Cores da extensão num arquivo Swift só, espelhando os tokens de `src/theme/colors.ts`
-- [ ] Live Activity na tela bloqueada, igual ao Figma
-- [ ] Dynamic Island mínima (o iOS exige): ícone do Pinny e o tempo que falta
-- [ ] Escolher o cartão: o de prazo mais próximo, só quando o prazo já conta como "próximo" (o mesmo critério do chip de prazo do cartão), fora os arquivados, os concluídos e os de pastas arquivadas, como nos lembretes
-- [ ] Atualizar quando o cartão muda e encerrar quando ele for concluído, apagado, arquivado ou ficar sem prazo, pelo `useDataSync`
-- [ ] Tocar na Live Activity abre o cartão
-- [ ] "Apagar todos os meus dados" encerra a Live Activity
-- [ ] Registrar em `docs/contexto/privacidade.md` (os dados continuam no aparelho)
+- [x] Alvo da extensão gerado por config plugin, porque `ios/` fica fora do git e é recriada pelo `prebuild`
+- [x] Módulo Expo local para iniciar, atualizar e encerrar a Live Activity, atrás de um serviço (REGRAS.md, regra 1)
+- [x] Cores da extensão num arquivo Swift só, espelhando os tokens de `src/theme/colors.ts`
+- [x] Live Activity na tela bloqueada, igual ao Figma
+- [x] Dynamic Island mínima (o iOS exige): ícone do Pinny e o tempo que falta
+- [x] Escolher o cartão: o de prazo mais próximo, só quando o prazo já conta como "próximo" (o mesmo critério do chip de prazo do cartão), fora os arquivados, os concluídos e os de pastas arquivadas, como nos lembretes
+- [x] Atualizar quando o cartão muda e encerrar quando ele for concluído, apagado, arquivado ou ficar sem prazo, pelo `useDataSync`
+- [x] Tocar na Live Activity abre o cartão
+- [x] "Apagar todos os meus dados" encerra a Live Activity
+- [x] Registrar em `docs/contexto/privacidade.md` (os dados continuam no aparelho)
 
-**Pronto quando:** a Live Activity aparecer na tela bloqueada para um cartão com prazo próximo, no estilo pastel do app.
+**Pronto quando:** a Live Activity aparecer na tela bloqueada para um cartão com prazo próximo, no estilo pastel do app. *A conferir no iPhone: a Live Activity na tela bloqueada e o toque que abre o cartão (implementados, mas não testados em aparelho).*
 
 ---
 
