@@ -1,0 +1,39 @@
+# Quadro e cartão, com usuário novo: a Início vazia, criar pasta, quadro e cartão, abrir o cartão e
+# anotar um passo do checklist.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+# Usuário novo: estado vazio com ação, não erro.
+- assertVisible: 'Nenhuma pasta ainda.*'
+- takeScreenshot: 06-home-empty
+- runFlow: subflows/create-board-with-card.yaml
+- assertVisible: 'Abrir o quadro Praia'
+- takeScreenshot: 06-home-with-board
+
+# Abre o quadro e o cartão.
+- tapOn: 'Abrir o quadro Praia'
+- extendedWaitUntil:
+    visible: '.*Comprar passagem.*'
+    timeout: 10000
+- tapOn: '.*Comprar passagem.*'
+- extendedWaitUntil:
+    visible: 'Seu cartão'
+    timeout: 10000
+- takeScreenshot: 06-card-detail
+
+# Checklist: um passo novo aparece na lista.
+- tapOn: 'Novo passo'
+- inputText: 'Ver os preços'
+- pressKey: Enter
+- assertVisible: 'Passo Ver os preços'
+- takeScreenshot: 06-card-step
+
+# Fecha a folha do cartão puxando para baixo.
+- swipe:
+    start: 50%, 12%
+    end: 50%, 90%
+- extendedWaitUntil:
+    visible: '.*Comprar passagem.*'
+    timeout: 10000
+- runFlow: subflows/assert-no-logbox.yaml

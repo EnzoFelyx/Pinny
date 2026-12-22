@@ -66,7 +66,7 @@ O app deve ser **local-first**: os dados do usuário (quadros, cards, fotos) fic
 - Se o usuário negar, o app **continua funcionando** sem aquela função e explica como reativar nas configurações do celular. Nunca bloqueie o app por uma permissão negada.
 - Os textos de permissão (`NSMicrophoneUsageDescription`, `NSCameraUsageDescription`, `NSCalendarsUsageDescription` etc. no iOS) devem ser claros, específicos e em português.
 - Sincronização com o calendário e envio de voz para IA começam **desligados** e só funcionam após ação do usuário.
-- **Permissões nativas (etapa 12, 2026-12-21):** as descrições do `app.json` foram revisadas e já estão em português. A do calendário ganhou a menção ao iCloud; para ela chegar ao Info.plist, rode `npx expo prebuild`. O `NSLocalNetworkUsageDescription`, em inglês, é só do dev client.
+- **Permissões nativas (etapa 12, 2026-12-21):** as descrições do `app.json` foram revisadas e já estão em português. A do calendário ganhou a menção ao iCloud; para ela chegar ao Info.plist, rode `npx expo prebuild`. A folha de permissão do calendário (2026-12-22) segue o mesmo texto: não diz mais que nada sai do celular, porque o iCloud pode sincronizar o calendário "Pinny". O `NSLocalNetworkUsageDescription`, em inglês, é só do dev client.
 
 **7. Sem dados desnecessários** — ✅ v1
 

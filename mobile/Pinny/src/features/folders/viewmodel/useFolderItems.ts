@@ -95,10 +95,14 @@ export function toFolderItem(
   };
 }
 
+// Mesma referência a cada render, para os useMemo de quem usa não refazerem à toa.
+const NO_ITEMS: FolderWithBoards[] = [];
+
 // Pastas com seus quadros, compartilhadas pela Início e pela busca. Carrega ao abrir e
-// recarrega a cada mudança no banco (ex.: pasta criada pelo "+").
+// recarrega a cada mudança no banco (ex.: pasta criada pelo "+"). isLoading vale até a primeira
+// carga (ou o primeiro erro): é quando as telas mostram o skeleton em vez do estado vazio.
 export function useFolderItems() {
-  const [items, setItems] = useState<FolderWithBoards[]>([]);
+  const [loaded, setLoaded] = useState<FolderWithBoards[] | null>(null);
   const [loadErrorText, setLoadErrorText] = useState<string | null>(null);
 
   useEffect(() => {
@@ -107,7 +111,7 @@ export function useFolderItems() {
       loadFoldersWithBoards()
         .then((result) => {
           if (!isActive) return;
-          setItems(result);
+          setLoaded(result);
           setLoadErrorText(null);
         })
         .catch((error: unknown) => {
@@ -128,5 +132,10 @@ export function useFolderItems() {
     openRoute({ pathname: '/board/[boardId]', params: { boardId } });
   }, []);
 
-  return { items, loadErrorText, openBoard };
+  return {
+    items: loaded ?? NO_ITEMS,
+    isLoading: loaded === null && loadErrorText === null,
+    loadErrorText,
+    openBoard,
+  };
 }

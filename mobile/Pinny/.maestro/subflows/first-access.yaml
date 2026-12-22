@@ -9,6 +9,6 @@ appId: com.enzofelyx.pinny
 - takeScreenshot: first-access-filled
 - tapOn: 'Continuar'
 - extendedWaitUntil:
-    visible: 'Bem vindo, José Antônio!'
+    visible: 'Bem-vindo, José Antônio!'
     timeout: 10000
 - assertNotVisible: 'Como posso te chamar\?'

@@ -13,23 +13,38 @@ interface PageHeaderProps {
 }
 
 // Topo das telas simples (Ajustes e suas subtelas, Figma "Pinny · 07 · Ajustes"): botão de voltar
-// redondo, título e subtítulo. Para o topo com título editável, use o ScreenHeader.
+// redondo, título e subtítulo. Com o botão de voltar, o subtítulo fica embaixo dos dois, na margem
+// da página. Para o topo com título editável, use o ScreenHeader.
 export function PageHeader({ title, subtitle, onBack }: PageHeaderProps) {
-  const titleBlock = (
-    <View className="flex-1 gap-1.5">
-      <Text accessibilityRole="header" className="text-hero text-text-primary">
-        {title}
-      </Text>
-      {subtitle ? <Text className="text-body text-text-secondary">{subtitle}</Text> : null}
-    </View>
+  const titleText = (
+    <Text accessibilityRole="header" className="text-hero text-text-primary">
+      {title}
+    </Text>
   );
+  const subtitleText = subtitle ? (
+    <Text className="text-body text-text-secondary">{subtitle}</Text>
+  ) : null;
 
-  if (!onBack) return titleBlock;
+  if (!onBack) {
+    return (
+      <View className="gap-1.5">
+        {titleText}
+        {subtitleText}
+      </View>
+    );
+  }
 
   return (
-    <View className="flex-row items-start gap-3">
-      <GlassIconButton icon={ChevronLeft} accessibilityLabel={ptBR.common.back} onPress={onBack} />
-      {titleBlock}
+    <View className="gap-3">
+      <View className="flex-row items-center gap-3">
+        <GlassIconButton
+          icon={ChevronLeft}
+          accessibilityLabel={ptBR.common.back}
+          onPress={onBack}
+        />
+        <View className="flex-1">{titleText}</View>
+      </View>
+      {subtitleText}
     </View>
   );
 }

@@ -31,11 +31,7 @@ export function NotificationsSettingsScreen() {
         <View className="gap-2 rounded-[20px] bg-lavender p-4">
           <Text className="text-card-title text-text-primary">{vm.helpTitle}</Text>
           <Text className="text-body text-text-primary">{vm.helpMessage}</Text>
-          <Button
-            label={vm.openSettingsLabel}
-            variant="secondary"
-            onPress={vm.openSystemSettings}
-          />
+          <Button label={vm.openSettingsLabel} variant="ghost" onPress={vm.openSystemSettings} />
         </View>
       </View>
     </SettingsPage>

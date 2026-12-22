@@ -1,58 +1,79 @@
-# Welcome to your Expo app 👋
+# Pinny
 
 [![CI](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Organização pessoal no estilo quadro kanban, pensada como um mural de post-its amigável. É um projeto de portfólio: o foco é mostrar React Native com TypeScript do básico ao avançado, com atenção especial ao arraste de cartões, às animações e à acessibilidade.
 
-## Get started
+> O app não será publicado nas lojas. Roda em **iOS** (simulador ou iPhone, com _development build_). O Android ficou fora desta versão.
 
-1. Install dependencies
+## O que o app faz
 
-   ```bash
-   npm install
-   ```
+- **Quadros, colunas e cartões** com arraste fluido de cartões e colunas (Reanimated + Gesture Handler, na UI thread), seleção em lote e alternativas sem gesto para cada arraste.
+- **Pastas, modelos e busca:** pastas com cor e ícone, quadros fixados na Início, modelos prontos e modelos salvos a partir dos seus quadros.
+- **Cartão completo:** prioridade, etiquetas, prazo com lembrete, checklist e fotos (regravadas sem localização, com miniaturas).
+- **Agenda** mensal e semanal com os prazos dos cartões, sincronização opcional com um calendário "Pinny" no iPhone e eventos do iPhone só para ver.
+- **Criar cartão falando:** reconhecimento de voz e Apple Intelligence rodando no aparelho (precisa de um iPhone compatível).
+- **Live Activity** na tela bloqueada e na Dynamic Island para cartões com prazo próximo.
+- **Desfazer e refazer** em qualquer ação (inclusive chacoalhando o celular) e **automações** por coluna.
+- **Dados só no aparelho:** nada de conta, servidor ou analytics. Exportar e apagar tudo ficam em Ajustes.
 
-2. Start the app
+## Telas
 
-   ```bash
-   npx expo start
-   ```
+Os prints vêm dos fluxos de ponta a ponta (`takeScreenshot` do Maestro, veja abaixo) e ficam em `~/.maestro/tests/` depois de cada rodada.
 
-In the output, you'll find options to open the app in a
+## Arquitetura
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+O app segue **MVVM**, com pastas por feature em `src/features/<feature>/`:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Camada        | Pasta        | Papel                                                                                    |
+| ------------- | ------------ | ---------------------------------------------------------------------------------------- |
+| **Model**     | `model/`     | Tipos, repositórios, serviços atrás de interfaces e regras em funções puras, sem UI.     |
+| **ViewModel** | `viewmodel/` | Hook `useXxxViewModel`: estado da tela e ações com nome de intenção; devolve dados prontos. |
+| **View**      | `view/`      | Só renderiza o que o ViewModel entrega e repassa os eventos.                             |
 
-## Get a fresh project
+Outras pastas: `src/components/` (biblioteca compartilhada), `src/theme/` (cores, tipografia e motion, os únicos tokens), `src/i18n/` (todos os textos em pt-BR), `src/db/` (SQLite + Drizzle) e `src/app/` (rotas do Expo Router).
 
-When you're ready, run:
+As regras completas estão no [`REGRAS.md`](../../REGRAS.md).
+
+## Decisões técnicas
+
+- **Expo com development build** (não Expo Go), por causa dos módulos nativos: Live Activity, voz, Apple Intelligence e chacoalhar para desfazer.
+- **Estilo com NativeWind**; `style` só em animação, valores calculados em tempo de execução e bibliotecas sem `className`. Nenhuma cor fora de `src/theme/colors.ts` (o lint barra cor solta).
+- **Local-first:** SQLite (`expo-sqlite`) com Drizzle e validação com Zod. O banco guarda caminhos relativos dos anexos, porque o caminho absoluto do app muda a cada atualização no iOS.
+- **Desempenho do quadro:** arraste e gestos em worklets; a lista não é virtualizada. A meta é ficar fluido até cerca de 300 cartões por quadro.
+- **Skeleton loading** nas telas que carregam dados (quadro, pasta, Início, Modelos, Agenda e Busca), com a faixa de brilho na UI thread e parada com "Reduzir movimento".
+- **Acessibilidade:** rótulos e papéis em todos os controles, área de toque mínima, alternativa sem gesto para cada arraste e respeito a "Reduzir movimento". A fonte do sistema escala sem limite artificial.
+- **Histórico de decisões:** uma por tema, com data, em [`docs/decisoes/`](../../docs/decisoes).
+
+## Como rodar
+
+Pré-requisitos: Node, Xcode e um simulador do iOS.
 
 ```bash
-npm run reset-project
+npm install
+npx expo run:ios          # primeira vez: gera e instala o development build
+npx expo start --dev-client
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Depois da primeira instalação, basta `npx expo start --dev-client`.
 
-### Other setup steps
+## Qualidade
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run test:coverage
+```
 
-## Learn more
+Os testes (Jest e React Native Testing Library) cobrem os Models e os ViewModels com banco SQLite real em memória; só serviços do sistema (notificações, calendário, câmera) são trocados por mocks, pelas interfaces do Model.
 
-To learn more about developing your project with Expo, look at the following resources:
+### Testes de ponta a ponta (Maestro)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Os fluxos em [`.maestro/`](.maestro) rodam no simulador do iOS e cobrem primeiro acesso, Ajustes, quadro e cartão, agenda, modelos, busca, base populada e "Apagar todos os meus dados" com foto, lembrete e calendário "Pinny". Veja o passo a passo em [`.maestro/README.md`](.maestro/README.md).
 
-## Join the community
+## Limites conhecidos
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Só iOS por enquanto; a voz e a Apple Intelligence dependem do aparelho.
+- O quadro não é virtualizado: quadros com milhares de cartões vão pesar.
+- O seletor de fotos do sistema não é totalmente automatizável pelo Maestro; o anexo de foto tem um passo conferido à mão (veja o README dos fluxos).

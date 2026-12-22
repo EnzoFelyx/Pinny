@@ -1,16 +1,18 @@
 import { Archive } from 'lucide-react-native';
 import { useCallback } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { EmptyState } from '@/components/EmptyState';
 import { useDestructiveConfirm } from '@/hooks/useDestructiveConfirm';
 import { ptBR } from '@/i18n/pt-BR';
-import { colors } from '@/theme';
+import { colors, duration } from '@/theme';
 
 import type { HomeFolderItem } from '../viewmodel/useFolderItems';
 import { useHomeViewModel } from '../viewmodel/useHomeViewModel';
 import { FolderCard } from './components/FolderCard';
 import { FolderCardMenu } from './components/FolderCardMenu';
+import { FolderCardsSkeleton } from './components/FolderCardsSkeleton';
 import { HomeHeader } from './components/HomeHeader';
 
 const text = ptBR.folders;
@@ -82,18 +84,24 @@ export function HomeScreen() {
 
         {vm.emptyText ? <EmptyState message={vm.emptyText} /> : null}
 
-        <View className="gap-6">
-          {vm.folders.map((folder) => (
-            <FolderCard
-              key={folder.id}
-              folder={folder}
-              onOpenBoard={vm.openBoard}
-              renderMenu={renderFolderMenu}
-              onCreateBoard={vm.createBoard}
-              onOpenFolder={vm.openFolder}
-            />
-          ))}
-        </View>
+        {vm.isLoading ? (
+          <Animated.View exiting={FadeOut.duration(duration.normal)}>
+            <FolderCardsSkeleton accessibilityLabel={text.loading} />
+          </Animated.View>
+        ) : (
+          <Animated.View entering={FadeIn.duration(duration.normal)} className="gap-6">
+            {vm.folders.map((folder) => (
+              <FolderCard
+                key={folder.id}
+                folder={folder}
+                onOpenBoard={vm.openBoard}
+                renderMenu={renderFolderMenu}
+                onCreateBoard={vm.createBoard}
+                onOpenFolder={vm.openFolder}
+              />
+            ))}
+          </Animated.View>
+        )}
       </ScrollView>
     </View>
   );

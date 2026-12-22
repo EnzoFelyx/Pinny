@@ -1,0 +1,33 @@
+# Busca: a dica para o usuário novo, o resultado de um quadro e o aviso de que não achou nada.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/create-board-with-card.yaml
+- tapOn: 'Buscar'
+- extendedWaitUntil:
+    visible: 'Digite o nome de uma pasta ou de um quadro.*'
+    timeout: 10000
+- takeScreenshot: 09-search-hint
+
+- tapOn: 'Pastas e quadros'
+- inputText: 'praia'
+- extendedWaitUntil:
+    visible: 'Abrir o quadro Praia'
+    timeout: 10000
+- takeScreenshot: 09-search-result
+
+# Acento e caixa não atrapalham: "VIAGENS" acha a pasta "Viagens".
+- eraseText: 20
+- inputText: 'VIAGENS'
+- extendedWaitUntil:
+    visible: 'Pasta Viagens.*'
+    timeout: 10000
+
+- eraseText: 20
+- inputText: 'zzzz'
+- extendedWaitUntil:
+    visible: 'Nenhum quadro encontrado.*'
+    timeout: 10000
+- takeScreenshot: 09-search-empty
+- runFlow: subflows/assert-no-logbox.yaml

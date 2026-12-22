@@ -16,7 +16,7 @@ export function AboutScreen() {
     <SettingsPage title={vm.title} onBack={vm.goBack}>
       <HighlightPanel
         icon={StickyNote}
-        tone="mint"
+        tone="lavender"
         title={vm.panelTitle}
         message={vm.panelMessage}
       />

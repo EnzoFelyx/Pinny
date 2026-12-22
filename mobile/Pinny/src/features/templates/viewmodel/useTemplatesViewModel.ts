@@ -15,7 +15,7 @@ export type TemplatesTab = 'ready' | 'saved';
 const readyItems = READY_TEMPLATES.map(toReadyItem);
 
 // Aba Modelos: "Prontos" (vêm com o app) e "Meus modelos" (salvos de um quadro). Tocar abre a
-// prévia; cada modelo salvo tem o "…" com Renomear e Apagar. Sem skeleton (decisão do autor).
+// prévia; cada modelo salvo tem o "…" com Renomear e Apagar. "Meus modelos" tem skeleton.
 export function useTemplatesViewModel() {
   const [tab, setTab] = useState<TemplatesTab>('ready');
   const { templates, errorText } = useSavedTemplates();
@@ -44,6 +44,8 @@ export function useTemplatesViewModel() {
     readyItems,
     savedItems,
     errorText,
+    // "Meus modelos" mostra o skeleton até a primeira carga (os prontos vêm com o app).
+    isSavedLoading: templates === null && errorText === null,
     // Só depois de carregar, para o estado vazio não piscar.
     isSavedEmpty: templates !== null && templates.length === 0,
     openTemplate: useCallback((templateId: string) => {

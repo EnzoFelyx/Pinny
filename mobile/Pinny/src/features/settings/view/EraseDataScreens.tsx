@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/Button';
 import { HighlightPanel } from '@/components/HighlightPanel';
+import { PageHeader } from '@/components/PageHeader';
 import { SheetLayout } from '@/components/SheetLayout';
 import { colors } from '@/theme';
 
@@ -31,7 +32,7 @@ export function EraseDataConfirmScreen() {
         />
         <Button
           label={vm.cancelLabel}
-          variant="secondary"
+          variant="ghost"
           disabled={vm.isErasing}
           onPress={vm.cancel}
         />
@@ -47,7 +48,8 @@ export function EraseDataDoneScreen() {
   return (
     // SafeAreaView não aceita className (REGRAS.md, regra 5).
     <SafeAreaView edges={['top', 'bottom']} style={styles.screen}>
-      <View className="gap-6 px-6">
+      <View className="gap-6 px-6 pt-4">
+        <PageHeader title={vm.doneScreenTitle} subtitle={vm.doneScreenSubtitle} />
         <HighlightPanel icon={Check} tone="mint" title={vm.doneTitle} message={vm.doneMessage} />
         <Button label={vm.goHomeLabel} onPress={vm.goHome} />
       </View>
@@ -56,5 +58,5 @@ export function EraseDataDoneScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', backgroundColor: colors.background },
+  screen: { flex: 1, backgroundColor: colors.background },
 });

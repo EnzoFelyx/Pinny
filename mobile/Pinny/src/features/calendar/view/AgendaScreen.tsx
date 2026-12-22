@@ -10,6 +10,7 @@ import { ptBR } from '@/i18n/pt-BR';
 
 import { useAgendaViewModel } from '../viewmodel/useAgendaViewModel';
 import { AgendaCardRow } from './components/AgendaCardRow';
+import { AgendaSkeleton } from './components/AgendaSkeleton';
 import { MonthGrid } from './components/MonthGrid';
 import { PeriodNavigator } from './components/PeriodNavigator';
 import { PhoneEventRow } from './components/PhoneEventRow';
@@ -72,6 +73,8 @@ export function AgendaScreen() {
             {vm.errorText}
           </Text>
         ) : null}
+
+        {vm.isLoading ? <AgendaSkeleton /> : null}
 
         {!vm.isLoaded ? null : vm.isMonthEmpty ? (
           <HighlightPanel

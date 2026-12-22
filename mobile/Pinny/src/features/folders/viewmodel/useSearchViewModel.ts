@@ -10,7 +10,7 @@ const text = ptBR.search;
 
 // Aba de busca: o campo é a barra de busca nativa do iOS (ver app/(tabs)/search/index.tsx).
 export function useSearchViewModel() {
-  const { items, loadErrorText, openBoard } = useFolderItems();
+  const { items, isLoading, loadErrorText, openBoard } = useFolderItems();
   const [query, setQuery] = useState('');
 
   const hasQuery = normalizeForSearch(query).length > 0;
@@ -21,9 +21,12 @@ export function useSearchViewModel() {
 
   return {
     folders,
+    // Skeleton só com algo digitado: sem busca, a tela mostra só a dica.
+    isLoading: isLoading && hasQuery,
     errorText: loadErrorText,
     hintText: hasQuery ? null : text.hint,
-    noResultsText: hasQuery && folders.length === 0 ? ptBR.folders.noResults(query) : null,
+    noResultsText:
+      hasQuery && !isLoading && folders.length === 0 ? ptBR.folders.noResults(query) : null,
     changeQuery: setQuery,
     openBoard,
   };

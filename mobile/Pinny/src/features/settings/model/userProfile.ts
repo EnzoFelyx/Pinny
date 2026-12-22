@@ -1,6 +1,6 @@
 import type { PreferencesRepository } from './preferencesRepository';
 
-// Nome ou apelido da saudação ("Bem vindo, Enzo!"). Fica só no aparelho (tabela preferences),
+// Nome ou apelido da saudação ("Bem-vindo, Enzo!"). Fica só no aparelho (tabela preferences),
 // entra no "Apagar todos os meus dados" e é citado na política de privacidade.
 export const USER_NAME_MAX_LENGTH = 30;
 

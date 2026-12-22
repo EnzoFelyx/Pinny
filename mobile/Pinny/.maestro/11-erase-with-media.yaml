@@ -1,0 +1,109 @@
+# "Apagar todos os meus dados" com tudo que o app deixa fora do banco: uma foto anexada, um lembrete
+# e o calendário "Pinny" no iPhone. No fim, o calendário do iPhone não pode mais ter o "Pinny".
+# Pede permissões de verdade: rode só no simulador.
+appId: com.enzofelyx.pinny
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- runFlow: subflows/connect.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/create-board-with-card.yaml
+
+# Foto de exemplo na galeria do simulador.
+- addMedia:
+    - ../assets/images/samples/desk-proposal.jpg
+
+# Cartão com prazo e lembrete, e uma foto anexada.
+- waitForAnimationToEnd
+- tapOn: 'Abrir o quadro Praia'
+- extendedWaitUntil:
+    visible: '.*Comprar passagem.*'
+    timeout: 10000
+- tapOn: '.*Comprar passagem.*'
+- extendedWaitUntil:
+    visible: 'Seu cartão'
+    timeout: 10000
+- runFlow: subflows/add-due-date.yaml
+- tapOn: 'Adicionar foto'
+- tapOn: 'Escolher da galeria'
+# Seletor de fotos do sistema: espera abrir, escolhe a primeira foto e confirma.
+- extendedWaitUntil:
+    notVisible: 'Escolher da galeria'
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    point: 15%, 28%
+# A confirmação é o "✓" no canto de cima.
+- tapOn:
+    point: 90%, 15%
+# O seletor de fotos é do sistema e nem sempre responde ao toque por posição: se a foto não
+# entrar, o fluxo segue e o print mostra o que aconteceu (confira o anexo na mão nesse caso).
+- scrollUntilVisible:
+    element: 'Foto de .*'
+    direction: DOWN
+    timeout: 20000
+    optional: true
+- takeScreenshot: 11-card-with-photo
+- swipe:
+    start: 50%, 12%
+    end: 50%, 90%
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: 'Seu cartão'
+    commands:
+      - tapOn: 'Voltar'
+- tapOn: 'Voltar'
+- extendedWaitUntil:
+    visible: 'Abrir o quadro Praia'
+    timeout: 10000
+
+# Calendário "Pinny" no iPhone, criado ao ligar a sincronização na Agenda.
+- tapOn: 'Agenda'
+# O interruptor não tem texto próprio para o Maestro achar: rola até o fim e toca nele pela posição
+# (a primeira linha do pé da Agenda).
+- scroll
+- scroll
+- tapOn:
+    point: 88%, 73%
+- tapOn:
+    text: 'Continuar'
+    optional: true
+- tapOn:
+    text: 'Allow Full Access|Permitir acesso total|Allow|Permitir'
+    optional: true
+- takeScreenshot: 11-calendar-synced
+
+# Apagar tudo.
+- runFlow: subflows/open-settings.yaml
+- scrollUntilVisible:
+    element: 'Apagar todos os meus dados'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Apagar todos os meus dados'
+- extendedWaitUntil:
+    visible: 'Apagar todos os meus dados\?'
+    timeout: 10000
+- tapOn:
+    text: 'Apagar todos os meus dados'
+    index: -1
+- extendedWaitUntil:
+    visible: 'Seus dados foram apagados.*'
+    timeout: 30000
+- takeScreenshot: 11-erase-done
+- tapOn: 'Voltar ao Início'
+- extendedWaitUntil:
+    visible: 'Como posso te chamar\?'
+    timeout: 10000
+
+# O calendário "Pinny" saiu do app Calendário do iPhone.
+- launchApp:
+    appId: com.apple.mobilecal
+- tapOn:
+    text: 'Calendars|Calendários'
+    optional: true
+- assertNotVisible: 'Pinny'
+- takeScreenshot: 11-calendar-app-after-erase

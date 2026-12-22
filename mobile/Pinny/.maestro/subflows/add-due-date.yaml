@@ -1,0 +1,18 @@
+# Com um cartão aberto no detalhe, dá a ele um prazo (o horário que a folha já sugere) e salva.
+appId: com.enzofelyx.pinny
+---
+- tapOn: 'Adicionar data e horário'
+- extendedWaitUntil:
+    visible: 'Dia do prazo'
+    timeout: 10000
+- tapOn: 'Salvar'
+# Com o lembrete ligado, o Pinny explica a permissão antes de o iOS perguntar.
+- tapOn:
+    text: 'Continuar'
+    optional: true
+- tapOn:
+    text: 'Allow|Permitir'
+    optional: true
+- extendedWaitUntil:
+    visible: 'Prazo .*'
+    timeout: 10000

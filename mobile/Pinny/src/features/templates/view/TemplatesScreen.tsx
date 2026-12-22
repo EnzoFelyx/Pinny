@@ -11,6 +11,7 @@ import type { TemplateItem } from '../viewmodel/templateItems';
 import { useTemplatesViewModel } from '../viewmodel/useTemplatesViewModel';
 import { TemplateMenu } from './components/TemplateMenu';
 import { TemplateRow } from './components/TemplateRow';
+import { TemplatesSkeleton } from './components/TemplatesSkeleton';
 
 const text = ptBR.templates;
 
@@ -78,6 +79,7 @@ export function TemplatesScreen() {
                 {vm.errorText}
               </Text>
             ) : null}
+            {vm.isSavedLoading ? <TemplatesSkeleton /> : null}
             {vm.isSavedEmpty ? (
               // Figma "Meus modelos" vazio, sem o botão "Criar modelo": o modelo nasce de um
               // quadro (decisão do autor).

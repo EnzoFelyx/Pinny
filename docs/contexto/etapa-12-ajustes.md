@@ -63,3 +63,12 @@
 3. **Primeiro acesso em português.** Textos: "Como posso te chamar?", "O Pinny usa esse nome para te dar oi. Ele fica só no seu aparelho.", campo "Nome ou apelido" e botão "Continuar".
 4. **Política e termos.** O Claude escreve um rascunho a partir de `privacidade.md`, para o autor revisar antes de publicar.
 5. **Sobre** precisa também de desenvolvedor, contato e versão (`todo.md`), que o Figma não mostra. Três linhas de texto abaixo da mensagem: "Enzo Felix", "enzofelyx@gmail.com" (decisão do autor) e a versão lida do app, nunca escrita à mão. O e-mail fica numa única constante, também usada na política e nos termos, porque pode ser trocado antes de publicar.
+
+## Alinhamento ao Figma (2026-12-22)
+
+- **Sobre o Pinny:** o bloco fica em `lavender`, com a linha "Licenças" e o ícone de nota no título.
+- **Subtelas:** com o botão de voltar, o subtítulo fica embaixo do título, na margem (`PageHeader`).
+- **Apagar todos os meus dados:** só o ícone de lixeira fica em `alert`; o título segue em `textPrimary`.
+- **"Abrir Ajustes" (Notificações) e "Cancelar" (folha de apagar):** botão `ghost`, sem fundo.
+- **Tela de sucesso do apagar:** cabeçalho "Ajustes" e subtítulo "Preferências e dados.".
+- **Skeleton:** continua fora desta etapa (2026-12-21). Ajustes não carrega dados.
