@@ -81,7 +81,6 @@ As seções que saíram daqui mantêm o número antigo; "seção 12 do CLAUDE.md
 | 8 (etapa 13) | `docs/contexto/etapa-13-live-activity.md` | só na etapa 13: Live Activity na tela bloqueada |
 | 10 | `docs/contexto/roadmap.md` | ao pensar em algo fora da v1 |
 | 12 | `docs/contexto/privacidade.md` | toda funcionalidade nova que coleta dado, pede permissão, usa SDK ou mexe em acessibilidade; antes de publicar |
-| 13 (ECC) | `docs/contexto/ecc.md` | só ao mexer na instalação do ECC ou na pasta .claude |
 
 ---
 
@@ -148,11 +147,15 @@ Pontos de partida para quando cada etapa chegar. Confirme com o autor antes de a
 
 ## 13. Ferramentas de desenvolvimento
 
-- ECC: ver `docs/contexto/ecc.md`.
+### Agentes e regras (megabrain)
+
+- Agentes, skills e referências vêm do repositório privado `megabrain` (`claude-context/`). O ECC, instalado em 2026-10-26, foi removido em 2026-12-22 (decisão do autor). Não reinstale.
+- **A `/.claude/` da raiz é local e fica fora do git.** O `mobile/Pinny/.claude/settings.json` é do template do Expo e continua versionado.
+- **Prioridade:** `REGRAS.md` e este `CLAUDE.md` vencem as regras do megabrain. Exemplos: TDD e meta de cobertura são recomendações, não obrigações; conferir tela clara e escura não se aplica (a v1 só tem tema claro); nada de Sentry nem analytics obrigatórios (seção 12).
 
 ### Repositório git
 
 - **Monorepo único na raiz** (`Pinny/`), com remote `https://github.com/EnzoFelyx/Pinny.git` e branch `main`. Decidido em 2026-10-26.
-- `mobile/Pinny` não pode ter `.git` próprio: um repositório aninhado divide o versionamento e os instincts do ECC.
+- `mobile/Pinny` não pode ter `.git` próprio: um repositório aninhado divide o versionamento.
 - `.gitignore` geral na raiz; cada pacote mantém o seu (ex.: `mobile/Pinny/.gitignore`, do Expo).
 - **Etapa 6R (Refac / Perform), decisão de 2026-11-10:** a refatoração dos arquivos acima de ~200 linhas e as medições de desempenho em build de release ficam numa branch própria, separada da `feat/kanban-board`. Antes de refatorar cada arquivo, perguntar ao autor se vale a pena ou se fica como está por causa do desempenho (ver `todo.md`).
