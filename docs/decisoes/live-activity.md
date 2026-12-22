@@ -23,7 +23,7 @@
 ## 2026-12-22 — Textos e tempo (provisória, a confirmar)
 
 - Sem texto no Swift: "Faltam", "Atrasado", "2 de 3", o subtítulo e o nome do app vêm prontos do i18n pelo payload.
-- Tempo restante com `Text(date, style: .relative)` do SwiftUI, sem o app precisar atualizar a cada minuto.
+- Tempo restante contado pelo SwiftUI, sem o app precisar atualizar a cada minuto (formato revisto abaixo, em "Correções depois do teste").
 - Vencido: `staleDate` = prazo troca a pílula por "Atrasado" (pêssego, `peach`).
 
 ## 2026-12-22 — Extensão por config plugin (provisória, a confirmar)
@@ -36,6 +36,14 @@
 
 ## 2026-12-22 — Toque e encerramento (provisória, a confirmar)
 
-- Tocar abre `pinny://card/<id>` pelo expo-router, sem `openRoute`. A conferir no aparelho se, com o app fechado, há pilha para voltar.
+- Tocar abre `pinny://card/<id>` pelo expo-router, sem `openRoute`. Com o app fechado, não há pilha para voltar (ver "Correções depois do teste").
 - "Apagar todos os meus dados" encerra a Live Activity.
 - A extensão não cobre o Android, e não há widget de tela de início.
+
+## 2026-12-22 — Correções depois do teste no simulador (técnicas, provisórias, a confirmar)
+
+- **Largura do contador:** o texto de tempo do SwiftUI ocupa toda a largura que recebe, e `.fixedSize()` nele dá largura infinita: o cartão saía vazio, a extensão caía com checklist e a ilha aberta ficava só com o ícone. A largura vem de um texto comum invisível, o mais comprido que o contador ainda vai mostrar. Não usar `.fixedSize()` em texto de tempo.
+- **Formato:** "19 min" e "2 h e 15 min" (na ilha compacta, "19 min" e "2h 15min"), sem segundos, arredondado para cima, com `Text(.currentDate, format: .offset(to:))` no iOS 18+. No iOS 16.4 a 17, contador numérico com segundos ("2:15:30"), que não depende de idioma.
+- **Idioma:** a extensão declara só pt-BR no Info.plist (plugin `withLiveActivity`), como o app. O contador segue o idioma da extensão e ignora o do formato.
+- **Fundo:** `colors.surface` pintado no próprio conteúdo. O `activityBackgroundTint` com essa cor aparecia amarelo no iOS 27.
+- **Voltar na abertura fria:** `useGoBack` vai para a Início quando não há tela anterior; vale também ao apagar e arquivar o cartão. Não vai para o quadro porque ele também ficaria sem tela para voltar.
