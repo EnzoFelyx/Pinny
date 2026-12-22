@@ -38,6 +38,7 @@ function build(calls: string[] = []) {
       cancel: track('cancel', undefined),
     },
     calendar: calendar as unknown as CalendarSyncDependencies,
+    liveActivity: { endAll: track('endAll', undefined) },
     clearHistory: jest.fn(() => {
       calls.push('clearHistory');
     }),
@@ -158,6 +159,28 @@ describe('eraseAllData', () => {
     expect(mocks.clearHistory).toHaveBeenCalled();
   });
 
+  test('ends the Live Activity before emptying the database', async () => {
+    const calls: string[] = [];
+    const { dependencies, mocks } = build(calls);
+
+    await eraseAllData(dependencies);
+
+    expect(mocks.liveActivity.endAll).toHaveBeenCalledTimes(1);
+    expect(calls.indexOf('endAll')).toBeLessThan(calls.indexOf('data.deleteAll'));
+  });
+
+  test('reports a Live Activity failure and still empties the database and history', async () => {
+    const { dependencies, mocks } = build();
+    mocks.liveActivity.endAll.mockRejectedValue(new Error('falhou'));
+
+    const result = await eraseAllData(dependencies);
+
+    expect(result).toEqual({ failed: ['liveActivity'] });
+    expect(mocks.data.deleteAll).toHaveBeenCalled();
+    expect(mocks.clearHistory).toHaveBeenCalled();
+    expect(mocks.photos.deleteAll).toHaveBeenCalled();
+  });
+
   test('reports a photos failure and still empties the database and history', async () => {
     const { dependencies, mocks } = build();
     mocks.photos.deleteAll.mockRejectedValue(new Error('falhou'));
@@ -172,12 +195,13 @@ describe('eraseAllData', () => {
   test('reports every step that failed', async () => {
     const { dependencies, mocks, calendar } = build();
     mocks.notifications.listScheduled.mockRejectedValue(new Error('a'));
+    mocks.liveActivity.endAll.mockRejectedValue(new Error('d'));
     calendar.calendar.deleteCalendar.mockRejectedValue(new Error('b'));
     mocks.photos.deleteAll.mockRejectedValue(new Error('c'));
 
     const result = await eraseAllData(dependencies);
 
-    expect(result.failed).toEqual(['reminders', 'calendar', 'photos']);
+    expect(result.failed).toEqual(['reminders', 'liveActivity', 'calendar', 'photos']);
     expect(mocks.data.deleteAll).toHaveBeenCalled();
   });
 });

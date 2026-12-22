@@ -112,6 +112,7 @@ As seções que saíram daqui mantêm o número antigo; "seção 12 do CLAUDE.md
 - `docs/decisoes/desfazer.md`: ao mexer no histórico, desfazer/refazer ou snackbar.
 - `docs/decisoes/voz.md`: ao mexer em criar cartão, voz ou IA no aparelho.
 - `docs/decisoes/automacoes.md`: ao mexer nas automações.
+- `docs/decisoes/live-activity.md`: ao mexer na Live Activity (tela bloqueada e Dynamic Island), na extensão WidgetKit ou no config plugin dela.
 
 ### Sugestões de bibliotecas (ainda não decididas)
 
