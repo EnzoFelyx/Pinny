@@ -435,6 +435,8 @@
 
 **Objetivo:** cumprir as regras da seção 12 do `CLAUDE.md` dentro do app.
 
+**Design:** leia `docs/contexto/etapa-12-ajustes.md` antes de criar as telas (medidas, cores e textos do Figma). **Skeleton:** nenhuma tela desta etapa usa (2026-12-21).
+
 - [ ] 🔔 **Lembrete:** tela de primeira abertura pedindo o nome ou apelido da saudação (adiada da etapa 5). Hoje o nome está fixo ("Enzo") no `useHomeViewModel`. Guardar só no aparelho, incluir em "Apagar todos os meus dados" e citar na política de privacidade
 - [ ] Notificações (ativar e desativar)
 - [ ] Sincronização do calendário (o mesmo `CalendarSyncToggle` da Agenda)

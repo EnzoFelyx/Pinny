@@ -77,6 +77,7 @@ As seções que saíram daqui mantêm o número antigo; "seção 12 do CLAUDE.md
 | 4 e 7 | `docs/contexto/identidade-visual.md` | telas, cores, tipografia, ícones, cartões e componentes base |
 | 5 e 6 | `docs/contexto/funcionalidades.md` | o que cada funcionalidade e tela da v1 deve fazer |
 | 8 | `docs/contexto/figma.md` | qualquer etapa de tela: arquivo, nodes e seção do Figma de cada etapa |
+| 8 (etapa 12) | `docs/contexto/etapa-12-ajustes.md` | só na etapa 12: telas de Ajustes e Primeiro acesso, lidas do Figma |
 | 10 | `docs/contexto/roadmap.md` | ao pensar em algo fora da v1 |
 | 12 | `docs/contexto/privacidade.md` | toda funcionalidade nova que coleta dado, pede permissão, usa SDK ou mexe em acessibilidade; antes de publicar |
 | 13 (ECC) | `docs/contexto/ecc.md` | só ao mexer na instalação do ECC ou na pasta .claude |
