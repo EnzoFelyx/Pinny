@@ -2,6 +2,8 @@
 
 > Parte do `CLAUDE.md` do Pinny, separada para economizar tokens. Leia quando: toda funcionalidade nova que coleta dado, pede permissão, usa SDK ou mexe em acessibilidade; antes de publicar.
 
+> **O app não será publicado nas lojas** (decisão do autor, 2026-12-22). O que é só de loja (link público, rótulos de privacidade, classificação etária, descrição) fica como referência, sem tarefa aberta. As regras dentro do app continuam valendo.
+
 ## 12. Regras de privacidade, acessibilidade e conformidade
 
 Esta seção adapta ao app uma checklist de 20 pontos de conformidade. Como o projeto é um **app mobile publicado no Brasil**, a referência principal é a **LGPD** (Lei Geral de Proteção de Dados), além das regras da **App Store** e da **Google Play**.

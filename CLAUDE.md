@@ -16,7 +16,7 @@ Antes de escrever, alterar ou revisar qualquer código, siga as regras do arquiv
 
 App mobile de **organização pessoal no estilo quadro kanban** (parecido com o Trello), pensado como um **mural de post-its amigável**.
 
-É o **projeto de portfólio** do autor, um desenvolvedor mobile focado em **React Native + TypeScript**. Por isso, o app precisa mostrar domínio de React Native **do básico ao avançado**, usando as principais tendências do mercado mobile.
+É o **projeto de portfólio** do autor, um desenvolvedor mobile focado em **React Native + TypeScript**. Por isso, o app precisa mostrar domínio de React Native **do básico ao avançado**, usando as principais tendências do mercado mobile. **Não será publicado nas lojas** (decisão do autor, 2026-12-22).
 
 ### Diferencial principal
 
@@ -40,7 +40,7 @@ O nome do app é **Pinny** (decidido).
 
 - Já existe o **Pinny Notes**, um app open-source de sticky notes **só para Windows** (pequeno, cerca de 115 estrelas no GitHub). É da mesma categoria, então há algum risco de confusão.
 - Também existem uma extensão do Firefox chamada Pinny (sem relação com notas) e o app "Piny" (cliente do Pinterest para Windows).
-- Antes de publicar, **confira manualmente a disponibilidade na App Store e na Play Store**. Se houver conflito, variações possíveis: **Pinny Board**, **Pinny Notas**, **Pinni** ou **Pinnie**.
+- Se um dia for publicado, **confira manualmente a disponibilidade na App Store e na Play Store**. Se houver conflito, variações possíveis: **Pinny Board**, **Pinny Notas**, **Pinni** ou **Pinnie**.
 
 ### No código
 
