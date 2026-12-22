@@ -21,7 +21,7 @@ export const ptBR = {
     search: 'Buscar',
   },
   folders: {
-    greeting: (name: string) => `Bem vindo, ${name}!`,
+    greeting: (name: string | null) => (name ? `Bem vindo, ${name}!` : 'Bem vindo!'),
     createFolderA11y: 'Criar pasta',
     sectionTitle: 'Minhas pastas',
     folderCount: (count: number) => (count === 1 ? '1 pasta' : `${count} pastas`),
@@ -930,7 +930,155 @@ export const ptBR = {
     largeFolderCreated: (boards: number) => `Pasta com ${boards} quadros criada. Veja na Início.`,
     largeFolderError: 'Não deu para criar a pasta grande. Veja o terminal do Metro.',
     title: 'Ajustes',
+    subtitle: 'Preferências e dados.',
     componentGallery: 'Galeria de componentes (dev)',
+    // Linhas da tela Ajustes.
+    rows: {
+      notifications: 'Notificações',
+      about: 'Sobre o Pinny',
+      privacy: 'Privacidade',
+      terms: 'Termos',
+      licenses: 'Licenças',
+      export: 'Exportar dados',
+      erase: 'Apagar todos os meus dados',
+    },
+    shake: {
+      label: 'Desfazer ao chacoalhar',
+      hint: 'Chacoalhe o celular para desfazer ou refazer a última ação.',
+    },
+    notifications: {
+      title: 'Notificações',
+      subtitle: 'Escolha quais avisos quer receber.',
+      reminders: 'Lembretes de cartões',
+      remindersHint: 'Avisos no horário escolhido no cartão.',
+      helpTitle: 'Não está recebendo avisos?',
+      helpMessage: 'Confira se as notificações do Pinny estão permitidas nos Ajustes do iPhone.',
+      openSettings: 'Abrir Ajustes',
+      errorText: 'Não deu para salvar a escolha agora. Tente de novo, por favor.',
+    },
+    about: {
+      title: 'Sobre o Pinny',
+      panelTitle: 'Organize do seu jeito',
+      panelMessage:
+        'O Pinny é um kanban de post-its digitais para reunir ideias, tarefas e planos.',
+      developer: 'Desenvolvedor',
+      contact: 'Contato',
+      version: 'Versão',
+      licensesHint: 'Créditos e componentes de terceiros',
+    },
+    privacy: {
+      title: 'Privacidade',
+      subtitle: 'Informações sobre o uso de dados.',
+      heading: 'Política de privacidade',
+      sections: [
+        {
+          title: 'Seus dados ficam com você',
+          body: 'O Pinny não tem conta, login nem servidor. Suas pastas, quadros, cartões, etiquetas, fotos e o nome ou apelido da saudação ficam guardados só no seu aparelho. O Pinny não envia esses dados para nenhum servidor, não usa anúncios e não rastreia o que você faz.',
+        },
+        {
+          title: 'Nome ou apelido',
+          body: 'Na primeira vez que você abre o Pinny, ele pergunta como pode te chamar, só para dar oi na Início. Esse nome fica no aparelho e some junto com os outros dados em "Apagar todos os meus dados".',
+        },
+        {
+          title: 'Permissões, só quando precisar',
+          body: 'O Pinny só pede cada permissão na hora em que você usa a função, e continua funcionando se você negar. Câmera: para tirar uma foto de um cartão (as fotos da galeria são escolhidas por você, sem permissão). Microfone e reconhecimento de fala: para criar um cartão falando; a fala vira texto no próprio iPhone e o áudio não é gravado. Calendário: para criar o calendário "Pinny" com os prazos e, se você ligar, mostrar na Agenda eventos dos calendários que escolher; esses eventos não são guardados. Notificações: para os lembretes dos cartões, que são locais, sem servidor. Movimento: só para perceber quando você chacoalha para desfazer.',
+        },
+        {
+          title: 'Fotos',
+          body: 'As fotos anexadas ficam na pasta do app, sem a localização que a câmera grava, e não saem do aparelho.',
+        },
+        {
+          title: 'Voz e inteligência do iPhone',
+          body: 'Para montar o cartão que você falou, o Pinny usa a inteligência da Apple que roda no próprio iPhone. A frase e os nomes das colunas do quadro não vão para a internet e nada fica guardado.',
+        },
+        {
+          title: 'Calendário e iCloud',
+          body: 'O calendário "Pinny" é criado na mesma conta do seu calendário padrão. Se essa conta for o iCloud, a própria Apple pode sincronizá-lo entre os seus aparelhos, como faz com qualquer calendário seu.',
+        },
+        {
+          title: 'Seus direitos',
+          body: 'Você pode exportar uma cópia dos seus dados e apagar tudo quando quiser, aqui em Ajustes. Apagar aqui remove tudo o que o Pinny guarda no seu aparelho; arquivos que você exportou e cópias de segurança do iPhone não são tocados. A LGPD também garante que você pode pedir informações sobre os seus dados.',
+        },
+        {
+          title: 'Crianças',
+          body: 'O Pinny é para o público geral e não é um app infantil.',
+        },
+        {
+          title: 'Mudanças e contato',
+          body: 'Se esta política mudar, o texto novo aparece aqui no app. Dúvidas ou pedidos sobre os seus dados: ',
+          contact: true,
+        },
+      ],
+    },
+    terms: {
+      title: 'Termos',
+      subtitle: 'Condições de uso do Pinny.',
+      heading: 'Termos de uso',
+      sections: [
+        {
+          title: 'Combinado simples',
+          body: 'Ao usar o Pinny, você concorda com estes termos. O Pinny é um app de organização pessoal em quadros de post-its, para uso gratuito e individual.',
+        },
+        {
+          title: 'O que você cria é seu',
+          body: 'Os quadros, cartões e fotos que você cria são seus e ficam só no seu aparelho. Como não há conta nem nuvem do Pinny, se você perder o aparelho ou apagar o app sem exportar os dados, eles não podem ser recuperados. Use "Exportar dados" para guardar uma cópia.',
+        },
+        {
+          title: 'A voz pode errar',
+          body: 'Ao criar um cartão falando, a transcrição e a inteligência do iPhone podem interpretar a fala errado. Sempre confira o cartão antes de confirmar.',
+        },
+        {
+          title: 'Lembretes e calendário',
+          body: 'Os lembretes dependem das notificações do iPhone e podem falhar, por exemplo com o modo Foco ou sem permissão. Não use o Pinny como único aviso de algo importante, como remédios ou compromissos críticos.',
+        },
+        {
+          title: 'Responsabilidade',
+          body: 'O Pinny é oferecido como está, sem garantia de funcionamento sem falhas. O desenvolvedor não se responsabiliza por perdas causadas por falhas, por uso indevido ou pela perda dos dados do aparelho.',
+        },
+        {
+          title: 'Mudanças e contato',
+          body: 'Estes termos podem mudar; a versão atual fica sempre aqui no app. Dúvidas: ',
+          contact: true,
+        },
+      ],
+    },
+    licenses: {
+      title: 'Licenças',
+      subtitle: 'Créditos e licenças de terceiros.',
+      heading: 'Créditos e licenças',
+      intro:
+        'O Pinny foi feito com bibliotecas de código aberto. Obrigado a quem as criou e mantém.',
+    },
+    export: {
+      title: 'Exportar dados',
+      panelTitle: 'Uma cópia para você',
+      panelMessage:
+        'Exporte seus quadros, pastas e cartões num arquivo JSON. As fotos não vão no arquivo e continuam no aparelho.',
+      action: 'Exportar dados',
+      exporting: 'Preparando…',
+      errorText: 'Não deu para exportar agora. Tente de novo, por favor.',
+    },
+    erase: {
+      title: 'Apagar todos os meus dados?',
+      message:
+        'Você vai apagar suas pastas, quadros, cartões, fotos, seu nome, as preferências, os lembretes e o calendário "Pinny" do iPhone. Essa ação não pode ser desfeita.',
+      confirm: 'Apagar todos os meus dados',
+      cancel: 'Cancelar',
+      errorText: 'Não deu para apagar seus dados agora. Tente de novo, por favor.',
+      calendarWarning:
+        'Não deu para apagar o calendário "Pinny" do iPhone. Você pode apagá-lo no app Calendário.',
+      leftoverWarning:
+        'Seus dados foram apagados, mas alguns lembretes ou fotos podem ter sobrado no aparelho.',
+      doneTitle: 'Seus dados foram apagados',
+      doneMessage: 'Você pode começar de novo quando quiser.',
+      goHome: 'Voltar ao Início',
+    },
+    firstAccess: {
+      title: 'Como posso te chamar?',
+      message: 'O Pinny usa esse nome para te dar oi. Ele fica só no seu aparelho.',
+      field: 'Nome ou apelido',
+      submit: 'Continuar',
+    },
   },
 } as const;
 

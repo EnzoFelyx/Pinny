@@ -42,6 +42,14 @@ const scrollableSheetScreenOptions = {
   sheetAllowedDetents: SCROLLABLE_SHEET_DETENTS,
 };
 
+// Janela do primeiro acesso: fundo transparente (a própria tela escurece a Início) e sem arrastar
+// para fechar.
+const firstAccessScreenOptions = {
+  presentation: 'transparentModal',
+  animation: 'fade',
+  gestureEnabled: false,
+} as const;
+
 export default function RootLayout() {
   const databaseStatus = useDatabaseStatus();
   // A trava de navegação (openRoute) lê daqui a rota que está na frente.
@@ -105,6 +113,18 @@ export default function RootLayout() {
             <Stack.Screen name="permissions/calendar" options={sheetScreenOptions} />
             {/* Escolha dos calendários do iPhone que aparecem na Agenda. */}
             <Stack.Screen name="agenda/calendars" options={scrollableSheetScreenOptions} />
+            {/* Subtelas de Ajustes: topo próprio (PageHeader). Apagar dados é uma folha. */}
+            <Stack.Screen name="settings/notifications" />
+            <Stack.Screen name="settings/about" />
+            <Stack.Screen name="settings/privacy" />
+            <Stack.Screen name="settings/terms" />
+            <Stack.Screen name="settings/licenses" />
+            <Stack.Screen name="settings/export" />
+            <Stack.Screen name="settings/erase" options={sheetScreenOptions} />
+            {/* Sem voltar pelo gesto: a tela de sucesso só sai por "Voltar ao Início". */}
+            <Stack.Screen name="settings/erase-done" options={{ gestureEnabled: false }} />
+            {/* Primeiro acesso: janela sobre a Início, sem fechar por gesto. */}
+            <Stack.Screen name="first-access" options={firstAccessScreenOptions} />
           </Stack>
           {/* Chacoalhar para desfazer e o snackbar global valem para todas as telas. */}
           <ShakeToUndoListener />

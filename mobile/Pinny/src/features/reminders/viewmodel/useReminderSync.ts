@@ -1,13 +1,19 @@
 import { useEffect } from 'react';
 
 import { useDataSync } from '@/hooks/useDataSync';
+import { areRemindersEnabled } from '@/features/settings/model/settingsPreferences';
+import { preferencesRepository } from '@/features/settings/model/preferencesRepository';
 import { openRoute } from '@/navigation/openRoute';
 
 import { notificationService } from '../model/notificationService';
 import { reminderRepository } from '../model/reminderRepository';
 import { syncReminders } from '../model/reminderSync';
 
-const dependencies = { reminders: reminderRepository, notifications: notificationService };
+const dependencies = {
+  reminders: reminderRepository,
+  notifications: notificationService,
+  isEnabled: () => areRemindersEnabled(preferencesRepository),
+};
 const syncNow = () => syncReminders(dependencies, new Date());
 
 // Com o app aberto, o lembrete aparece como banner. Tocar num lembrete (com o app aberto, em

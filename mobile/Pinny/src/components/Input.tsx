@@ -13,6 +13,7 @@ type NativeInputProps = Pick<
   | 'returnKeyType'
   | 'onSubmitEditing'
   | 'multiline'
+  | 'maxLength'
 >;
 
 interface InputProps extends NativeInputProps {

@@ -128,9 +128,12 @@ describe('syncReminders', () => {
     return { folderId: folder.id, cardId: card.id };
   }
 
-  function sync(service: NotificationService) {
+  function sync(service: NotificationService, isEnabled = true) {
     const reminders = createReminderRepository(repositories.database);
-    return syncReminders({ reminders, notifications: service }, NOW);
+    return syncReminders(
+      { reminders, notifications: service, isEnabled: () => Promise.resolve(isEnabled) },
+      NOW,
+    );
   }
 
   test('schedules active cards with a reminder and skips the others', async () => {
@@ -156,6 +159,17 @@ describe('syncReminders', () => {
 
     await repositories.cards.update(cardId, { dueAt: null });
     await sync(service);
+
+    expect(scheduled.size).toBe(0);
+  });
+
+  test('cancels the scheduled reminder and schedules nothing when reminders are turned off', async () => {
+    const { cardId } = await seedCard('Com lembrete');
+    const { service, scheduled } = fakeNotifications();
+    await sync(service);
+    expect([...scheduled.keys()]).toEqual([cardId]);
+
+    await sync(service, false);
 
     expect(scheduled.size).toBe(0);
   });

@@ -1,6 +1,8 @@
 import { useCallback, useMemo } from 'react';
 
 import { PINNED_FOLDERS_LIMIT } from '@/constants/limits';
+import { useAskNameOnFocus } from '@/features/settings/viewmodel/useAskNameOnFocus';
+import { useUserName } from '@/features/settings/viewmodel/useUserName';
 import { ptBR } from '@/i18n/pt-BR';
 import { openRoute } from '@/navigation/openRoute';
 import { formatWeekdayAndDate } from '@/utils/date';
@@ -12,10 +14,11 @@ import { useFolderArchive } from './useFolderArchive';
 import { useTogglePin } from './useTogglePin';
 
 const text = ptBR.folders;
-// Provisório: o nome virá da primeira abertura do app, guardado só no aparelho.
-const USER_NAME = 'Enzo';
 
 export function useHomeViewModel() {
+  const { name } = useUserName();
+  useAskNameOnFocus();
+
   // "+" depois dos quadros da pasta, "Criar o primeiro quadro" e "Novo quadro" do "⋮": folha
   // "Novo quadro".
   const createBoard = useCallback((folderId: string) => {
@@ -48,7 +51,7 @@ export function useHomeViewModel() {
 
   return {
     dateText: formatWeekdayAndDate(new Date()),
-    greeting: text.greeting(USER_NAME),
+    greeting: text.greeting(name),
     folderCountText: text.folderCount(items.length),
     // Botão das pastas arquivadas (ícone + "N arquivadas"), no lugar da contagem de pastas: só
     // aparece com alguma arquivada.
