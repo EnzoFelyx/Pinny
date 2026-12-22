@@ -1,0 +1,33 @@
+# Cria a pasta "Viagens", o quadro "Praia" e um cartão, e volta à Início.
+appId: com.enzofelyx.pinny
+---
+- tapOn: 'Criar pasta'
+- assertVisible: 'Um lugar para seus quadros.*'
+- tapOn: 'Nome da pasta'
+- inputText: 'Viagens'
+- tapOn:
+    text: 'Criar pasta'
+    index: -1
+- tapOn: 'Criar um quadro na pasta Viagens'
+- assertVisible: 'Um novo quadro para organizar.*'
+- tapOn: 'Nome do quadro'
+- inputText: 'Praia'
+- tapOn: 'Criar quadro'
+- extendedWaitUntil:
+    visible: 'Adicionar cartão.*'
+    timeout: 10000
+- tapOn:
+    text: 'Adicionar cartão.*'
+    index: 0
+- assertVisible: 'Um novo cartão.*'
+- tapOn: 'Título do cartão'
+- inputText: 'Comprar passagem'
+- tapOn: 'Criar cartão'
+- extendedWaitUntil:
+    visible: '.*Comprar passagem.*'
+    timeout: 10000
+- takeScreenshot: board-with-card
+- tapOn: 'Voltar'
+- extendedWaitUntil:
+    visible: 'Abrir o quadro Praia'
+    timeout: 10000

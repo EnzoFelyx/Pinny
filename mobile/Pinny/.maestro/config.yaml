@@ -1,0 +1,5 @@
+# Testes de ponta a ponta do Pinny (Maestro). Como rodar: .maestro/README.md
+# Os subfluxos só são usados por runFlow; não rodam sozinhos.
+flows:
+  - '*.yaml'
+  - '!config.yaml'

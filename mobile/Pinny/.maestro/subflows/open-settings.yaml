@@ -1,0 +1,6 @@
+appId: com.enzofelyx.pinny
+---
+- tapOn: 'Ajustes'
+- extendedWaitUntil:
+    visible: 'Preferências e dados.'
+    timeout: 10000

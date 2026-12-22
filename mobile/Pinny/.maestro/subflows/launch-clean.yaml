@@ -1,0 +1,9 @@
+# Abre o app do zero: banco vazio e permissões ainda não pedidas (usuário novo).
+appId: com.enzofelyx.pinny
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: unset
+- runFlow: connect.yaml
+- assertVisible: 'Como posso te chamar\?'

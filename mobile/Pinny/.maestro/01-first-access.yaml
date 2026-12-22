@@ -1,0 +1,15 @@
+# Primeiro acesso: "Continuar" só com nome; a saudação usa o nome, que continua depois de reabrir.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- assertVisible:
+    text: 'Continuar'
+    enabled: false
+- takeScreenshot: 01-first-access-empty
+- runFlow: subflows/first-access.yaml
+- takeScreenshot: 01-home-greeting
+- runFlow: subflows/relaunch.yaml
+- assertVisible: 'Bem vindo, José Antônio!'
+- assertNotVisible: 'Como posso te chamar\?'
+- takeScreenshot: 01-home-after-reopen
+- runFlow: subflows/assert-no-logbox.yaml

@@ -1,0 +1,15 @@
+# Carrega o bundle do Metro no dev client, sem o menu nem o botão flutuante de desenvolvedor.
+appId: com.enzofelyx.pinny
+env:
+  DEV_URL: ${DEV_URL || "pinny://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1"}
+---
+- openLink: ${DEV_URL}
+# O iOS pode perguntar antes de abrir o link no app.
+- tapOn:
+    text: 'Open|Abrir'
+    optional: true
+- extendedWaitUntil:
+    visible: 'Como posso te chamar\?|Minhas pastas'
+    timeout: 60000
+- waitForAnimationToEnd
+- runFlow: assert-no-logbox.yaml

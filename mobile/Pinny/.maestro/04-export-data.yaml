@@ -1,0 +1,27 @@
+# Exportar dados: com um quadro e um cartão criados, abre a folha de compartilhar do iOS com o JSON;
+# fechar a folha libera o botão de novo.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/create-board-with-card.yaml
+- runFlow: subflows/open-settings.yaml
+- tapOn: 'Exportar dados'
+- assertVisible: 'Uma cópia para você.*'
+- takeScreenshot: 04-export
+- tapOn:
+    text: 'Exportar dados'
+    index: -1
+- extendedWaitUntil:
+    visible: '.*pinny.*json.*|Save to Files|Salvar em Arquivos'
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 04-share-sheet
+# Fora da folha, na metade de cima da tela.
+- tapOn:
+    point: '50%,52%'
+- extendedWaitUntil:
+    notVisible: 'Preparando\.\.\.'
+    timeout: 10000
+- assertVisible: 'Uma cópia para você.*'
+- runFlow: subflows/assert-no-logbox.yaml

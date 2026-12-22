@@ -1,0 +1,7 @@
+# Falha se o LogBox do React Native mostrar erro. Avisos (console.warn) aparecem só no Metro.
+appId: com.enzofelyx.pinny
+---
+- assertNotVisible: 'Render Error'
+- assertNotVisible: 'Uncaught Error'
+- assertNotVisible: 'Syntax Error'
+- assertNotVisible: 'Console Error'
