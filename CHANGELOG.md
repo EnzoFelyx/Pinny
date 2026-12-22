@@ -27,6 +27,13 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - O `CalendarSyncToggle` da Agenda passou a usar o `ToggleCard`. (`845a800`)
 - Textos de permissão do `app.json` revisados e em português; o do calendário menciona o iCloud (pede `npx expo prebuild`). (`845a800`)
 
+### Corrigido
+
+- Live Activity (etapa 13): o cartão da tela bloqueada saía vazio, e a extensão caía quando havia checklist; na Dynamic Island aberta, faltavam o título e o prazo. (`4d029e5`)
+- Live Activity: o fundo aparecia amarelo no iOS 27; agora é a cor `surface` do tema. (`4d029e5`)
+- Live Activity: o tempo que falta aparece em português e sem segundos ("Faltam 19 min"; antes do iOS 18, contador numérico), e a pílula tem a largura do texto. Pede `npx expo prebuild` e novo build. (`4d029e5`)
+- Cartão aberto pela Live Activity com o app fechado: "Voltar", apagar e arquivar levam à Início, em vez de deixar a pessoa presa na tela. (`4d029e5`)
+
 ---
 
 ## 2026-11-09 — Selecionar cartões (etapa 6.5)
