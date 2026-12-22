@@ -42,7 +42,7 @@ export function useHomeViewModel() {
     }),
     [createBoard, togglePin, archive, deleteFolder.request],
   );
-  const { items, loadErrorText, openBoard } = useFolderItems();
+  const { items, isLoading, loadErrorText, openBoard } = useFolderItems();
   const folders = useMemo(() => {
     const canPinMore =
       items.filter((item) => item.folder.pinnedAt !== null).length < PINNED_FOLDERS_LIMIT;
@@ -52,7 +52,8 @@ export function useHomeViewModel() {
   return {
     dateText: formatWeekdayAndDate(new Date()),
     greeting: text.greeting(name),
-    folderCountText: text.folderCount(items.length),
+    // Em branco até carregar, para não aparecer "0 pastas" por um instante.
+    folderCountText: isLoading ? '' : text.folderCount(items.length),
     // Botão das pastas arquivadas (ícone + "N arquivadas"), no lugar da contagem de pastas: só
     // aparece com alguma arquivada.
     archivedFolders:
@@ -64,8 +65,10 @@ export function useHomeViewModel() {
         : null,
     openArchivedFolders: useCallback(() => openRoute('/folders/archived'), []),
     folders,
+    isLoading,
     errorText: loadErrorText,
-    emptyText: items.length === 0 ? text.empty : null,
+    // Só depois de carregar, para o estado vazio não piscar.
+    emptyText: !isLoading && !loadErrorText && items.length === 0 ? text.empty : null,
     openBoard,
     // As folhas são rotas com apresentação nativa ("formSheet", ver app/_layout.tsx).
     createFolder: useCallback(() => openRoute('/folder/new'), []),

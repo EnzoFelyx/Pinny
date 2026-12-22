@@ -6,6 +6,7 @@ import { colors } from '@/theme';
 
 import { useSearchViewModel } from '../viewmodel/useSearchViewModel';
 import { FolderCard } from './components/FolderCard';
+import { FolderCardsSkeleton } from './components/FolderCardsSkeleton';
 
 const text = ptBR.search;
 
@@ -39,6 +40,8 @@ export function SearchScreen() {
             {vm.noResultsText}
           </Text>
         ) : null}
+
+        {vm.isLoading ? <FolderCardsSkeleton accessibilityLabel={text.loading} /> : null}
 
         {vm.folders.map((folder) => (
           <FolderCard key={folder.id} folder={folder} onOpenBoard={vm.openBoard} />

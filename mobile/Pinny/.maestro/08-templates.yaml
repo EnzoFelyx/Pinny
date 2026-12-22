@@ -1,0 +1,61 @@
+# Modelos: sem pasta o app avisa; com uma pasta, um modelo pronto vira quadro. "Meus modelos"
+# começa vazio para o usuário novo.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- tapOn: 'Modelos'
+- extendedWaitUntil:
+    visible: 'Modelos prontos'
+    timeout: 10000
+- takeScreenshot: 08-templates-ready
+
+- tapOn: 'Meus modelos'
+- extendedWaitUntil:
+    visible: 'Seus modelos ficam aqui.*'
+    timeout: 10000
+- takeScreenshot: 08-templates-saved-empty
+- tapOn: 'Prontos'
+
+# Prévia do modelo e o aviso de que falta uma pasta.
+- tapOn: 'Ver o modelo Estudos.*'
+- extendedWaitUntil:
+    visible: '.*Tudo pronto para estudar.*'
+    timeout: 10000
+- assertVisible: '.*Para estudar.*'
+- takeScreenshot: 08-template-preview
+- tapOn: 'Usar este modelo'
+- extendedWaitUntil:
+    visible: 'Crie uma pasta na Início para guardar o quadro.'
+    timeout: 10000
+- takeScreenshot: 08-template-no-folder
+- swipe:
+    start: 50%, 30%
+    end: 50%, 95%
+- tapOn: 'Voltar'
+
+# Com uma pasta, o modelo vira um quadro.
+- tapOn: 'Início'
+- tapOn: 'Criar pasta'
+- tapOn: 'Nome da pasta'
+- inputText: 'Faculdade'
+- tapOn:
+    text: 'Criar pasta'
+    index: -1
+- extendedWaitUntil:
+    visible: 'Pasta Faculdade.*'
+    timeout: 10000
+- tapOn: 'Modelos'
+- tapOn: 'Ver o modelo Estudos.*'
+- tapOn: 'Usar este modelo'
+- tapOn: 'Nome do quadro'
+- inputText: 'Provas de julho'
+- tapOn:
+    text: 'Criar quadro'
+    index: -1
+- extendedWaitUntil:
+    visible: 'Para estudar.*'
+    timeout: 10000
+- assertVisible: '.*Ler o capítulo 3.*'
+- takeScreenshot: 08-board-from-template
+- runFlow: subflows/assert-no-logbox.yaml

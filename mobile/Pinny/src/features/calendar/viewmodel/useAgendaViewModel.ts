@@ -43,8 +43,8 @@ const weekdayHeaders = text.weekdayInitials.map((initial, weekday) => ({
 }));
 
 // Aba Agenda (Figma "Agenda · Visão mensal/semanal"): Mês ou Semana, as setas para andar, os dias
-// com os mini post-its e, embaixo, os cartões do dia escolhido. Abre em hoje. Sem skeleton
-// (decisão do autor, 2026-12-04). O estado dos prazos acompanha o relógio.
+// com os mini post-its e, embaixo, os cartões do dia escolhido. Abre em hoje. A lista do dia tem
+// skeleton até a primeira carga. O estado dos prazos acompanha o relógio.
 export function useAgendaViewModel() {
   const now = useNow(DEADLINE_REFRESH_MS);
   const [position, setPosition] = useState(() => positionAt(new Date(), 'month'));
@@ -104,6 +104,7 @@ export function useAgendaViewModel() {
       [isMonth, position, groups, now, eventGroups],
     ),
     errorText,
+    isLoading: cards === null && errorText === null,
     isLoaded: cards !== null,
     // Mês sem nenhum prazo: o bloco "Nada marcado neste mês" no lugar da lista do dia.
     isMonthEmpty: isMonth && cards !== null && !hasCardsInMonth && !hasEventsInMonth,

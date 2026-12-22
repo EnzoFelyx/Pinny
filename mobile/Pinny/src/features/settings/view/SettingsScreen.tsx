@@ -1,4 +1,4 @@
-import { Bell, Download, FileText, Info, ShieldCheck, Trash2 } from 'lucide-react-native';
+import { Bell, Download, FileText, ShieldCheck, StickyNote, Trash2 } from 'lucide-react-native';
 import { View } from 'react-native';
 
 import { SettingsRow } from '@/components/SettingsRow';
@@ -32,7 +32,7 @@ export function SettingsScreen() {
           onValueChange={shake.change}
           errorText={shake.errorText}
         />
-        <SettingsRow icon={Info} tone="mint" title={labels.about} onPress={open.about} />
+        <SettingsRow icon={StickyNote} tone="mint" title={labels.about} onPress={open.about} />
         <SettingsRow
           icon={ShieldCheck}
           tone="babyBlue"

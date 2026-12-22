@@ -40,6 +40,9 @@ export function useEraseDataViewModel() {
     errorText,
     confirm,
     cancel: useCallback(() => router.back(), []),
+    // Topo da tela de sucesso: o mesmo da aba Ajustes (Figma).
+    doneScreenTitle: ptBR.settings.title,
+    doneScreenSubtitle: ptBR.settings.subtitle,
     doneTitle: text.doneTitle,
     doneMessage: text.doneMessage,
     goHomeLabel: text.goHome,

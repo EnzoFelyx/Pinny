@@ -16,7 +16,7 @@ interface SettingsRowProps {
   tone: LabelColor;
   title: string;
   description?: string;
-  // Ação perigosa (apagar): ícone e título na cor de alerta.
+  // Ação perigosa (apagar): só o ícone fica na cor de alerta; o título segue o texto normal (Figma).
   isDanger?: boolean;
   // Com value e onValueChange, a linha tem um interruptor; sem eles, abre outra tela (seta).
   value?: boolean;
@@ -47,9 +47,7 @@ export function SettingsRow({
         <Icon size={ICON_SIZE} color={isDanger ? colors.alert : labelInkColor[tone]} />
       </View>
       <View className="flex-1">
-        <Text className={`text-card-title ${isDanger ? 'text-alert' : 'text-text-primary'}`}>
-          {title}
-        </Text>
+        <Text className="text-card-title text-text-primary">{title}</Text>
         {description ? (
           <Text className="text-caption text-text-secondary">{description}</Text>
         ) : null}

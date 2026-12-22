@@ -23,7 +23,7 @@ appId: com.enzofelyx.pinny
     direction: UP
 - tapOn: 'Início'
 - assertVisible: 'Abrir o quadro Praia'
-- assertVisible: 'Bem vindo, José Antônio!'
+- assertVisible: 'Bem-vindo, José Antônio!'
 - takeScreenshot: 05-home-after-cancel
 
 - runFlow: subflows/open-settings.yaml

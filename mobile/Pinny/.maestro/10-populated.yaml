@@ -1,0 +1,53 @@
+# Base populada: usa as ferramentas de desenvolvimento de Ajustes (só existem no dev client) para
+# criar uma pasta grande e um quadro superlotado, e confere que as telas continuam respondendo.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- runFlow: subflows/open-settings.yaml
+- scrollUntilVisible:
+    element: 'Criar pasta grande.*'
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    text: 'Criar pasta grande.*'
+    index: 0
+- extendedWaitUntil:
+    visible: 'Pasta com .* quadros criada.*'
+    timeout: 120000
+- scrollUntilVisible:
+    element: 'Criar quadro superlotado \(10 × 40\)'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Criar quadro superlotado \(10 × 40\)'
+- extendedWaitUntil:
+    visible: 'Quadro superlotado criado.*'
+    timeout: 180000
+- takeScreenshot: 10-seeded
+
+# Início: a lista rola com muitas pastas.
+- scrollUntilVisible:
+    element: 'Início'
+    direction: UP
+- tapOn: 'Início'
+- assertVisible: 'Minhas pastas'
+- scroll
+- scroll
+- takeScreenshot: 10-home-populated
+
+# Agenda e Modelos seguem leves com a base cheia.
+- tapOn: 'Agenda'
+- assertVisible: 'Prazos dos seus cartões.'
+- tapOn: 'Modelos'
+- assertVisible: 'Modelos prontos'
+
+# Busca por último: com ela aberta, a barra de abas vira o campo de busca. Acha o quadro
+# superlotado pela pasta.
+- tapOn: 'Buscar'
+- tapOn: 'Pastas e quadros'
+- inputText: 'performance'
+- extendedWaitUntil:
+    visible: 'Pasta Testes de performance.*'
+    timeout: 15000
+- takeScreenshot: 10-search-populated
+- runFlow: subflows/assert-no-logbox.yaml

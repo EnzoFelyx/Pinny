@@ -21,9 +21,10 @@ export const ptBR = {
     search: 'Buscar',
   },
   folders: {
-    greeting: (name: string | null) => (name ? `Bem vindo, ${name}!` : 'Bem vindo!'),
+    greeting: (name: string | null) => (name ? `Bem-vindo, ${name}!` : 'Bem-vindo!'),
     createFolderA11y: 'Criar pasta',
     sectionTitle: 'Minhas pastas',
+    loading: 'Carregando suas pastas',
     folderCount: (count: number) => (count === 1 ? '1 pasta' : `${count} pastas`),
     boardCount: (count: number) => (count === 1 ? '1 quadro' : `${count} quadros`),
     folderSummary: (title: string, count: number, isPinned: boolean) =>
@@ -147,6 +148,7 @@ export const ptBR = {
     title: 'Buscar',
     placeholder: 'Pastas e quadros',
     hint: 'Digite o nome de uma pasta ou de um quadro para encontrá-lo.',
+    loading: 'Procurando',
   },
   templates: {
     title: 'Modelos',
@@ -155,6 +157,7 @@ export const ptBR = {
     tabsA11y: 'Tipo de modelo',
     readySection: 'Modelos prontos',
     savedSection: 'Seus modelos',
+    loading: 'Carregando seus modelos',
     savedEmptyTitle: 'Seus modelos ficam aqui',
     savedEmptyMessage: 'Abra um quadro, toque no "…" e escolha "Salvar como modelo".',
     // Resumo de um modelo salvo ("3 colunas · 12 cartões · 2 etiquetas").
@@ -358,7 +361,7 @@ export const ptBR = {
     permission: {
       title: 'Seu calendário no Pinny',
       message:
-        'O Pinny cria um calendário "Pinny" com os prazos dos cartões e mostra na Agenda os eventos dos calendários que você escolher. Nada sai do seu celular.',
+        'O Pinny cria um calendário "Pinny" com os prazos dos cartões e mostra na Agenda os eventos dos calendários que você escolher. O Pinny não envia nada para fora; o iCloud pode sincronizar o calendário "Pinny" como faz com os seus outros.',
       continue: 'Continuar',
       notNow: 'Agora não',
     },
@@ -902,6 +905,7 @@ export const ptBR = {
     cardA11y: (parts: readonly string[]) => parts.filter(Boolean).join(', '),
     cardTime: (time: string) => `às ${time}`,
     openCardHint: 'Abre o cartão',
+    loading: 'Carregando a agenda',
     emptyDayTitle: 'Um dia livre por aqui',
     emptyDayMessage: 'Nenhum cartão com prazo para este dia.',
     emptyMonthTitle: 'Nada marcado neste mês',

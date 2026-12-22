@@ -1,0 +1,47 @@
+# Agenda: vazia para o usuário novo e, depois de um cartão ganhar prazo, com o mês marcado.
+appId: com.enzofelyx.pinny
+---
+- runFlow: subflows/launch-clean.yaml
+- runFlow: subflows/first-access.yaml
+- tapOn: 'Agenda'
+# O aviso fica abaixo do calendário, atrás da barra de abas: rola até ele.
+- scrollUntilVisible:
+    element: 'Nada marcado neste mês.*'
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 07-agenda-empty
+
+- tapOn: 'Início'
+- runFlow: subflows/create-board-with-card.yaml
+- tapOn: 'Abrir o quadro Praia'
+- tapOn: '.*Comprar passagem.*'
+- extendedWaitUntil:
+    visible: 'Seu cartão'
+    timeout: 10000
+- runFlow: subflows/add-due-date.yaml
+- swipe:
+    start: 50%, 12%
+    end: 50%, 90%
+- waitForAnimationToEnd
+# Se a folha do cartão ainda estiver aberta, este "Voltar" a fecha; o seguinte volta à Início.
+- runFlow:
+    when:
+      visible: 'Seu cartão'
+    commands:
+      - tapOn: 'Voltar'
+- tapOn: 'Voltar'
+- extendedWaitUntil:
+    visible: 'Abrir o quadro Praia'
+    timeout: 10000
+- tapOn: 'Agenda'
+- assertNotVisible: 'Nada marcado neste mês'
+- takeScreenshot: 07-agenda-with-card
+
+# Semana e mês.
+- scrollUntilVisible:
+    element: 'Semana'
+    direction: UP
+- tapOn: 'Semana'
+- waitForAnimationToEnd
+- takeScreenshot: 07-agenda-week
+- runFlow: subflows/assert-no-logbox.yaml
