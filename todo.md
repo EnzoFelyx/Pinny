@@ -27,7 +27,7 @@
 | 12 | Configurações e privacidade | ✅ |
 | 13 | Live Activity (só iOS) | ✅ |
 | 14 | Polimento e testes | ⬜ |
-| 15 | Publicação (com o autor) | ⬜ |
+| 15 | Ícone e apresentação (com o autor) | ⬜ |
 
 ---
 
@@ -43,7 +43,7 @@
 
 **Objetivo:** fechar o que ainda está em aberto antes de escrever código.
 
-- [x] Escolher o nome do app → **Pinny** (conferir disponibilidade nas lojas antes de publicar, na etapa 14)
+- [x] Escolher o nome do app → **Pinny** (conferir a disponibilidade nas lojas só se um dia for publicado)
 - [x] Finalizar as telas no Figma → telas prontas
 - [x] Extrair do Figma os valores exatos das cores e registrar no `CLAUDE.md`
 - [x] Escolher a fonte → **Nunito**
@@ -478,7 +478,7 @@
 
 ## Etapa 14 — Polimento e testes
 
-**Objetivo:** tudo que o Claude consegue terminar antes da publicação.
+**Objetivo:** deixar a v1 pronta para o portfólio. O app não será publicado nas lojas (decisão do autor, 2026-12-22).
 
 - [ ] Skeleton loading de Início, Modelos, Agenda e Busca, no padrão do quadro. Ajustes fica sem (decisão do autor, 2026-12-21)
 - [ ] Testes do ViewModel do quadro
@@ -487,30 +487,21 @@
 - [ ] Teste de ponta a ponta no simulador do iOS (Maestro, `mobile/Pinny/.maestro/`; Ajustes e primeiro acesso já têm fluxo): quadro, cartão, agenda, modelos e busca, com usuário novo e com base populada. Incluir "Apagar todos os meus dados" com fotos, lembretes e o calendário "Pinny" criados
 - [ ] Revisão do tom amigável em todos os textos
 - [ ] Revisão de acessibilidade no código: rótulos, papéis, fonte grande e "Reduzir movimento"
-- [ ] Privacy Manifest
-- [ ] Rascunho das respostas de privacidade da App Store e da descrição da loja, sem promessas exageradas
-- [ ] README final com arquitetura MVVM e decisões técnicas
+- [ ] README final com prints do simulador, arquitetura MVVM e decisões técnicas, sem promessas exageradas
 
-**Pronto quando:** lint, tipos e testes passarem, e os rascunhos estiverem prontos para o autor revisar.
+**Pronto quando:** lint, tipos e testes passarem, e o README estiver pronto para o autor revisar.
 
 ---
 
-## Etapa 15 — Publicação (com o autor)
+## Etapa 15 — Ícone e apresentação (com o autor)
 
-> Não rodar com o `megabrain run`: depende do iPhone, do Figma e das contas do autor.
+> Antes de rodar com o `megabrain run`, o autor exporta o ícone e a splash do Figma: o run não abre o Figma.
 
-- [ ] Ícone do app e splash screen
-- [ ] Desempenho em build de release no iPhone
-- [ ] Teste completo com VoiceOver, fonte grande e "Reduzir movimento" no iPhone
-- [ ] Revisar a política de privacidade e os termos, e publicar os dois num link público
-- [ ] E-mail de contato definitivo
-- [ ] Prints da loja e GIFs do README
-- [ ] Rótulos de privacidade e classificação etária na App Store
-- [ ] Checklist "antes de publicar" da seção 12 do `CLAUDE.md`
-- [ ] Publicar na App Store
-- [ ] Android: TalkBack, Segurança dos dados e Google Play, quando o autor pedir
+- [ ] Ícone do app e splash screen (hoje ainda são os do modelo do Expo)
+- [ ] GIFs do README: arraste no quadro e Live Activity
+- [ ] Opcional, no iPhone do autor: desempenho em build de release, VoiceOver, fonte grande e Live Activity
 
-**Pronto quando:** o app estiver publicado e o README pronto para o portfólio.
+**Pronto quando:** o app tiver ícone e splash próprios, e o README estiver pronto para o portfólio.
 
 ---
 
