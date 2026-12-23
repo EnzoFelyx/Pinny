@@ -147,11 +147,11 @@ Pontos de partida para quando cada etapa chegar. Confirme com o autor antes de a
 
 ## 13. Ferramentas de desenvolvimento
 
-### Agentes e regras (megabrain)
+### Agentes e regras (SuperOrion)
 
-- Agentes, skills e referências vêm do repositório privado `megabrain` (`claude-context/`). O ECC, instalado em 2026-10-26, foi removido em 2026-12-22 (decisão do autor). Não reinstale.
+- Agentes, skills e referências vêm do repositório privado `superorion` (`claude-context/`). O ECC, instalado em 2026-10-26, foi removido em 2026-12-22 (decisão do autor). Não reinstale.
 - **A `/.claude/` da raiz é local e fica fora do git.** O `mobile/Pinny/.claude/settings.json` é do template do Expo e continua versionado.
-- **Prioridade:** `REGRAS.md` e este `CLAUDE.md` vencem as regras do megabrain. Exemplos: TDD e meta de cobertura são recomendações, não obrigações; conferir tela clara e escura não se aplica (a v1 só tem tema claro); nada de Sentry nem analytics obrigatórios (seção 12).
+- **Prioridade:** `REGRAS.md` e este `CLAUDE.md` vencem as regras do SuperOrion. Exemplos: TDD e meta de cobertura são recomendações, não obrigações; conferir tela clara e escura não se aplica (a v1 só tem tema claro); nada de Sentry nem analytics obrigatórios (seção 12).
 
 ### Repositório git
 

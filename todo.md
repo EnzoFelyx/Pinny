@@ -500,7 +500,7 @@
 
 ## Etapa 15 — Ícone e apresentação (com o autor)
 
-> Antes de rodar com o `megabrain run`, o autor exporta o ícone e a splash do Figma: o run não abre o Figma.
+> Antes de rodar com o `orion run`, o autor exporta o ícone e a splash do Figma: o run não abre o Figma.
 
 - [x] Ícone do app (claro, escuro e tingido) e splash screen, com os desenhos do autor (feito em 2026-12-23)
 - [x] GIFs do README: arraste no quadro e Live Activity (feito em 2026-12-23: `docs/screenshots/arraste.gif` e `live-activity.gif`)

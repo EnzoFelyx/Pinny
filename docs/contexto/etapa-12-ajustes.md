@@ -1,6 +1,6 @@
 # Etapa 12: telas de Ajustes e Primeiro acesso
 
-> Medidas, cores e textos lidos do Figma em 2026-12-21 (arquivo `wfGj6T0xiY95z4AQ8dP3zT`, seção "Pinny · 07 · Ajustes", node `207:85`), porque o `megabrain run` não acessa o Figma. Leia quando: etapa 12.
+> Medidas, cores e textos lidos do Figma em 2026-12-21 (arquivo `wfGj6T0xiY95z4AQ8dP3zT`, seção "Pinny · 07 · Ajustes", node `207:85`), porque o `orion run` não acessa o Figma. Leia quando: etapa 12.
 
 **Skeleton:** nenhuma tela desta etapa usa skeleton loading (2026-12-21).
 
