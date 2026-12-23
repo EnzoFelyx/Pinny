@@ -11,6 +11,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- **Ícone e splash próprios (etapa 15, só iOS):** ícone do app nas versões clara, escura e tingida, e splash com os post-its sobre o creme do tema (`#FBF8F1`), no lugar dos do modelo do Expo. (`a5ec946`)
 - **Live Activity na tela bloqueada (etapa 13, só iOS):** o cartão com prazo próximo (até 24 h) aparece na tela bloqueada, no estilo pastel do app, com o tempo que falta, o checklist e a barra de progresso; tocar nele abre o cartão (a conferir no iPhone). A Dynamic Island mostra o mínimo exigido pelo iOS: ícone do Pinny e o tempo que falta. (`617088d`)
 - Módulo local `live-activity` (ActivityKit) e extensão `PinnyLiveActivity` (WidgetKit), criada por config plugin (`plugins/withLiveActivity.js`), sem biblioteca nova. (`617088d`)
 - "Apagar todos os meus dados" encerra a Live Activity que estiver na tela bloqueada. (`617088d`)
@@ -46,6 +47,9 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ### Documentação
 
 - README do `mobile/Pinny` final, em pt-BR: arquitetura MVVM, decisões técnicas e limites. Pendente: os prints do simulador ainda não estão no repositório; o autor copia alguns e os embute. (`6329ef9`)
+- README na raiz do repositório, em português e em inglês (`README.en.md`): telas, stack, arquitetura MVVM, decisões técnicas, limites e próximos passos. O README do `mobile/Pinny` ficou só com os comandos e os links. Resolve a pendência dos prints da etapa 14.
+- Prints (Início, quadro, cartão, agenda, modelos e Live Activity) e GIFs (arraste entre colunas e Live Activity abrindo o cartão) em `docs/screenshots/`, feitos no simulador com a build de release e dados fictícios.
+- Licença MIT em nome do autor na raiz, no lugar da licença do modelo do Expo em `mobile/Pinny`.
 
 ---
 
