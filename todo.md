@@ -26,8 +26,8 @@
 | 11 | Automações e desfazer | ✅ |
 | 12 | Configurações e privacidade | ✅ |
 | 13 | Live Activity (só iOS) | ✅ |
-| 14 | Polimento e testes | ✅ (pendente: prints do README) |
-| 15 | Ícone e apresentação (com o autor) | ⬜ |
+| 14 | Polimento e testes | ✅ |
+| 15 | Ícone e apresentação (com o autor) | ✅ |
 
 ---
 
@@ -490,9 +490,9 @@
 - [x] Teste de ponta a ponta no simulador do iOS (Maestro, `mobile/Pinny/.maestro/`; Ajustes e primeiro acesso já têm fluxo): quadro, cartão, agenda, modelos e busca, com usuário novo e com base populada. Incluir "Apagar todos os meus dados" com fotos, lembretes e o calendário "Pinny" criados (feito em 2026-12-22, **com ressalvas**: os fluxos `06` a `10` passaram; o `11` passou, mas a foto e o interruptor do calendário são tocados por posição, não por rótulo. Os prints ficam em `~/.maestro/tests/`).
 - [x] Revisão do tom amigável em todos os textos (2026-12-22: "Bem vindo" virou "Bem-vindo" na saudação da Início. Sugestão aberta ao autor, não aplicada: saudação neutra em gênero, ex.: "Boas-vindas").
 - [x] Revisão de acessibilidade no código: rótulos, papéis, fonte grande e "Reduzir movimento" (feita em 2026-12-22 só na leitura do código: os `Pressable` têm papel, nenhum texto desliga a escala de fonte e as animações respeitam "Reduzir movimento", exceto as duas pendências abaixo). **Pendências aceitas** (decisão do autor, 2026-12-22): o anel do "puxar para excluir" da coluna e o fade skeleton→lista (`FadeIn`/`FadeOut`) não passam pelo hook de movimento reduzido. A fonte grande não foi conferida no aparelho.
-- [x] README final com prints do simulador, arquitetura MVVM e decisões técnicas, sem promessas exageradas. **Ressalva:** os prints do simulador ainda **não estão no repositório**. O Maestro os grava em `~/.maestro/tests/`, e o run não conseguiu copiá-los. O README explica de onde vêm; o autor deve copiar alguns para o repositório e embuti-los.
+- [x] README final com prints do simulador, arquitetura MVVM e decisões técnicas, sem promessas exageradas. Prints em `docs/screenshots/`, embutidos no `README.md` e no `README.en.md` da raiz (feito em 2026-12-23).
 
-> **Etapa concluída em 2026-12-22, com pendências aceitas:** (1) prints do simulador fora do repositório: o autor copia alguns de `~/.maestro/tests/` e embute no README; (2) o anel do "puxar para excluir" e o fade do skeleton não respeitam "Reduzir movimento" (ver `docs/decisoes/quadro.md` e `docs/decisoes/componentes.md`); (3) a saudação sem gênero ("Boas-vindas") segue em aberto; (4) `useBoardViewModel.test.ts` tem ~225 linhas, aceito.
+> **Etapa concluída em 2026-12-22, com pendências aceitas:** (1) prints do simulador fora do repositório (resolvido em 2026-12-23: `docs/screenshots/`); (2) o anel do "puxar para excluir" e o fade do skeleton não respeitam "Reduzir movimento" (ver `docs/decisoes/quadro.md` e `docs/decisoes/componentes.md`); (3) a saudação sem gênero ("Boas-vindas") segue em aberto; (4) `useBoardViewModel.test.ts` tem ~225 linhas, aceito.
 
 **Pronto quando:** lint, tipos e testes passarem, e o README estiver pronto para o autor revisar.
 
@@ -502,8 +502,8 @@
 
 > Antes de rodar com o `megabrain run`, o autor exporta o ícone e a splash do Figma: o run não abre o Figma.
 
-- [ ] Ícone do app e splash screen (hoje ainda são os do modelo do Expo)
-- [ ] GIFs do README: arraste no quadro e Live Activity
+- [x] Ícone do app (claro, escuro e tingido) e splash screen, com os desenhos do autor (feito em 2026-12-23)
+- [x] GIFs do README: arraste no quadro e Live Activity (feito em 2026-12-23: `docs/screenshots/arraste.gif` e `live-activity.gif`)
 - [ ] Opcional, no iPhone do autor: desempenho em build de release, VoiceOver, fonte grande e Live Activity
 
 **Pronto quando:** o app tiver ícone e splash próprios, e o README estiver pronto para o portfólio.
