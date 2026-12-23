@@ -1,6 +1,6 @@
 # Etapa 13: Live Activity
 
-> Descrita a partir de uma captura do Figma enviada pelo autor em 2026-12-21 (frame "Atividade ao vivo · Tela bloqueada"), porque o `megabrain run` não acessa o Figma. Leia quando: etapa 13. Imagem: `docs/contexto/etapa-13/01-atividade-tela-bloqueada.png`.
+> Descrita a partir de uma captura do Figma enviada pelo autor em 2026-12-21 (frame "Atividade ao vivo · Tela bloqueada"), porque o `orion run` não acessa o Figma. Leia quando: etapa 13. Imagem: `docs/contexto/etapa-13/01-atividade-tela-bloqueada.png`.
 
 **Escopo (decisão do autor, 2026-12-21):** só a Live Activity, só no iPhone, em Swift próprio. Sem widget na tela de início.
 
