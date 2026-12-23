@@ -27,6 +27,7 @@ export function useSearchViewModel() {
     hintText: hasQuery ? null : text.hint,
     noResultsText:
       hasQuery && !isLoading && folders.length === 0 ? ptBR.folders.noResults(query) : null,
+    query,
     changeQuery: setQuery,
     openBoard,
   };

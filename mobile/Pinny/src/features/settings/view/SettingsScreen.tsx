@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { SettingsRow } from '@/components/SettingsRow';
 import { ToggleCard } from '@/components/ToggleCard';
+import { DEVICE_FEATURES } from '@/constants/deviceFeatures';
 import { CalendarSyncToggle } from '@/features/calendarSync/view/CalendarSyncToggle';
 
 import { useSettingsViewModel } from '../viewmodel/useSettingsViewModel';
@@ -18,20 +19,24 @@ export function SettingsScreen() {
   return (
     <SettingsPage title={vm.title} subtitle={vm.subtitle}>
       <View className="gap-2">
-        <SettingsRow
-          icon={Bell}
-          tone="lavender"
-          title={labels.notifications}
-          onPress={open.notifications}
-        />
-        <CalendarSyncToggle />
-        <ToggleCard
-          label={shake.label}
-          hint={shake.hint}
-          value={shake.value}
-          onValueChange={shake.change}
-          errorText={shake.errorText}
-        />
+        {DEVICE_FEATURES.notifications ? (
+          <SettingsRow
+            icon={Bell}
+            tone="lavender"
+            title={labels.notifications}
+            onPress={open.notifications}
+          />
+        ) : null}
+        {DEVICE_FEATURES.calendar ? <CalendarSyncToggle /> : null}
+        {DEVICE_FEATURES.shake ? (
+          <ToggleCard
+            label={shake.label}
+            hint={shake.hint}
+            value={shake.value}
+            onValueChange={shake.change}
+            errorText={shake.errorText}
+          />
+        ) : null}
         <SettingsRow icon={StickyNote} tone="mint" title={labels.about} onPress={open.about} />
         <SettingsRow
           icon={ShieldCheck}

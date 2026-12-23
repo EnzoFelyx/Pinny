@@ -1,3 +1,4 @@
+import { DEVICE_FEATURES } from '@/constants/deviceFeatures';
 import { ptBR } from '@/i18n/pt-BR';
 import { formatClockTime, formatDayWithDate } from '@/utils/date';
 
@@ -25,9 +26,9 @@ export function formatDueDate(due: Date, now: Date): string {
 }
 
 // Linha do lembrete embaixo do prazo: "Lembrete às 9:45", "Lembrete na hora" ou "Lembrete 1 dia
-// antes, às 10:00". null = sem lembrete.
+// antes, às 10:00". null = sem lembrete (na web nunca há).
 export function reminderLine(due: Date, reminderMinutes: number | null): string | null {
-  if (reminderMinutes === null) return null;
+  if (reminderMinutes === null || !DEVICE_FEATURES.notifications) return null;
   if (reminderMinutes === 0) return reminderText.onTime;
   if (reminderMinutes === DAY_BEFORE_MINUTES) return reminderText.dayBefore(formatClockTime(due));
   return reminderText.atTime(

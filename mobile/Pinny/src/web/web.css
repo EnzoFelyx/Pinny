@@ -1,0 +1,25 @@
+/* Só na web. O campo de texto mostra o foco na própria borda, como no iPhone. */
+input,
+textarea {
+  outline: none;
+}
+
+/* Texto de várias linhas: a altura acompanha o que foi escrito. */
+textarea {
+  field-sizing: content;
+}
+
+/* Segurar para arrastar não seleciona o texto nem abre o menu do navegador. */
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}

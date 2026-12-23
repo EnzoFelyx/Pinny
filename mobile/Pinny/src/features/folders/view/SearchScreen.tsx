@@ -1,12 +1,11 @@
-import { Stack } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 
 import { ptBR } from '@/i18n/pt-BR';
-import { colors } from '@/theme';
 
 import { useSearchViewModel } from '../viewmodel/useSearchViewModel';
 import { FolderCard } from './components/FolderCard';
 import { FolderCardsSkeleton } from './components/FolderCardsSkeleton';
+import { SearchBar } from './components/SearchBar';
 
 const text = ptBR.search;
 
@@ -16,11 +15,7 @@ export function SearchScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <Stack.SearchBar
-        placeholder={text.placeholder}
-        onChangeText={(event) => vm.changeQuery(event.nativeEvent.text)}
-        tintColor={colors.primary}
-      />
+      <SearchBar value={vm.query} onChange={vm.changeQuery} />
       {/* "automatic" deixa o iOS somar o cabeçalho, a área segura e a tab bar de vidro. */}
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"

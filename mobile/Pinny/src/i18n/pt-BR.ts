@@ -5,6 +5,7 @@ export const ptBR = {
   common: {
     undo: 'Desfazer',
     back: 'Voltar',
+    close: 'Fechar',
     renameLaterHint: 'Depois você pode mudar o nome.',
     databaseError:
       'Não conseguimos abrir seus quadros agora. Feche o Pinny e abra de novo, por favor.',
