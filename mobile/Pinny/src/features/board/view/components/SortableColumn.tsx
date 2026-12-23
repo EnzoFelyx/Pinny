@@ -16,6 +16,7 @@ import { SortableCard } from './SortableCard';
 import type { CardActions, ColumnActions, DragHaptics } from './boardActions';
 import type { BoardDrag } from './useBoardDrag';
 import type { ColumnDrag } from './useColumnDrag';
+import { useListHeight } from './useListHeight';
 import { usePullToDelete } from './usePullToDelete';
 import type { SelectionValues } from './useSelectionValues';
 import { useColumnLift } from './useColumnLift';
@@ -95,9 +96,13 @@ export const SortableColumnView = memo(function SortableColumnView({
 
   // Na coluna vazia, a vaga fica por cima da área do estado vazio: a lista não ocupa espaço.
   // Lê só a altura (o objeto da coluna inteiro mudaria a cada quadro do arraste).
-  const { contentHeight } = sortable;
+  const listHeight = useListHeight({
+    contentHeight: sortable.contentHeight,
+    activeId: drag.activeId,
+    reorderDuration,
+  });
   const listStyle = useAnimatedStyle(() => ({
-    height: isEmpty ? 0 : contentHeight.get(),
+    height: isEmpty ? 0 : listHeight.get(),
   }));
 
   const measureViewport = (event: LayoutChangeEvent) => {
