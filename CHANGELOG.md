@@ -33,6 +33,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Corrigido
 
+- Quadro: ao arrastar um cartão para fora da coluna, o "Adicionar cartão" não passa mais por cima do último cartão; a coluna encolhe junto com os cartões que sobem. GIF do README regravado com a correção.
 - Live Activity (etapa 13): o cartão da tela bloqueada saía vazio, e a extensão caía quando havia checklist; na Dynamic Island aberta, faltavam o título e o prazo. (`4d029e5`)
 - Live Activity: o fundo aparecia amarelo no iOS 27; agora é a cor `surface` do tema. (`4d029e5`)
 - Live Activity: o tempo que falta aparece em português e sem segundos ("Faltam 19 min"; antes do iOS 18, contador numérico), e a pílula tem a largura do texto. Pede `npx expo prebuild` e novo build. (`4d029e5`)
