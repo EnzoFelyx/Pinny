@@ -11,6 +11,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Adicionado
 
+- **Versão web do app, para a demonstração no portfólio:** `npm run build:demo` exporta as mesmas telas para o navegador, com quadro de exemplo, SQLite em WebAssembly e os dados guardados no navegador. Voz, calendário, lembretes e Live Activity ficam de fora. O app do iPhone não muda. (`55cfd16`)
 - **Ícone e splash próprios (etapa 15, só iOS):** ícone do app nas versões clara, escura e tingida, e splash com os post-its sobre o creme do tema (`#FBF8F1`), no lugar dos do modelo do Expo. (`a5ec946`)
 - **Live Activity na tela bloqueada (etapa 13, só iOS):** o cartão com prazo próximo (até 24 h) aparece na tela bloqueada, no estilo pastel do app, com o tempo que falta, o checklist e a barra de progresso; tocar nele abre o cartão (a conferir no iPhone). A Dynamic Island mostra o mínimo exigido pelo iOS: ícone do Pinny e o tempo que falta. (`617088d`)
 - Módulo local `live-activity` (ActivityKit) e extensão `PinnyLiveActivity` (WidgetKit), criada por config plugin (`plugins/withLiveActivity.js`), sem biblioteca nova. (`617088d`)
