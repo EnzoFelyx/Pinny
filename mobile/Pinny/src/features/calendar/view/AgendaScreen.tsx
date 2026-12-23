@@ -4,6 +4,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { GlassTextButton } from '@/components/GlassTextButton';
 import { HighlightPanel } from '@/components/HighlightPanel';
 import { SegmentedControl } from '@/components/SegmentedControl';
+import { DEVICE_FEATURES } from '@/constants/deviceFeatures';
 import { CalendarSyncToggle } from '@/features/calendarSync/view/CalendarSyncToggle';
 import { PhoneEventsToggle } from '@/features/calendarSync/view/PhoneEventsToggle';
 import { ptBR } from '@/i18n/pt-BR';
@@ -122,8 +123,8 @@ export function AgendaScreen() {
           </View>
         )}
 
-        <CalendarSyncToggle />
-        <PhoneEventsToggle />
+        {DEVICE_FEATURES.calendar ? <CalendarSyncToggle /> : null}
+        {DEVICE_FEATURES.calendar ? <PhoneEventsToggle /> : null}
       </ScrollView>
     </View>
   );

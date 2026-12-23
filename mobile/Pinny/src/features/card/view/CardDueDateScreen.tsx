@@ -14,6 +14,7 @@ import { Text, useWindowDimensions, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { HairlineDivider } from '@/components/HairlineDivider';
 import { SheetLayout } from '@/components/SheetLayout';
+import { DEVICE_FEATURES } from '@/constants/deviceFeatures';
 import { useDestructiveConfirm } from '@/hooks/useDestructiveConfirm';
 import { ptBR } from '@/i18n/pt-BR';
 import { colors } from '@/theme';
@@ -90,26 +91,28 @@ export function CardDueDateScreen({ cardId }: CardDueDateScreenProps) {
               />
             </Host>
           </View>
-          <View className="flex-row items-center justify-between px-2 pb-2">
-            <Text accessibilityElementsHidden className="text-subtitle text-text-primary">
-              {text.reminderLabel}
-            </Text>
-            <Host matchContents>
-              <Picker
-                label={text.reminderLabel}
-                selection={vm.reminderValue}
-                onSelectionChange={vm.changeReminder}
-                modifiers={[pickerStyle('menu'), ...sharedModifiers]}
-              >
-                {vm.reminderOptions.map((option) => (
-                  <SwiftText key={option.value} modifiers={[tag(option.value)]}>
-                    {option.label}
-                  </SwiftText>
-                ))}
-              </Picker>
-            </Host>
-          </View>
-          {vm.isNotificationsOff ? (
+          {DEVICE_FEATURES.notifications ? (
+            <View className="flex-row items-center justify-between px-2 pb-2">
+              <Text accessibilityElementsHidden className="text-subtitle text-text-primary">
+                {text.reminderLabel}
+              </Text>
+              <Host matchContents>
+                <Picker
+                  label={text.reminderLabel}
+                  selection={vm.reminderValue}
+                  onSelectionChange={vm.changeReminder}
+                  modifiers={[pickerStyle('menu'), ...sharedModifiers]}
+                >
+                  {vm.reminderOptions.map((option) => (
+                    <SwiftText key={option.value} modifiers={[tag(option.value)]}>
+                      {option.label}
+                    </SwiftText>
+                  ))}
+                </Picker>
+              </Host>
+            </View>
+          ) : null}
+          {DEVICE_FEATURES.notifications && vm.isNotificationsOff ? (
             <View className="flex-row items-center justify-between gap-3 px-2 pb-2">
               <Text className="flex-1 text-caption text-text-secondary">
                 {text.notificationsOff}

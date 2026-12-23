@@ -8,9 +8,19 @@ module.exports = defineConfig([
   expoConfig,
   {
     // src/db/migrations: gerado pelo drizzle-kit (npm run db:generate).
-    ignores: ['dist/*', 'ios/*', 'android/*', '.expo/*', 'coverage/*', 'src/db/migrations/*'],
+    ignores: [
+      'dist/*',
+      'dist-demo/*',
+      'ios/*',
+      'android/*',
+      '.expo/*',
+      'coverage/*',
+      'src/db/migrations/*',
+    ],
   },
   {
+    // Nomes ligados no metro.config.js, só na web.
+    settings: { 'import/core-modules': ['pinny-wa-sqlite', 'pinny-wa-sqlite.wasm'] },
     plugins: { 'react-native': reactNative },
     rules: {
       // REGRAS.md: cores só em src/theme/colors.ts e nada de estilo inline.

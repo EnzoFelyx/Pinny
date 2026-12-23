@@ -12,6 +12,7 @@ import { Input } from '@/components/Input';
 import { NameSheet } from '@/components/NameSheet';
 import { PriorityChip } from '@/components/PriorityChip';
 import { ToggleRow } from '@/components/ToggleRow';
+import { DEVICE_FEATURES } from '@/constants/deviceFeatures';
 import { VoiceInvite } from '@/features/voice/view/components/VoiceInvite';
 import { ptBR } from '@/i18n/pt-BR';
 import { colors } from '@/theme';
@@ -52,7 +53,7 @@ export function NewCardScreen({ columnId, prefill }: NewCardScreenProps) {
       errorText={vm.errorText}
       onChangeName={vm.changeTitle}
       onSubmit={vm.create}
-      leading={<VoiceInvite onPress={vm.openVoice} />}
+      leading={DEVICE_FEATURES.voice ? <VoiceInvite onPress={vm.openVoice} /> : null}
     >
       {vm.hasDescription ? (
         <Input
@@ -71,7 +72,7 @@ export function NewCardScreen({ columnId, prefill }: NewCardScreenProps) {
       <View className="gap-2">
         <ToggleRow
           label={text.dueDateLabel}
-          hint={vm.hasDueDate ? text.dueDateHint : undefined}
+          hint={vm.hasDueDate && DEVICE_FEATURES.notifications ? text.dueDateHint : undefined}
           value={vm.hasDueDate}
           onValueChange={vm.toggleDueDate}
         />
