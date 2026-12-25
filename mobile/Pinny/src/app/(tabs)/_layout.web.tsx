@@ -1,6 +1,5 @@
 import { router } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ptBR } from '@/i18n/pt-BR';
 import { colors } from '@/theme';
@@ -27,14 +26,11 @@ const HREF = {
 
 // As mesmas abas do iOS. Só na web a barra é feita à mão: a nativa não existe no navegador.
 export default function TabsLayout() {
-  // No iPhone, o sistema afasta o topo destas telas da barra de status.
-  const { top } = useSafeAreaInsets();
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        sceneStyle: { paddingTop: top, backgroundColor: colors.background },
+        sceneStyle: { backgroundColor: colors.background },
       }}
       tabBar={({ state }) => (
         <WebTabBar
