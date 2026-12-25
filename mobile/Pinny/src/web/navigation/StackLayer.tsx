@@ -1,9 +1,11 @@
 import { type ComponentRef, type ReactNode, useEffect, useRef } from 'react';
 import { StyleSheet, type View } from 'react-native';
 import Animated, { FadeIn, FadeOut, SlideInRight, SlideOutRight } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, duration } from '@/theme';
 
+// Na tela cheia do navegador não há área segura: esta margem fica no lugar dela.
 const SCREEN_MARGIN = 12;
 
 export type LayerKind = 'screen' | 'transparent';
@@ -33,6 +35,7 @@ export function useInert(isInert: boolean) {
 // aparece e some).
 export function StackLayer({ kind, isFront, isHidden, isAnimated, children }: StackLayerProps) {
   const ref = useInert(!isFront);
+  const insets = useSafeAreaInsets();
   const isScreen = kind === 'screen';
   const entering = isScreen ? SlideInRight : FadeIn;
   const exiting = isScreen ? SlideOutRight : FadeOut;
@@ -45,6 +48,8 @@ export function StackLayer({ kind, isFront, isHidden, isAnimated, children }: St
       style={[
         StyleSheet.absoluteFill,
         isScreen ? styles.screen : null,
+        isScreen && insets.top === 0 ? styles.topMargin : null,
+        isScreen && insets.bottom === 0 ? styles.bottomMargin : null,
         isHidden ? styles.hidden : null,
       ]}
     >
@@ -54,7 +59,8 @@ export function StackLayer({ kind, isFront, isHidden, isAnimated, children }: St
 }
 
 const styles = StyleSheet.create({
-  // Sem barra de status na web: uma margem no lugar da área segura do iPhone.
-  screen: { backgroundColor: colors.background, paddingVertical: SCREEN_MARGIN },
+  screen: { backgroundColor: colors.background },
+  topMargin: { paddingTop: SCREEN_MARGIN },
+  bottomMargin: { paddingBottom: SCREEN_MARGIN },
   hidden: { display: 'none' },
 });
