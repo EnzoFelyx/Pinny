@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Platform, ScrollView, StyleSheet } from 'react-native';
+import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
 
 import { PageHeader } from '@/components/PageHeader';
 import { colors } from '@/theme';
+
+// Na web, a área segura do topo fica dentro do conteúdo, que rola por baixo da barra de status.
+const SAFE_EDGES: Edge[] = Platform.OS === 'web' ? [] : ['top'];
 
 interface SettingsPageProps {
   title: string;
@@ -30,7 +33,7 @@ export function SettingsPage({ title, subtitle, onBack, children }: SettingsPage
   if (!onBack) return content;
   // SafeAreaView não aceita className (REGRAS.md, regra 5).
   return (
-    <SafeAreaView edges={['top']} style={styles.screen}>
+    <SafeAreaView edges={SAFE_EDGES} style={styles.screen}>
       {content}
     </SafeAreaView>
   );

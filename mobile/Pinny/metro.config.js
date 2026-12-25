@@ -21,13 +21,16 @@ const WEB_MODULES = {
   'pinny-wa-sqlite': waSqliteFile('wa-sqlite.js'),
   'pinny-wa-sqlite.wasm': waSqliteFile('wa-sqlite.wasm'),
 };
-// Só para o código do app: o react-native-web com Alert e ActionSheetIOS (o Babel do Expo troca o
+// Só para o código do app: o react-native-web com Alert, ActionSheetIOS e ScrollView próprios (o Babel do Expo troca o
 // import de 'react-native' por estes caminhos). Os pacotes recebem o original.
 const WEB_APP_MODULES = {
   'react-native': webFile('reactNative.tsx'),
   'react-native-web/dist/index': webFile('reactNative.tsx'),
   'react-native-web/dist/exports/Alert': webFile('dialogs/alertModule.ts'),
+  'react-native-web/dist/exports/ScrollView': webFile('scrollViewModule.ts'),
 };
+// Usa o ScrollView original por dentro: não pode receber a si mesmo.
+const WEB_SCROLL_VIEW = webFile('ScrollView.tsx');
 const WEB_STACK_VIEW = webFile('navigation/NativeStackView.tsx');
 const EXPO_STACK_VIEW = path.join('native-stack', 'views', 'NativeStackView.js');
 const APP_SOURCE = path.join(__dirname, 'src') + path.sep;
@@ -38,7 +41,9 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (WEB_MODULES[moduleName]) {
     return context.resolveRequest(context, WEB_MODULES[moduleName], platform);
   }
-  if (WEB_APP_MODULES[moduleName] && context.originModulePath.startsWith(APP_SOURCE)) {
+  const isAppFile =
+    context.originModulePath.startsWith(APP_SOURCE) && context.originModulePath !== WEB_SCROLL_VIEW;
+  if (WEB_APP_MODULES[moduleName] && isAppFile) {
     return { type: 'sourceFile', filePath: WEB_APP_MODULES[moduleName] };
   }
   const resolved = context.resolveRequest(context, moduleName, platform);

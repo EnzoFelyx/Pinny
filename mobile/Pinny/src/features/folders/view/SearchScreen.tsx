@@ -1,4 +1,4 @@
-import { ScrollView, Text, View } from 'react-native';
+import { Platform, ScrollView, Text, View } from 'react-native';
 
 import { ptBR } from '@/i18n/pt-BR';
 
@@ -8,6 +8,8 @@ import { FolderCardsSkeleton } from './components/FolderCardsSkeleton';
 import { SearchBar } from './components/SearchBar';
 
 const text = ptBR.search;
+// Na web, o campo fica fixo em cima da lista e já respeita a área segura (SearchBar.web.tsx).
+const INSET_BEHAVIOR = Platform.OS === 'web' ? 'never' : 'automatic';
 
 // Aba de busca. O campo é a barra de busca nativa: no iOS 26+, tocar na aba já foca o campo.
 export function SearchScreen() {
@@ -18,7 +20,7 @@ export function SearchScreen() {
       <SearchBar value={vm.query} onChange={vm.changeQuery} />
       {/* "automatic" deixa o iOS somar o cabeçalho, a área segura e a tab bar de vidro. */}
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
+        contentInsetAdjustmentBehavior={INSET_BEHAVIOR}
         keyboardDismissMode="on-drag"
         contentContainerClassName="gap-3 px-6 pb-8 pt-2"
       >
