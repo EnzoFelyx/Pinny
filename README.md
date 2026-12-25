@@ -1,114 +1,79 @@
 # Pinny
 
-Quadro kanban mobile em React Native, pensado como um mural de post-its: arraste fluido de cartões e colunas na UI thread, dados local-first e criação de cartões por voz com a IA do próprio iPhone.
+Quadro kanban para iPhone em React Native, com arraste fluido, dados só no aparelho e cartões criados por voz com a IA da Apple.
 
 **Português** · [English](README.en.md)
 
+**[Testar o app no navegador](https://enzofelyx-dev.vercel.app/demos/pinny)** · [Quadro em tela larga](https://enzofelyx-dev.vercel.app/demos/kanban) · [Estudo de caso](https://enzofelyx-dev.vercel.app/apps/pinny)
+
 [![CI](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml)
-![Expo](https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Reanimated](https://img.shields.io/badge/Reanimated-4.7-001A72)
-![SQLite](https://img.shields.io/badge/SQLite-Drizzle-003B57?logo=sqlite&logoColor=white)
-
-> A v1 está pronta, com as etapas 0 a 15 do [roadmap](todo.md) concluídas, incluindo ícone e splash próprios. É um projeto de portfólio e **não será publicado nas lojas**. Roda só em **iOS**: o Android ficou fora da v1.
-
-## Telas
-
-| Início | Quadro | Cartão |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/inicio.png" width="220" alt="Início com as pastas de quadros"> | <img src="docs/screenshots/quadro.png" width="220" alt="Quadro kanban com cartões em estilo post-it"> | <img src="docs/screenshots/cartao.png" width="220" alt="Detalhe do cartão com etiquetas, prazo e checklist"> |
-
-| Agenda | Modelos | Live Activity |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/agenda.png" width="220" alt="Agenda com os prazos do mês"> | <img src="docs/screenshots/modelos.png" width="220" alt="Modelos de quadro prontos: Estudos, Tarefas da semana, Projeto pessoal e Viagem"> | <img src="docs/screenshots/live-activity.png" width="220" alt="Live Activity na tela bloqueada com o tempo que falta para o prazo"> |
+![React Native](https://img.shields.io/badge/React_Native-20232A?logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white)
 
 | Arrastar entre colunas | Da tela bloqueada ao cartão |
 |:---:|:---:|
 | <img src="docs/screenshots/arraste.gif" width="260" alt="Cartão sendo arrastado de uma coluna para outra"> | <img src="docs/screenshots/live-activity.gif" width="260" alt="Toque na Live Activity da tela bloqueada abrindo o cartão"> |
 
-## Sobre o Projeto
+> **Situação:** v1 pronta, só para iOS. É um projeto de portfólio e não será publicado nas lojas. A versão do navegador é uma demonstração: não tem voz, lembretes, calendário do iPhone nem Live Activity.
 
-Um app de organização pessoal no estilo Trello, com tom amigável e paleta pastel. O diferencial é a movimentação dos cartões: dentro da coluna, entre colunas e em lote, com a mesma fluidez de um kanban no desktop.
+## O que faz
 
-- **Quadros em pastas**, com cor e ícone por pasta, fixação no topo e busca sem diferenciar acentos
-- **Quadro kanban** com arraste de cartões e reordenação de colunas segurando o cabeçalho, seleção múltipla para mover, arquivar ou apagar em lote, filtros e busca com marca-texto
-- **Cartão completo**: descrição, etiquetas coloridas, prioridade, data com lembrete, checklist com progresso e fotos da câmera ou da galeria
-- **Prazo visual**: o post-it muda de aparência quando o prazo se aproxima ou vence
-- **Agenda** mensal e semanal, com sincronização opcional com o calendário do iPhone
-- **Criar cartão por voz**: você fala e a Apple Intelligence monta título, descrição, data e coluna; você sempre confere antes de salvar
-- **Automações por coluna**, como marcar o checklist ao mover para "Concluído"
-- **Live Activity** na tela bloqueada, com o tempo que falta para o prazo mais próximo e o progresso do checklist; a Dynamic Island mostra o tempo
-- **Desfazer e refazer ao chacoalhar**, com histórico das últimas 20 ações
-- **Modelos de quadro** prontos e personalizados
-- **Ajustes com privacidade**: ligar e desligar lembretes, calendário e chacoalhar, ler a política de privacidade, exportar os dados em JSON (sem as fotos) e apagar tudo
+- **Arraste fluido:** cartões mudam de lugar e de coluna, um a um ou em lote, e as colunas também se movem.
+- **Cartão por voz:** você fala, e a IA do iPhone preenche título, descrição, data e coluna. Nada é salvo sem a sua confirmação.
+- **Prazo à vista:** o post-it muda quando o prazo se aproxima ou vence, e uma Live Activity mostra na tela bloqueada quanto falta.
+- **Agenda:** visão de mês e semana, com lembretes e sincronização opcional com o calendário do iPhone.
+- **Chacoalhar para desfazer:** histórico das últimas 20 ações, com desfazer e refazer.
+- **Automações e modelos:** regras por coluna, como marcar o checklist ao concluir, e quadros prontos.
+- **Privacidade:** sem conta, servidor ou analytics. Dá para exportar os dados em JSON (sem as fotos) e apagar tudo.
 
-Os dados ficam no aparelho: não há backend, conta nem analytics.
+| Início | Cartão | Agenda | Modelos |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="180" alt="Início com as pastas de quadros"> | <img src="docs/screenshots/cartao.png" width="180" alt="Detalhe do cartão com etiquetas, prazo e checklist"> | <img src="docs/screenshots/agenda.png" width="180" alt="Agenda com os prazos do mês"> | <img src="docs/screenshots/modelos.png" width="180" alt="Modelos de quadro prontos: Estudos, Tarefas da semana, Projeto pessoal e Viagem"> |
 
-## Stack
+## Decisões técnicas
 
-| Tecnologia | Versão | Papel no projeto |
-|------------|--------|------------------|
-| React Native | 0.88.1 | Base do aplicativo |
-| Expo (dev client) | ~58.1.2 | Plataforma e build, com módulos nativos próprios |
-| Expo Router | ~58.0.35 | Rotas por arquivos, Native Tabs com Liquid Glass e folhas nativas do iOS |
-| TypeScript | ~6.0.3 | Tipagem estática, incluindo o contrato entre View e ViewModel |
-| Reanimated + Worklets | 4.7.1 / 0.13.0 | Arraste, molas e animações na UI thread |
-| Gesture Handler | ~3.3.0 | Gestos de segurar, arrastar e puxar |
-| expo-sqlite + Drizzle ORM | ~58.0.18 / ^0.45.4 | Banco local e migrações |
-| Zod (drizzle-zod) | ^4.6.7 | Validação do que os repositórios leem do banco, com schemas derivados das tabelas |
-| NativeWind | 4.2.7 | Estilo utilitário com Tailwind e tokens de cor centralizados |
-| expo-speech-recognition | ^58.2.0 | Transcrição da fala |
-| Foundation Models (Swift) | iOS 26 | IA da Apple no aparelho, num módulo Expo próprio |
-| WidgetKit + ActivityKit (Swift) | iOS 16.4+ | Live Activity, numa extensão criada por config plugin |
-| Jest + Testing Library | ~30.5.2 / ^14.1.0 | Testes de regra, repositório, ViewModel e componente |
-| Maestro | — | Testes de ponta a ponta no simulador do iOS |
+### O arraste inteiro na UI thread
 
-## Arquitetura
+Ao segurar, uma cópia do cartão segue o dedo por cima da tela. A coluna, a vaga e a rolagem nas bordas são calculadas na UI thread, e o React só recebe o resultado final. A meta é 60 fps com até cerca de 300 cartões por quadro.
 
-O app segue **MVVM**, com uma pasta por funcionalidade em `src/features/<feature>/`:
+**O que pesou:** na primeira versão, a cópia voava até o destino e ficava presa se o quadro rolasse no caminho. Agora, ao soltar, o cartão verdadeiro assume do mesmo ponto.
 
-| Camada | Pasta | Papel |
-|--------|-------|-------|
-| **Model** | `model/` | Tipos, repositórios, serviços atrás de interfaces e regras em funções puras, sem UI |
-| **ViewModel** | `viewmodel/` | Hook `useXxxViewModel`: estado da tela e ações com nome de intenção; devolve dados prontos para exibir |
-| **View** | `view/` | Só renderiza o que o ViewModel entrega e repassa os eventos |
+### Seleção sem redesenhar 400 cartões
 
-## Decisões Técnicas
+Num quadro de teste com 400 cartões, entrar no modo de seleção travava. Os marcados foram para a UI thread, e cada cartão muda de aparência sem passar pelo React.
 
-### Arraste na UI thread
-
-Ao segurar, o cartão é desenhado num "fantasma" por cima da tela, que segue o dedo nos dois eixos. A coluna sob o dedo, a vaga e a rolagem automática nas bordas são calculadas na UI thread. Ao soltar, o cartão verdadeiro assume do mesmo ponto e assenta com uma mola dentro da própria lista, para o quique acompanhar a rolagem. A meta é 60fps com até cerca de 300 cartões por quadro.
-
-### Local-first, com o schema como fonte única
-
-As tabelas do Drizzle são a fonte única de verdade: os schemas Zod e os tipos TypeScript derivam delas, e os repositórios validam com Zod o que leem. A ordem de pastas, quadros, colunas, cartões e checklist usa posição decimal: mover um item grava só ele, com o ponto médio entre os vizinhos.
+**O que pesou:** isso depende do React Compiler, que deixa de otimizar um arquivo sem avisar. O `npm run compiler:check` aponta onde isso acontece.
 
 ### IA no aparelho, com plano B
 
-O cartão falado é montado pela Apple Intelligence via Foundation Models, num módulo nativo em Swift. Sem Apple Intelligence, com erro, demora ou resposta fora do formato, um interpretador por regras assume. Nada sai do celular.
+Um módulo próprio em Swift usa o modelo da Apple (Foundation Models), e a resposta é validada com Zod. Sem Apple Intelligence, com erro ou demora, um interpretador por regras monta o cartão. Nada sai do celular.
 
-### Live Activity em Swift próprio
+**O que pesou:** o modelo é pequeno e errava contas de data. Por isso ele recebe um calendário pronto, e o título só aceita palavras que foram ditas.
 
-A extensão WidgetKit é escrita em SwiftUI, sem biblioteca de terceiros. Um config plugin (`plugins/withLiveActivity.js`) cria o alvo no Xcode a cada prebuild, e um módulo Expo local conversa com o ActivityKit. O cartão escolhido é o de prazo mais próximo nas próximas 24 h, e o contador anda sozinho no SwiftUI, sem acordar o app. Um teste confere se as cores do Swift são as do tema.
+### Mover grava um item só
 
-### Desfazer como dado
+A ordem usa posição decimal: o item movido fica com o ponto médio entre os vizinhos. As tabelas do Drizzle são a fonte única, e os tipos e as validações saem delas.
 
-O histórico é uma pilha imutável de até 20 ações, cada uma guardando a operação que a desfaz. Apagar um quadro, por exemplo, pode ser desfeito pelo aviso ou chacoalhando o celular, e tudo volta com os mesmos ids e posições.
+**O que pesou:** numerar 1, 2, 3 seria mais simples, mas cada movimento regravaria a lista. O custo é renumerar quando o vão entre dois vizinhos fica pequeno demais.
 
-### Carregamento sem salto
+### Live Activity em Swift, sem biblioteca
 
-As telas que carregam dados (Início, pasta, quadro, Agenda, Modelos e Busca) têm skeleton. Uma única faixa de brilho atravessa todas as barras na UI thread e fica parada com "Reduzir movimento".
+A extensão é escrita em SwiftUI, e um config plugin a recria no Xcode a cada prebuild. O contador anda sozinho, sem acordar o app.
 
-### Acessibilidade
+**O que pesou:** sem servidor, ela só começa com o app aberto e fica ativa por até 8 horas. Em troca, o app continua sem backend.
 
-Os controles têm rótulo e papel para o VoiceOver, os arrastes têm alternativa sem gesto, e o arraste perde giro e mola com "Reduzir movimento". A fonte acompanha o tamanho escolhido no sistema.
+As outras decisões, com data e motivo, estão em [docs/decisoes/](docs/decisoes).
 
-### Testes com SQL de verdade
+## Qualidade
 
-Os repositórios são testados num SQLite em memória com as migrações reais, sem mock do banco. Os ViewModels rodam com `renderHook` sobre esses repositórios. Um teste confere o contraste WCAG AA de cada par de cores do tema. Os fluxos principais (primeiro acesso, Ajustes, quadro e cartão, agenda, modelos, busca, base populada e apagar tudo) rodam de ponta a ponta no simulador com [Maestro](mobile/Pinny/.maestro/README.md). A CI roda lint, typecheck e testes com cobertura em todo PR.
+- **Mais de 800 testes** de regras, repositórios, ViewModels e componentes. Os repositórios rodam num SQLite real em memória, com as migrações do app, sem mock do banco.
+- **Ponta a ponta:** 11 fluxos no simulador do iOS com o [Maestro](mobile/Pinny/.maestro/README.md), do primeiro acesso a apagar tudo.
+- **CI em todo PR:** lint, tipos e testes com cobertura.
+- **Acessibilidade:** rótulos para o VoiceOver, alternativa sem gesto para os arrastes e um teste que confere o contraste WCAG AA das cores do tema.
 
-## Como Rodar
+## Como rodar
 
 ### Pré-requisitos
 
@@ -138,7 +103,19 @@ npm run typecheck      # checagem de tipos
 maestro test .maestro  # ponta a ponta (apaga os dados do app no simulador)
 ```
 
-## Estrutura do Projeto
+## Stack e estrutura
+
+| Tecnologia | Papel no projeto |
+|---|---|
+| React Native, Expo (dev client) e TypeScript | Base do app, com módulos nativos próprios |
+| Expo Router | Rotas por arquivos, abas e folhas nativas do iOS |
+| Reanimated e Gesture Handler | Arraste, molas e animações na UI thread |
+| expo-sqlite, Drizzle ORM e Zod | Banco local, migrações e validação do que é lido |
+| NativeWind | Estilo com tokens de cor centralizados |
+| Swift: Foundation Models, WidgetKit e ActivityKit | IA no aparelho e Live Activity |
+| Jest, Testing Library e Maestro | Testes unitários, de componente e de ponta a ponta |
+
+O app segue **MVVM**, com uma pasta por funcionalidade: a View só renderiza, o ViewModel entrega dados prontos e o Model guarda as regras, sem UI.
 
 ```
 mobile/Pinny/
@@ -164,23 +141,21 @@ mobile/Pinny/
 
 O contexto do produto fica no [CLAUDE.md](CLAUDE.md), as decisões por tema em [docs/decisoes/](docs/decisoes), as regras de código no [REGRAS.md](REGRAS.md) e o histórico de mudanças no [CHANGELOG.md](CHANGELOG.md).
 
-## Limites Conhecidos
+## Limites conhecidos
 
-- A Live Activity só começa com o app aberto (sem servidor, o iOS não deixa iniciar com ele fechado) e dura até 8 h ativa.
-- O quadro não é virtualizado: quadros com milhares de cartões vão pesar.
+- O quadro não é virtualizado: com milhares de cartões, vai pesar.
 - A voz e a Apple Intelligence dependem do aparelho.
 - O anel do "puxar para excluir" e a transição do skeleton ainda não seguem "Reduzir movimento".
 - As telas (Views) não têm teste unitário; quem as cobre são os fluxos do Maestro.
+- Tema escuro, Android e widget de tela inicial ficaram [fora da v1](docs/contexto/roadmap.md).
 
-## Próximos Passos
+## Próximos passos
 
-Ideias para [depois da v1](docs/contexto/roadmap.md), sem data:
+São objetivos de longo prazo: este é um projeto de demonstração, e é para cá que eu o levaria.
 
-- **Mascote** que reage às interações
-- **Tema escuro** e cores personalizáveis, inclusive por coluna
-- **Virtualização do quadro**
-- **Widget de tela inicial** com os próximos cartões
-- **Android**
+- **Um quadro que planeja com você:** a IA do aparelho olha prazos e atrasos, propõe o plano da semana, e você só arrasta o que quiser mudar.
+- **Da parede para o app:** fotografar um mural de post-its e ver cada papel virar um cartão, já na coluna certa.
+- **Quadro a várias mãos:** família ou amigos no mesmo quadro, ao vivo.
 
 ## Licença
 
@@ -188,6 +163,6 @@ Ideias para [depois da v1](docs/contexto/roadmap.md), sem data:
 
 ## Autor
 
-**Enzo Felix** — Mobile Developer
+**Enzo Felix**, engenheiro de software com foco em IA
 
-[GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
+[Portfólio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
