@@ -50,6 +50,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Documentação
 
+- README em português e inglês reescrito: link para testar no navegador e GIFs no topo, decisões com o que pesou em cada uma, cargo atual, link do portfólio e próximos passos iguais aos do site. (`0318b13`)
 - README do `mobile/Pinny` final, em pt-BR: arquitetura MVVM, decisões técnicas e limites. Pendente: os prints do simulador ainda não estão no repositório; o autor copia alguns e os embute. (`6329ef9`)
 - README na raiz do repositório, em português e em inglês (`README.en.md`): telas, stack, arquitetura MVVM, decisões técnicas, limites e próximos passos. O README do `mobile/Pinny` ficou só com os comandos e os links. Resolve a pendência dos prints da etapa 14.
 - Prints (Início, quadro, cartão, agenda, modelos e Live Activity) e GIFs (arraste entre colunas e Live Activity abrindo o cartão) em `docs/screenshots/`, feitos no simulador com a build de release e dados fictícios.
