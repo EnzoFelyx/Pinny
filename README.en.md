@@ -1,114 +1,79 @@
 # Pinny
 
-A React Native kanban board designed like a sticky-note wall: smooth card and column dragging on the UI thread, local-first data, and voice-created cards powered by the iPhone's own AI.
+A React Native kanban board for iPhone, with smooth dragging, data that stays on the device, and cards created by voice with Apple's AI.
 
 [Português](README.md) · **English**
 
+**[Try the app in your browser](https://enzofelyx-dev.vercel.app/demos/pinny)** · [Wide-screen board](https://enzofelyx-dev.vercel.app/demos/kanban) · [Case study](https://enzofelyx-dev.vercel.app/apps/pinny)
+
 [![CI](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml/badge.svg)](https://github.com/EnzoFelyx/Pinny/actions/workflows/ci.yml)
-![Expo](https://img.shields.io/badge/Expo-58-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Reanimated](https://img.shields.io/badge/Reanimated-4.7-001A72)
-![SQLite](https://img.shields.io/badge/SQLite-Drizzle-003B57?logo=sqlite&logoColor=white)
-
-> v1 is complete, with stages 0 to 15 of the [roadmap](todo.md) done, including a custom icon and splash screen. This is a portfolio project and **will not be released on the app stores**. It runs on **iOS only**: Android is out of scope for v1.
-
-## Screenshots
-
-| Home | Board | Card |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/inicio.png" width="220" alt="Home with board folders"> | <img src="docs/screenshots/quadro.png" width="220" alt="Kanban board with sticky-note cards"> | <img src="docs/screenshots/cartao.png" width="220" alt="Card details with labels, due date, and checklist"> |
-
-| Calendar | Templates | Live Activity |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/agenda.png" width="220" alt="Calendar with the due dates of the month"> | <img src="docs/screenshots/modelos.png" width="220" alt="Ready-made board templates"> | <img src="docs/screenshots/live-activity.png" width="220" alt="Live Activity on the lock screen with the time left until the due date"> |
+![React Native](https://img.shields.io/badge/React_Native-20232A?logo=react&logoColor=61DAFB)
+![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white)
 
 | Dragging across columns | From the lock screen to the card |
 |:---:|:---:|
 | <img src="docs/screenshots/arraste.gif" width="260" alt="Card being dragged from one column to another"> | <img src="docs/screenshots/live-activity.gif" width="260" alt="Tapping the Live Activity on the lock screen opens the card"> |
 
-## About the Project
+> **Status:** v1 is complete, for iOS only. This is a portfolio project and won't be released on the app stores. The browser version is a demo, in Portuguese: it has no voice, reminders, iPhone calendar, or Live Activity.
 
-A Trello-style personal organizer with a friendly tone and a pastel palette. What sets it apart is how cards move: within a column, across columns, and in batches, as smoothly as a desktop kanban.
+## What it does
 
-- **Boards in folders**, each folder with its own color and icon, pinning, and accent-insensitive search
-- **Kanban board** with card dragging and column reordering by holding the header, multi-select to move, archive, or delete in bulk, filters, and search with highlighting
-- **Full card**: description, colored labels, priority, due date with reminder, checklist with progress, and photos from the camera or gallery
-- **Visual deadlines**: the sticky note changes when its due date is near or past
-- **Calendar** with month and week views and optional sync with the iPhone calendar
-- **Create cards by voice**: you speak and Apple Intelligence fills in title, description, date, and column; you always review before saving
-- **Column automations**, such as checking the whole checklist when a card moves to "Done"
-- **Live Activity** on the lock screen, with the time left until the nearest due date and the checklist progress; the Dynamic Island shows the time
-- **Shake to undo and redo**, with a history of the last 20 actions
-- **Board templates**, ready-made and custom
-- **Settings with privacy**: turn reminders, calendar, and shake on or off, read the privacy policy, export your data as JSON (photos not included), and erase everything
+- **Smooth dragging:** cards change position and column, one by one or in batches, and columns move too.
+- **Cards by voice:** you speak, and the iPhone's AI fills in the title, description, date, and column. Nothing is saved until you confirm.
+- **Visible deadlines:** the sticky note changes when its due date is near or past, and a Live Activity shows the time left on the lock screen.
+- **Calendar:** month and week views, with reminders and optional sync to the iPhone calendar.
+- **Shake to undo:** a history of the last 20 actions, with undo and redo.
+- **Automations and templates:** rules per column, such as completing the checklist when a card is done, and ready-made boards.
+- **Privacy:** no account, server, or analytics. You can export your data as JSON (photos not included) and erase everything.
 
-Data stays on the device: no backend, no account, no analytics.
+| Home | Card | Calendar | Templates |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="180" alt="Home with board folders"> | <img src="docs/screenshots/cartao.png" width="180" alt="Card details with labels, due date, and checklist"> | <img src="docs/screenshots/agenda.png" width="180" alt="Calendar with the due dates of the month"> | <img src="docs/screenshots/modelos.png" width="180" alt="Ready-made board templates"> |
 
-## Stack
+## Technical decisions
 
-| Technology | Version | Role in the project |
-|------------|---------|---------------------|
-| React Native | 0.88.1 | Application foundation |
-| Expo (dev client) | ~58.1.2 | Platform and build, with custom native modules |
-| Expo Router | ~58.0.35 | File-based routes, Native Tabs with Liquid Glass, and native iOS sheets |
-| TypeScript | ~6.0.3 | Static typing, including the View/ViewModel contract |
-| Reanimated + Worklets | 4.7.1 / 0.13.0 | Dragging, springs, and animations on the UI thread |
-| Gesture Handler | ~3.3.0 | Hold, drag, and pull gestures |
-| expo-sqlite + Drizzle ORM | ~58.0.18 / ^0.45.4 | Local database and migrations |
-| Zod (drizzle-zod) | ^4.6.7 | Validation of what repositories read from the database, with schemas derived from the tables |
-| NativeWind | 4.2.7 | Utility styling with Tailwind and centralized color tokens |
-| expo-speech-recognition | ^58.2.0 | Speech transcription |
-| Foundation Models (Swift) | iOS 26 | Apple's on-device AI, in a custom Expo module |
-| WidgetKit + ActivityKit (Swift) | iOS 16.4+ | Live Activity, in an extension created by a config plugin |
-| Jest + Testing Library | ~30.5.2 / ^14.1.0 | Tests for rules, repositories, ViewModels, and components |
-| Maestro | — | End-to-end tests on the iOS simulator |
+### The whole drag on the UI thread
 
-## Architecture
+When you hold a card, a copy of it follows your finger above the screen. The column, the drop slot, and edge scrolling are computed on the UI thread, and React only receives the final result. The target is 60 fps with up to around 300 cards per board.
 
-The app follows **MVVM**, with one folder per feature in `src/features/<feature>/`:
+**The trade-off:** in the first version, the copy flew to its destination and got stuck if the board scrolled on the way. Now, on release, the real card takes over from the same point.
 
-| Layer | Folder | Role |
-|-------|--------|------|
-| **Model** | `model/` | Types, repositories, services behind interfaces, and rules as pure functions, with no UI |
-| **ViewModel** | `viewmodel/` | `useXxxViewModel` hook: screen state and intent-named actions; returns display-ready data |
-| **View** | `view/` | Only renders what the ViewModel provides and forwards events |
+### Selection without redrawing 400 cards
 
-## Technical Decisions
+On a test board with 400 cards, entering selection mode froze the app. The selected cards moved to the UI thread, and each card changes its look without going through React.
 
-### Dragging on the UI thread
+**The trade-off:** this relies on the React Compiler, which stops optimizing a file without warning. `npm run compiler:check` points out where that happens.
 
-When held, the card is drawn as a "ghost" above the screen that follows the finger on both axes. The column under the finger, the drop slot, and edge auto-scrolling are computed on the UI thread. On release, the real card takes over from the same point and settles with a spring inside its own list, so the bounce follows the scroll. The target is 60fps with up to around 300 cards per board.
+### On-device AI, with a plan B
 
-### Local-first, with the schema as the single source
+A custom Swift module uses Apple's model (Foundation Models), and the answer is validated with Zod. Without Apple Intelligence, or on an error or delay, a rule-based interpreter builds the card. Nothing leaves the phone.
 
-The Drizzle tables are the single source of truth: Zod schemas and TypeScript types are derived from them, and repositories validate what they read with Zod. Folders, boards, columns, cards, and checklist items are ordered by decimal position: moving an item writes only that item, at the midpoint between its neighbors.
+**The trade-off:** the model is small and got date math wrong. So it receives a ready-made calendar, and the title only accepts words that were spoken.
 
-### On-device AI, with a fallback
+### Moving writes a single item
 
-The spoken card is built by Apple Intelligence through Foundation Models, in a native Swift module. Without Apple Intelligence, or on error, timeout, or a malformed response, a rule-based interpreter takes over. Nothing leaves the phone.
+Order uses decimal positions: the moved item gets the midpoint between its neighbors. The Drizzle tables are the single source, and types and validations come from them.
 
-### Live Activity in custom Swift
+**The trade-off:** numbering 1, 2, 3 would be simpler, but every move would rewrite the list. The cost is renumbering when the gap between two neighbors gets too small.
 
-The WidgetKit extension is written in SwiftUI, with no third-party library. A config plugin (`plugins/withLiveActivity.js`) creates the Xcode target on every prebuild, and a local Expo module talks to ActivityKit. The chosen card is the one with the nearest due date in the next 24 hours, and the countdown runs on its own in SwiftUI, without waking the app. A test checks that the Swift colors match the theme.
+### Live Activity in Swift, with no library
 
-### Undo as data
+The extension is written in SwiftUI, and a config plugin recreates it in Xcode on every prebuild. The countdown runs on its own, without waking the app.
 
-The history is an immutable stack of up to 20 actions, each storing the operation that reverses it. Deleting a board, for example, can be undone from the snackbar or by shaking the phone, and everything returns with the same ids and positions.
+**The trade-off:** with no server, it only starts while the app is open and stays active for up to 8 hours. In return, the app still needs no backend.
 
-### Loading without jumps
+The other decisions, with dates and reasons, are in [docs/decisoes/](docs/decisoes) (in Portuguese).
 
-Screens that load data (Home, folder, board, Calendar, Templates, and Search) have skeletons. A single shimmer band crosses all the bars on the UI thread and stays still with Reduce Motion.
+## Quality
 
-### Accessibility
+- **Over 800 tests** for rules, repositories, ViewModels, and components. Repositories run on a real in-memory SQLite with the app's migrations, with no database mock.
+- **End to end:** 11 flows on the iOS simulator with [Maestro](mobile/Pinny/.maestro/README.md), from first launch to erasing everything.
+- **CI on every PR:** lint, types, and tests with coverage.
+- **Accessibility:** VoiceOver labels, a gesture-free alternative to dragging, and a test that checks the WCAG AA contrast of the theme colors.
 
-Controls have VoiceOver labels and roles, drags have a gesture-free alternative, and dragging drops its tilt and spring with Reduce Motion. Text follows the system font size.
-
-### Tests against real SQL
-
-Repositories are tested on an in-memory SQLite with the real migrations, with no database mock. ViewModels run with `renderHook` on top of those repositories. One test checks the WCAG AA contrast of every theme color pair. The main flows (first launch, Settings, board and card, calendar, templates, search, populated database, and erase everything) run end to end on the simulator with [Maestro](mobile/Pinny/.maestro/README.md). CI runs lint, typecheck, and tests with coverage on every PR.
-
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
@@ -138,7 +103,19 @@ npm run typecheck      # type check
 maestro test .maestro  # end to end (erases the app data on the simulator)
 ```
 
-## Project Structure
+## Stack and structure
+
+| Technology | Role in the project |
+|---|---|
+| React Native, Expo (dev client), and TypeScript | App foundation, with custom native modules |
+| Expo Router | File-based routes, native iOS tabs and sheets |
+| Reanimated and Gesture Handler | Dragging, springs, and animations on the UI thread |
+| expo-sqlite, Drizzle ORM, and Zod | Local database, migrations, and validation of what is read |
+| NativeWind | Styling with centralized color tokens |
+| Swift: Foundation Models, WidgetKit, and ActivityKit | On-device AI and Live Activity |
+| Jest, Testing Library, and Maestro | Unit, component, and end-to-end tests |
+
+The app follows **MVVM**, with one folder per feature: the View only renders, the ViewModel returns display-ready data, and the Model holds the rules, with no UI.
 
 ```
 mobile/Pinny/
@@ -164,23 +141,21 @@ mobile/Pinny/
 
 Product context lives in [CLAUDE.md](CLAUDE.md), decisions by topic in [docs/decisoes/](docs/decisoes), code rules in [REGRAS.md](REGRAS.md), and the change history in [CHANGELOG.md](CHANGELOG.md) (all in Portuguese).
 
-## Known Limits
+## Known limits
 
-- The Live Activity only starts with the app open (without a server, iOS doesn't allow starting it while closed) and stays active for up to 8 hours.
-- The board isn't virtualized: boards with thousands of cards will be heavy.
+- The board isn't virtualized: with thousands of cards, it will be slow.
 - Voice and Apple Intelligence depend on the device.
 - The "pull to delete" ring and the skeleton transition don't follow Reduce Motion yet.
 - Screens (Views) have no unit tests; the Maestro flows cover them.
+- Dark theme, Android, and a home screen widget were left [out of v1](docs/contexto/roadmap.md).
 
-## Next Steps
+## Next steps
 
-Ideas for [after v1](docs/contexto/roadmap.md), with no date:
+These are long-term goals: this is a demo project, and this is where I would take it.
 
-- **Mascot** that reacts to interactions
-- **Dark theme** and custom colors, including per column
-- **Board virtualization**
-- **Home screen widget** with upcoming cards
-- **Android**
+- **A board that plans with you:** the on-device AI looks at due dates and delays, suggests a plan for the week, and you just drag whatever you want to change.
+- **From the wall to the app:** take a photo of a sticky-note wall and see each note become a card, already in the right column.
+- **A shared board:** family or friends on the same board, live.
 
 ## License
 
@@ -188,6 +163,6 @@ Ideas for [after v1](docs/contexto/roadmap.md), with no date:
 
 ## Author
 
-**Enzo Felix** — Mobile Developer
+**Enzo Felix**, software engineer focused on AI
 
-[GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
+[Portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)
