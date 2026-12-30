@@ -92,7 +92,8 @@ export function useCardActions({
   useEffect(
     () =>
       cardCreatedSignal.subscribe((card) => {
-        if (visible.hidesNewCard(card)) snackbarStore.show(text.filter.newCardHidden);
+        const message = visible.newCardHiddenMessage(card);
+        if (message) snackbarStore.show(message);
       }),
     [visible],
   );
