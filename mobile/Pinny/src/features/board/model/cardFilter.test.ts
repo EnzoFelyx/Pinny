@@ -9,6 +9,7 @@ import {
   isFilterActive,
   matchesCardFilter,
   matchesSearch,
+  newCardHiddenBy,
   toggleIn,
   visibleCardIds,
   withoutFilterPart,
@@ -204,6 +205,22 @@ describe('matchesSearch', () => {
 
   test('matches every card when the term is empty', () => {
     expect(matchesSearch(card, '')).toBe(true);
+  });
+});
+
+describe('newCardHiddenBy', () => {
+  const { card } = makeBoardCard({ title: 'Mercado' });
+  const highOnly = filterWith({ priorities: ['high'] });
+
+  test.each([
+    ['nothing, without filter or search', EMPTY_CARD_FILTER, '', null],
+    ['nothing, when the search finds it', EMPTY_CARD_FILTER, 'merc', null],
+    ['the filter', highOnly, '', 'filter'],
+    ['only the filter, when the search finds it', highOnly, 'merc', 'filter'],
+    ['the search', EMPTY_CARD_FILTER, 'academia', 'search'],
+    ['both', highOnly, 'academia', 'filterAndSearch'],
+  ])('is hidden by %s', (_case, filter, term, expected) => {
+    expect(newCardHiddenBy(card, filter, now, term)).toBe(expected);
   });
 });
 

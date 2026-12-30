@@ -34,6 +34,7 @@ Formato baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Corrigido
 
+- Quadro: o aviso de cartão novo escondido diz se foi a busca, os filtros ou os dois. Antes, culpava os filtros mesmo com só a busca aberta. (`8183dd1`)
 - **Versão web:** as telas respeitam a barra de status e o indicador de início do celular em que a demonstração abre no portfólio. (`5795ae3`)
 - **Versão web:** o conteúdo da Início, de Modelos, da Agenda e de Ajustes rola por baixo da barra de status, que fica transparente, como no iPhone. (`3397acf`)
 - Quadro: ao arrastar um cartão para fora da coluna, o "Adicionar cartão" não passa mais por cima do último cartão; a coluna encolhe junto com os cartões que sobem. GIF do README regravado com a correção.

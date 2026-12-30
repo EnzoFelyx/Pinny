@@ -1,4 +1,5 @@
 import { UPCOMING_DAYS } from '@/constants/limits';
+import type { Card } from '@/features/card/model/card.schema';
 import type { Priority } from '@/features/card/model/card.types';
 import { getDeadlineStatus } from '@/features/card/model/deadline';
 import { normalizeForSearch } from '@/utils/text';
@@ -139,6 +140,23 @@ export function matchesSearch(item: BoardCard, term: string): boolean {
   if (term.length === 0) return true;
   const { title, description } = item.card;
   return normalizeForSearch(title).includes(term) || normalizeForSearch(description).includes(term);
+}
+
+export type NewCardHiddenBy = 'filter' | 'search' | 'filterAndSearch';
+
+// O que esconde um cartão recém-criado (sem etiquetas nem checklist ainda). null = ele aparece.
+export function newCardHiddenBy(
+  card: Card,
+  filter: CardFilter,
+  now: Date,
+  searchTerm: string,
+): NewCardHiddenBy | null {
+  const item: BoardCard = { card, labels: [], checklist: null };
+  const byFilter = !matchesCardFilter(item, filter, now);
+  const bySearch = !matchesSearch(item, searchTerm);
+  if (byFilter && bySearch) return 'filterAndSearch';
+  if (byFilter) return 'filter';
+  return bySearch ? 'search' : null;
 }
 
 // Ids dos cartões que passam no filtro e na busca (as duas valem juntas). null = sem filtro nem

@@ -2,9 +2,12 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 
 import { db } from '@/db/client';
+import { snackbarStore } from '@/features/feedback/model/snackbarStore';
 import { openRoute } from '@/navigation/openRoute';
+import { makeCard } from '@/test/factories';
 import { createTestRepositories, seedBoard, seedCards, titlesIn } from '@/test/testRepositories';
 
+import { cardCreatedSignal } from './cardCreatedSignal';
 import { useBoardViewModel } from './useBoardViewModel';
 
 jest.mock('@/navigation/openRoute', () => ({ openRoute: jest.fn() }));
@@ -140,6 +143,24 @@ describe('useBoardViewModel', () => {
     );
     expect(result.current.searchResultText).toBe('1 cartão encontrado');
     expect(result.current.searchMatch?.columnId).toBe(result.current.columns[0]?.id);
+  });
+
+  test('warns that the search hides a new card, without blaming the filters', async () => {
+    const { boardId, todo } = await seedWeek();
+    const { result } = await renderBoard(boardId);
+    await act(async () => result.current.search.start());
+    await act(async () => result.current.search.setQuery('merc'));
+    await waitFor(() => expect(result.current.searchResultText).toBe('1 cartão encontrado'));
+
+    await act(async () =>
+      cardCreatedSignal.emit(makeCard({ columnId: todo.id, title: 'Mercearia' })),
+    );
+    expect(snackbarStore.getSnapshot()).toBeNull();
+
+    await act(async () =>
+      cardCreatedSignal.emit(makeCard({ columnId: todo.id, title: 'Dentista' })),
+    );
+    expect(snackbarStore.getSnapshot()?.message).toBe('Cartão criado, mas escondido pela busca');
   });
 
   test('searching for something absent reports no cards found', async () => {

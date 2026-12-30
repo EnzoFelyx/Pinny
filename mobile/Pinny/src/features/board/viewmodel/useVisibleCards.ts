@@ -5,12 +5,7 @@ import { ptBR } from '@/i18n/pt-BR';
 import { splitByMatch } from '@/utils/text';
 
 import type { BoardData } from '../model/boardData';
-import {
-  type CardFilter,
-  matchesCardFilter,
-  matchesSearch,
-  visibleCardIds,
-} from '../model/cardFilter';
+import { type CardFilter, newCardHiddenBy, visibleCardIds } from '../model/cardFilter';
 import { toFullIndex, toFullIndexExcluding } from '../model/reorder';
 import type { BoardCardItem, BoardColumnItem } from './boardItems';
 
@@ -101,13 +96,10 @@ export function useVisibleCards(
       const ids = target.cards.map((item) => item.card.id);
       return toFullIndexExcluding(ids, new Set(cardIds), visibleIds, toIndex);
     },
-    // Cartão recém-criado que o filtro ou a busca esconderiam (sem etiquetas nem checklist ainda).
-    hidesNewCard: (card: Card) => {
-      const item = { card, labels: [], checklist: null };
-      return (
-        visibleIds !== null &&
-        !(matchesCardFilter(item, filter, new Date()) && matchesSearch(item, searchTerm))
-      );
+    // Aviso do cartão recém-criado que o filtro ou a busca escondem. null = ele aparece.
+    newCardHiddenMessage: (card: Card) => {
+      const hiddenBy = newCardHiddenBy(card, filter, new Date(), searchTerm);
+      return hiddenBy && text.newCardHidden[hiddenBy];
     },
   };
 }

@@ -602,7 +602,12 @@ export const ptBR = {
       removeA11y: (label: string) => `Remover o filtro ${label}`,
       clearAllA11y: 'Limpar todos os filtros',
       emptyColumn: 'Nenhum cartão com esses filtros.',
-      newCardHidden: 'Cartão criado, mas escondido pelos filtros',
+    },
+    // Aviso do cartão criado que não aparece no quadro, pelo que o esconde.
+    newCardHidden: {
+      filter: 'Cartão criado, mas escondido pelos filtros',
+      search: 'Cartão criado, mas escondido pela busca',
+      filterAndSearch: 'Cartão criado, mas escondido pelos filtros e pela busca',
     },
     // "Buscar lembrete" (… do quadro): campo de vidro no lugar do título.
     search: {
